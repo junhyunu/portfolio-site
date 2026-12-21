@@ -44,8 +44,8 @@ type Flow = {
   sub?: string[];
   /** 장표 안 작은 글(한계 등). x·y는 장표 좌표, 좁은 화면에서는 설명 아래 */
   note?: { x: number; y: number; lines: string[] };
-  /** 섹션 제목이 곧 장표 제목일 때: 장표 머리(라벨·h3)를 빼고 장표만 */
-  bare?: boolean;
+  /** h2: 섹션 제목을 장표 머리로 쓴다(작은 라벨 없이 h2). 평가 인사이트처럼 장표 위에 겹쳐 놓을 때 */
+  heading?: "h2";
   /** 화면 위 짧은 이름표(Before / After). blue면 파랑 */
   tags?: { x: number; y: number; text: string; blue?: boolean }[];
 };
@@ -237,8 +237,12 @@ const insight: Flow = {
   lead: ["장소 화면에서 콘텐츠로 넘어가지 못하면,", "*저장하지 못했다*"],
   sub: ["장소 상세 화면을 연 10명 중 콘텐츠를 연 6명은 5명이 저장,", "콘텐츠를 열지 않은 4명은 모두 실패"],
   note: { x: 100, y: 976, lines: ["한계: 완료 11명 · 장소형 검색어로 진행", "고친 뒤 다시 테스트하지 않음"] },
-  bare: true,
-  top: 260,
+  heading: "h2",
+  over: true,
+  /* 제목(장표 y120)부터 보여 준다. 제목·설명은 장표 왼쪽 위에 겹쳐 놓인다 */
+  top: 100,
+  /* 장표 아래 끝(1080)에서 자른다: 제목이 장표 안에 있어 높이를 아껴야 폰이 다른 장표와 같은 크기가 된다 */
+  bottom: 1080,
   tags: [
     { x: 601, y: 276, text: "Before" },
     { x: 1005, y: 276, text: "After", blue: true },
@@ -349,12 +353,19 @@ function Slide({ flow }: { flow: Flow }) {
 
   return (
     <article className={flow.over ? "kg-flow kg-flow-over" : "kg-flow"} data-flow={flow.name} style={flow.over ? { ["--ar" as string]: SLIDE_W / h } : undefined}>
-      {!flow.bare && (
       <div className="kg-flow-head">
-        <p className="kg-flow-name"><span>{flow.kicker ?? "Key Flow"}</span>{flow.name}</p>
-        <h3>
-          <Lead lead={flow.lead} />
-        </h3>
+        {flow.heading === "h2" ? (
+          <h2>
+            <Lead lead={flow.lead} />
+          </h2>
+        ) : (
+          <>
+            <p className="kg-flow-name"><span>{flow.kicker ?? "Key Flow"}</span>{flow.name}</p>
+            <h3>
+              <Lead lead={flow.lead} />
+            </h3>
+          </>
+        )}
         {flow.sub && (
           <p className="kg-flow-sub">
             {flow.sub.map((line) => (
@@ -363,7 +374,6 @@ function Slide({ flow }: { flow: Flow }) {
           </p>
         )}
       </div>
-      )}
 
       {/* PC: 포트폴리오 장표 배치 그대로 */}
       <div className="kg-slide" style={{ aspectRatio: `${SLIDE_W} / ${h}`, ["--ar" as string]: SLIDE_W / h }}>
@@ -591,14 +601,6 @@ export function KeepgoingCase() {
       {/* 14쪽 평가 인사이트 */}
       <section className="kg-section" aria-labelledby="kg-insight">
         <Label step="4" id="kg-insight">평가 인사이트</Label>
-        <h2>
-          <Lead lead={insight.lead} />
-        </h2>
-        <p className="kg-flow-sub">
-          {insight.sub?.map((line) => (
-            <span key={line}>{line}</span>
-          ))}
-        </p>
         <div className="kg-flows kg-insight">
           <Slide flow={insight} />
         </div>

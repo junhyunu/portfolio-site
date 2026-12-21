@@ -401,7 +401,7 @@ function Slide({ flow }: { flow: Flow }) {
           </p>
         ))}
         <Wires flow={flow} />
-        {flow.note && (
+        {flow.note && !flow.over && (
           <p className="kg-slide-note" style={{ left: pct(flow.note.x, SLIDE_W), top: pct(flow.note.y - flow.top, h) }}>
             {flow.note.lines.map((line) => (
               <span key={line}>{line}</span>
@@ -422,6 +422,14 @@ function Slide({ flow }: { flow: Flow }) {
           </p>
         ))}
       </div>
+
+      {flow.note && flow.over && (
+        <p className="kg-over-note" style={{ ["--nb" as string]: SLIDE_H - flow.note.y - 45 }}>
+          {flow.note.lines.map((line) => (
+            <span key={line}>{line}</span>
+          ))}
+        </p>
+      )}
 
       {/* 좁은 화면: 화면은 옆으로 넘기고, 설명은 아래에 차례로 */}
       <div className="kg-slide-m">

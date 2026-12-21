@@ -1261,6 +1261,24 @@ main[tabindex="-1"]:focus { outline: none; }
   .hs-story span { display: inline; }
 }
 
+/* 킵고잉 과정 · 배운 점: dots 카드(.dt-proc · .dt-lessons)를 쓰되, 그림 칸은 낮게, 글은 두 줄씩 */
+.kg-proc .dt-proc-visual { height: 150px; padding-top: 20px; }
+.kg-proc-shots { display: flex; gap: 10px; justify-content: center; height: 100%; }
+.kg-proc-shots img { width: 80px; height: auto; border-radius: 10px 10px 0 0; box-shadow: 0 0 0 1px rgb(20 24 31 / 8%); }
+.kg-proc .dt-mini-rows li { padding: 6px 0; }
+.kg-proc .dt-mini-rows .kg-proc-new { color: var(--blue); font-weight: 600; }
+.kg-proc .dt-proc-text { padding: 24px 28px 28px; }
+.kg-proc .dt-proc-text h3, .kg-lessons .dt-lesson h3 { font-size: 20px; }
+.kg-proc .dt-proc-text h3 span, .kg-proc-desc span, .kg-lessons .dt-lesson h3 span, .kg-lessons .dt-lesson-body span { display: block; }
+.kg-proc-desc { margin-top: 12px; color: var(--ink-soft); font-size: var(--small); line-height: 1.6; word-break: keep-all; }
+.kg-proc .dt-proc-num { padding-top: 20px; }
+.kg-proc .dt-proc-num strong { font-size: 36px; }
+.kg-lessons .dt-lesson { padding: 28px; }
+.kg-lessons .dt-lesson h3 { margin: 10px 0 14px; }
+@media (max-width: 768px) {
+  .kg-proc .dt-proc-text h3, .kg-lessons .dt-lesson h3 { font-size: 18px; }
+}
+
 /* 킵고잉 유저 테스트(13·14쪽). 제목 아래 회색 설명, 장표 아래 한계 */
 .kg-flow-sub { margin-top: 16px; color: #767676; line-height: 1.6; }
 .kg-flow-sub span, .kg-flow-note span { display: block; }

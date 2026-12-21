@@ -185,20 +185,41 @@ const states = [
   { src: "state-empty", title: "킵이 비었을 때", alt: "‘아직 저장한 콘텐츠가 없어요’ 문구와 여행 정보 검색하기 버튼이 있는 킵 화면." },
 ];
 
-const aiDid = [
-  "프로토타입 제작",
-  "유저 테스트 제작",
-  "빈 화면, 오류, 로딩 등 화면 제작",
-  "디자인 시스템 고도화",
-  "처음 Figma로 디자인한 것을 정리해, 이후 화면을 고도화할 때 AI로 빠르게 화면 제작·수정",
+/** 과정: dots와 같은 형식의 카드 3장. 제목·설명 두 줄은 사용자가 정한 문구, 숫자는 근거 문서 그대로 */
+const procSteps: { step: string; title: string[]; desc: string[]; num?: string; note: string }[] = [
+  {
+    step: "01 프로토타입",
+    title: ["디자인은 Figma에서,", "구현은 Claude Code로"],
+    desc: ["실제 흐름을 써 보며 확인할 수 있게,", "Figma 디자인 기반 Claude Code로 제작"],
+    note: "상황별 화면은 Claude 시안을 조정해 확정",
+  },
+  {
+    step: "02 디자인 시스템",
+    title: ["화면을 고칠 때마다", "디자인 시스템도 점검"],
+    desc: ["화면 일관성을 위해,", "화면 수정 때마다 Claude Code로 점검·수정·추가"],
+    /* 컴포넌트목록_배포앱기준_2026-12-11.md: 바뀜 10 + 새로 19 */
+    num: "29개",
+    note: "화면에 맞춰 고치거나 새로 만든 컴포넌트",
+  },
+  {
+    step: "03 유저 테스트",
+    title: ["참가자 행동을", "자동으로 기록하고 분석"],
+    desc: ["결과를 바로 확인할 수 있게, Supabase로", "답변·이동 화면 자동 기록, Claude로 분석"],
+    num: "11명",
+    note: "비대면 사용성 테스트",
+  },
 ];
 
-const iDecided = [
-  ["홈 화면에 무엇을 둘까?", "저장보다 둘러보기에 힘을 주고, 저장한 콘텐츠는 함께 보이게 했다"],
-  ["저장된 걸 확실히 인지시키려면 무엇을 활용해야 할까?", "검색할 때와 근처에 왔을 때, 저장한 콘텐츠를 먼저 알려 줬다"],
-  ["쌓이는 저장 콘텐츠를 어떻게 깔끔하게 인지시킬까?", "정보와 버튼을 카드 하나로 묶어, 하나하나 구분되게 했다"],
-  ["AI 추천 핵심 내용을 어떻게 보여 줄까?", "맨 위에 두고, 아래 콘텐츠가 밀리지 않게 접었다"],
+/* 디자인 시스템 카드 그림: 컴포넌트목록_배포앱기준_2026-12-11.md에서 고른 예 */
+const dsRows: [string, string][] = [
+  ["버튼/기본", "바뀜"],
+  ["탭/킵 카테고리", "바뀜"],
+  ["칩/적용된 필터", "새로"],
+  ["토글", "새로"],
 ];
+
+/* 유저 테스트 카드 그림: 테스트 화면 흐름(미션 1 진행 → 저장하기 → 미션 1 질문) */
+const utShots = ["ut-flow-1", "ut-flow-2", "ut-flow-3"];
 
 const beforeAfter = [
   ["저장할 때", "여러 플랫폼과 카톡 ‘나에게 보내기’에 흩어 저장했다", "보던 원문에서 바로, 카테고리를 골라 한 곳에 저장한다"],
@@ -207,10 +228,24 @@ const beforeAfter = [
   ["잊었을 때", "저장해 놓고 깜빡하고 또 찾았다", "저장해 둔 콘텐츠를 잊지 않고 꺼내 쓸 수 있게 알려준다"],
 ];
 
-const lessons = [
-  { label: "배운 점 1", title: "리서치가 서비스의 중심을 바꿨다", body: "처음엔 한 곳에서 탐색하는 것을 중심으로 생각했지만, 리서치 뒤 저장한 정보를 다시 꺼내 쓰는 쪽으로 중심을 옮겼다." },
-  { label: "배운 점 2", title: "기능을 정한 뒤에도,\n화면에서 다시 고민해야 했다", body: "기능이 정해져도 어떻게 보여 줄지는 또 다른 문제였다." },
-  { label: "아쉬운 점", title: "디자인 결정을 사용자에게 확인하지 못했다", body: "그 결정이 맞았는지 근거로 말할 수 없다. 다음 프로젝트에서는 UT를 통해 사용성을 테스트해 보고 싶다." },
+/** 배운 점: 제목은 Figma 마무리 장표 문장, 본문은 두 줄 */
+const lessons: { label: string; title: [string, string]; body: string[]; next?: boolean }[] = [
+  {
+    label: "배운 점 01",
+    title: ["리서치로 진짜 문제를 찾는 게", "먼저였다"],
+    body: ["반복 검색이 불편할 거라는 가설은 0/6,", "실제 불편은 저장한 정보를 다시 찾는 것(5/6)"],
+  },
+  {
+    label: "배운 점 02",
+    title: ["기능을 정하는 것과 화면으로 푸는 것은", "다른 문제였다"],
+    body: ["같은 AI 요약도,", "검색은 상단에 접어서 · 킵은 바텀시트로 노출"],
+  },
+  {
+    label: "아쉬운 점과 다음",
+    title: ["고친 화면을", "다시 테스트하지 못했다"],
+    body: ["고친 뒤 다시 테스트하지 않아,", "다음엔 ‘오사카에서 교토 가는 법’ 같은 검색어로도 저장 미션을 해 볼 것"],
+    next: true,
+  },
 ];
 
 function Label({ step, sub, children, id }: { step: string; sub?: string; children: React.ReactNode; id?: string }) {
@@ -614,36 +649,55 @@ export function KeepgoingCase() {
         </div>
       </section>
 
+      {/* 과정: dots와 같은 형식(그림 + 단계 · 제목 · 설명 두 줄 · 숫자) */}
       <section className="kg-section" aria-labelledby="kg-process">
         <Label step="5" id="kg-process">과정</Label>
-        <div className="kg-process">
-          <div>
-            <h3>AI가 한 것</h3>
-            <ul className="kg-ai">
-              {aiDid.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <div className="kg-states">
-              {states.map((state) => (
-                <figure key={state.src}>
-                  <Image src={`/images/keepgoing/${state.src}.webp`} alt={state.alt} width={786} height={1704} sizes="120px" />
-                  <figcaption>{state.title}</figcaption>
-                </figure>
-              ))}
+        <h2>
+          <Lead lead={["결정은 직접 하고,", "*제작·검증은 AI로*"]} />
+        </h2>
+        <div className="dt-proc kg-proc">
+          {procSteps.map((item, i) => (
+            <div key={item.step} className="dt-proc-card">
+              <div className="dt-proc-visual" aria-hidden="true">
+                {i === 1 ? (
+                  <div className="dt-mini">
+                    <p className="dt-mini-head">컴포넌트 점검</p>
+                    <ul className="dt-mini-rows">
+                      {dsRows.map(([name, state]) => (
+                        <li key={name}>
+                          <span>{name}</span>
+                          <span className={state === "새로" ? "kg-proc-new" : undefined}>{state}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : (
+                  <div className="kg-proc-shots">
+                    {(i === 0 ? states.map((st) => st.src) : utShots).map((src) => (
+                      <Image key={src} src={`/images/keepgoing/${src}.webp`} alt="" width={i === 0 ? 786 : 420} height={i === 0 ? 1704 : 909} sizes="80px" />
+                    ))}
+                  </div>
+                )}
+              </div>
+              <div className="dt-proc-text">
+                <p className="dt-proc-step">{item.step}</p>
+                <h3>
+                  {item.title.map((line) => (
+                    <span key={line}>{line}</span>
+                  ))}
+                </h3>
+                <p className="kg-proc-desc">
+                  {item.desc.map((line) => (
+                    <span key={line}>{line}</span>
+                  ))}
+                </p>
+                <p className="dt-proc-num">
+                  {item.num && <strong>{item.num}</strong>}
+                  <span>{item.note}</span>
+                </p>
+              </div>
             </div>
-          </div>
-          <div>
-            <h3>내가 결정한 것</h3>
-            <ol className="kg-decide">
-              {iDecided.map(([question, answer]) => (
-                <li key={question}>
-                  <strong>{question}</strong>
-                  <span>{answer}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
+          ))}
         </div>
       </section>
 
@@ -652,19 +706,20 @@ export function KeepgoingCase() {
         <h2>
           <Lead lead={["리서치로 문제를 찾고,", "디자인으로 푸는 법을 배움"]} />
         </h2>
-        <div className="kg-cards">
-          {lessons.map((lesson) => (
-            <div key={lesson.label}>
-              <p className="kg-card-label">{lesson.label}</p>
+        <div className="dt-lessons kg-lessons">
+          {lessons.map((item) => (
+            <div key={item.label} className={item.next ? "dt-lesson dt-lesson-next" : "dt-lesson"}>
+              <p className="dt-lesson-label">{item.label}</p>
               <h3>
-                {lesson.title.split("\n").map((line, i) => (
-                  <span key={line}>
-                    {i > 0 && <br />}
-                    {line}
-                  </span>
+                {item.title.map((line) => (
+                  <span key={line}>{line}</span>
                 ))}
               </h3>
-              <p className="kg-card-body">{lesson.body}</p>
+              <p className="dt-lesson-body">
+                {item.body.map((line) => (
+                  <span key={line}>{line}</span>
+                ))}
+              </p>
             </div>
           ))}
         </div>

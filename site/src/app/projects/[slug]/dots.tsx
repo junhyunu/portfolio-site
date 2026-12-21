@@ -176,30 +176,22 @@ const docs = [
 ];
 
 /* 6. Retrospective 회고 장표 그대로 */
-const lessons = [
+/** 배운 점: 제목은 Figma 회고 장표 그대로, 본문은 '깨달음'(사용자와 정한 문구). 카드 폭에 맞게 뜻이 끊기지 않는 곳에서 줄을 나눔 */
+const lessons: { label: string; title: [string, string]; body: string[]; next?: boolean }[] = [
   {
     label: "배운 점 01",
     title: ["보이는 화면만큼,", "누구나 쓸 수 있는지가 중요했다"],
-    body: [
-      "화면 검수를 자동화하고 나서야 키보드 초점, 화면 읽기, 흐린 글자 같은 접근성 문제를 발견했습니다.",
-      "공직에서는 고령 농가의 특성을 먼저 살폈는데, 내 서비스에서는 보이는 화면에만 집중하고 있었습니다.",
-    ],
+    body: ["공직에선 고령 농가의 특성부터 살폈지만,", "내 서비스에선 키보드나 화면 읽기로", "쓰는 사람의 접근성을 놓침"],
   },
   {
     label: "배운 점 02",
     title: ["일단 만들어 봐야", "진짜 막히는 곳이 보였다"],
-    body: [
-      "머릿속 생각을 AI에게 말로 설명하며 6일 만에 동작하는 서비스를 만들었습니다.",
-      "만들었기에 UT에서 5명 모두 결과 단계에서 막힌다는 걸 확인할 수 있었습니다.",
-    ],
+    body: ["UT를 통해,", "역량은 찾아도 성과를 쓰는 데서", "막힌다는 걸 알 수 있었음"],
   },
   {
     label: "아쉬운 점과 다음",
     title: ["고친 결과 단계를", "다시 확인하지 못했다"],
-    body: [
-      "UT 후 질문 방식을 바꿨지만 실제 사용자로 재검증하지 않았고, 참가자가 5명이라 경향으로만 해석했습니다.",
-      "다음에는 결과 단계를 다시 검증하고, 흩어진 경험이 이어지는 모습을 시각화해 보고 싶습니다.",
-    ],
+    body: ["숫자 대신 반응·변화로", "성과를 말하도록 질문을 바꿨지만,", "바꾼 질문으로 성과를 채울 수 있는지", "다시 검증하지 못함"],
     next: true,
   },
 ];
@@ -661,18 +653,20 @@ export function DotsCase() {
         <h2>
           <Lead lead={["직접 만들고 시험하며,", "누구나 쓸 수 있는 화면을 배웠습니다"]} />
         </h2>
-        <div className="dt-lessons">
+        <div className="dt-lessons kg-lessons">
           {lessons.map((item) => (
             <div key={item.label} className={item.next ? "dt-lesson dt-lesson-next" : "dt-lesson"}>
               <p className="dt-lesson-label">{item.label}</p>
               <h3>
-                <Lead lead={item.title as [string, string]} />
+                {item.title.map((line) => (
+                  <span key={line}>{line}</span>
+                ))}
               </h3>
-              {item.body.map((p) => (
-                <p key={p} className="dt-lesson-body">
-                  {p}
-                </p>
-              ))}
+              <p className="dt-lesson-body">
+                {item.body.map((line) => (
+                  <span key={line}>{line}</span>
+                ))}
+              </p>
             </div>
           ))}
         </div>

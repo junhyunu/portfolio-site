@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>홈 상단 시안 · 빛의 구 (밝은 바탕)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+<style>
+  :root { --bg: #ffffff; --stage: radial-gradient(70% 60% at 50% 45%, #eef3fd 0%, #ffffff 72%); --ink: #14181f; --ink-soft: rgb(20 24 31 / 72%); --ink-faint: rgb(20 24 31 / 50%); --tag-bg: #14181f; --tag-ink: #fff; --edge: 32px; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: "Pretendard Variable", Pretendard, sans-serif; -webkit-font-smoothing: antialiased; word-break: keep-all; }
+  .tag { position: fixed; left: 16px; bottom: 16px; z-index: 9; padding: 6px 10px; border-radius: 8px; background: var(--tag-bg); color: var(--tag-ink); font-size: 12px; }
+
+  .intro { position: relative; height: 900svh; }
+  .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--stage); cursor: grab; touch-action: pan-y; }
+  .stage.dragging { cursor: grabbing; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .lead { position: absolute; left: var(--edge); right: var(--edge); top: 50%; transform: translateY(-50%); max-width: 1280px; margin: 0 auto; pointer-events: none; }
+  .lead h1 { font-size: clamp(32px, 5vw, 74px); line-height: 1.3; letter-spacing: -0.035em; font-weight: 700; }
+  .lead h1 .ln { display: block; will-change: opacity, transform; }
+  .lead h1 .period { display: inline-block; width: 0.2em; height: 0.2em; margin-left: 0.05em; border-radius: 50%; vertical-align: baseline; }
+  .lead p { margin-top: 30px; max-width: 46em; color: var(--ink-soft); font-size: clamp(16px, 1.3vw, 19px); line-height: 1.7; will-change: opacity, transform; }
+
+  /* 지금 다가간 경험의 이름표 */
+  .label { position: absolute; left: 0; top: 0; max-width: min(560px, 62vw); pointer-events: none; will-change: transform, opacity; }
+  .label time { display: block; color: var(--ink-faint); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .label strong { display: block; margin-top: 4px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+  .label p { margin-top: 10px; color: var(--ink-soft); font-size: 17px; line-height: 1.6; }
+  /* 줄은 의미 단위로 직접 나눈다 */
+  .label p span, .lead p span { display: block; }
+
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hint { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); color: var(--ink-faint); font-size: 13px; pointer-events: none; }
+  .next { height: 70svh; margin: 0 var(--edge) var(--edge); border-radius: 28px; background: #cceaff; display: grid; place-items: center; color: rgb(20 24 31 / 45%); font-size: 15px; }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+</head>
+<body>
+<p class="tag">시안 · 빛의 구 · 밝은 바탕</p>
+<section class="intro" aria-label="소개">
+  <div class="stage" id="stage">
+    <canvas id="c" aria-hidden="true"></canvas>
+    <div class="lead">
+      <h1>
+        <span class="ln">리서치로 가설을 확인하고,</span>
+        <span class="ln">직접 만들어 검증하는</span>
+        <span class="ln">프로덕트 디자이너 전현우입니다<span class="period" id="period" aria-hidden="true"></span><span class="sr">.</span></span>
+      </h1>
+      <p id="story"><span>디자인을 하기 전 공직 약 5년 동안에도,</span><span>고령 농가를 위해 대면 교육을 열며 현장에서 사용자의 불편을 풀었습니다.</span></p>
+    </div>
+    <div class="label" id="label"><time></time><strong></strong><p></p></div>
+    <p class="hint" id="hint">드래그해서 돌려 보고, 스크롤하면 다가갑니다</p>
+  </div>
+</section>
+<div class="next">아래로 킵고잉 프로젝트 패널이 이어집니다</div>
+
+<script type="module">
+  import * as THREE from "three";
+  const DARK = false;
+
+  /* 이력서 문장 그대로, 가장 옛날부터 */
+  const exps = [
+    { time: "2019.10 - 2020.04", name: "양평군청", text: ["농지법 행정집행, 보조사업 집행"] },
+    { time: "2020.10 - 2022.03", name: "구리시청", text: ["3개 부서의 역할을 나눠,", "지연된 업무의 추진 계획을 3일 만에 수립"] },
+    { time: "2022.03 - 2025.03", name: "국립농산물품질관리원", text: ["고령 농가를 위한 대면 교육을 기획해", "약 80명 이수"] },
+    { time: "2026", name: "프로덕트 디자이너", text: ["사용자 인터뷰를 근거로 서비스 방향 전환을 제안했고,", "혼자 기획부터 배포까지 마친 경험이 있습니다."] },
+  ];
+
+  const stage = document.getElementById("stage");
+  const canvas = document.getElementById("c");
+  const period = document.getElementById("period");
+  const lines = [...document.querySelectorAll(".lead h1 .ln")];
+  const story = document.getElementById("story");
+  const label = document.getElementById("label");
+  const hint = document.getElementById("hint");
+  const intro = document.querySelector(".intro");
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const ease = (t) => { t = clamp(t); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  const lerp = (a, b, k) => a + (b - a) * k;
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene();
+  if (DARK) { scene.background = new THREE.Color(0x05080f); }
+  const cam = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+  const world = new THREE.Group();
+  scene.add(world);
+
+  /* 빛 한 점: 가운데는 또렷하고, 바깥으로 부드럽게 번진다 */
+  const glow = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: DARK ? THREE.AdditiveBlending : THREE.NormalBlending,
+    premultipliedAlpha: !DARK,  /* 밝은 바탕: 색을 미리 곱해 내보내야 번짐이 탁해지지 않는다 */
+    uniforms: { uTime: { value: 0 }, uPx: { value: 1 }, uFade: { value: 1 }, uWhite: { value: 0.55 } },
+    vertexShader: `
+      attribute float aSize; attribute vec3 aColor; attribute float aPhase; attribute float aLit;
+      uniform float uTime; uniform float uPx;
+      varying vec3 vColor; varying float vAlpha;
+      void main() {
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        float breathe = 0.85 + 0.15 * sin(uTime * 0.9 + aPhase);
+        float depth = clamp((-mv.z - 1.5) / 14.0, 0.0, 1.0);
+        gl_PointSize = aSize * (1.0 + aLit * 1.2) * breathe * uPx * 60.0 / -mv.z;
+        vColor = aColor;
+        vAlpha = mix(1.0, 0.45, depth) * min(1.0, 0.8 + 0.4 * aLit);
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: `
+      uniform float uFade; uniform float uWhite; varying vec3 vColor; varying float vAlpha;
+      void main() {
+        float d = length(gl_PointCoord - 0.5) * 2.0;
+        if (d > 1.0) discard;
+        float core = exp(-d * d * 18.0);
+        float halo = exp(-d * 2.6) * (1.0 - d);
+        ${DARK
+          ? `vec3 c = vColor * (core * 1.6 + halo * 0.7) + vec3(1.0) * core * 0.6;
+             gl_FragColor = vec4(c * vAlpha * uFade, 1.0);`
+          : `float a = clamp(core * 0.95 + halo * 0.55, 0.0, 1.0);
+             vec3 c = mix(vColor, vec3(1.0), core * uWhite * 0.6);
+             a *= 0.9;
+             float fa = a * vAlpha * uFade;
+             gl_FragColor = vec4(c * fa, fa);`}
+      }`,
+  });
+
+  /* 구 위에 빛점을 고르게 흩뿌린다(정해진 씨앗값) */
+  let seed = 11;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const N = 520, R = 3;
+  const palette = DARK
+    ? [[0.75, 0.85, 1.0], [0.9, 0.93, 1.0], [0.6, 0.75, 1.0], [0.85, 0.8, 1.0]]
+    : [[0.32, 0.56, 1.0], [0.6, 0.44, 1.0], [0.25, 0.74, 0.98], [0.45, 0.66, 1.0]];
+  const pos = [], col = [], size = [], phase = [], lit = [], base = [];
+  for (let i = 0; i < N; i++) {
+    const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = i * 2.399963;
+    const rr = R * (0.82 + rnd() * 0.3);
+    const v = new THREE.Vector3(Math.cos(th) * r, y, Math.sin(th) * r).multiplyScalar(rr);
+    base.push(v.clone());
+    pos.push(v.x, v.y, v.z);
+    const c = palette[Math.floor(rnd() * palette.length)];
+    col.push(...c);
+    size.push(1.1 + Math.pow(rnd(), 3) * 7);
+    phase.push(rnd() * 6.28);
+    lit.push(0);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute("aColor", new THREE.Float32BufferAttribute(col, 3));
+  geo.setAttribute("aSize", new THREE.Float32BufferAttribute(size, 1));
+  geo.setAttribute("aPhase", new THREE.Float32BufferAttribute(phase, 1));
+  geo.setAttribute("aLit", new THREE.Float32BufferAttribute(lit, 1));
+  const dust = new THREE.Points(geo, glow);
+  world.add(dust);
+
+  /* 경험 빛 네 개: 구 위 서로 다른 쪽에 */
+  const expDir = [[-0.55, 0.45, 0.7], [0.75, 0.25, 0.6], [-0.2, -0.6, 0.78], [0.45, -0.35, -0.82]].map((d) => new THREE.Vector3(...d).normalize().multiplyScalar(R * 1.02));
+  const expColor = DARK ? [1.0, 0.86, 0.62] : [1.0, 0.62, 0.32];
+  const eGeo = new THREE.BufferGeometry();
+  eGeo.setAttribute("position", new THREE.Float32BufferAttribute(expDir.flatMap((v) => [v.x, v.y, v.z]), 3));
+  eGeo.setAttribute("aColor", new THREE.Float32BufferAttribute(expDir.flatMap(() => expColor), 3));
+  eGeo.setAttribute("aSize", new THREE.Float32BufferAttribute([5, 5, 5, 5], 1));
+  eGeo.setAttribute("aPhase", new THREE.Float32BufferAttribute([0, 1.6, 3.2, 4.8], 1));
+  eGeo.setAttribute("aLit", new THREE.Float32BufferAttribute([0, 0, 0, 0], 1));
+  const eMat = glow.clone();
+  eMat.uniforms = THREE.UniformsUtils.clone(glow.uniforms);
+  const expPts = new THREE.Points(eGeo, eMat);
+  world.add(expPts);
+
+  /* 경험을 잇는 빛의 궤적: 직선 대신 구 표면을 따라 휘는 호. 작은 빛 알갱이를 촘촘히 놓아 부드러운 빛줄기처럼 보이게 한다 */
+  const ARC = 90;
+  const arcBase = [];
+  for (let s = 0; s < 3; s++) for (let j = 0; j < ARC; j++) {
+    const u = j / (ARC - 1);
+    const a0 = expDir[s].clone().normalize(), a1 = expDir[s + 1].clone().normalize();
+    const ang = a0.angleTo(a1);
+    const d = a0.clone().multiplyScalar(Math.sin((1 - u) * ang)).add(a1.clone().multiplyScalar(Math.sin(u * ang))).divideScalar(Math.sin(ang));
+    arcBase.push(d.multiplyScalar(R * (1.02 + Math.sin(u * Math.PI) * 0.12)));   // 가운데가 살짝 떠오른 호
+  }
+  const tGeo = new THREE.BufferGeometry();
+  tGeo.setAttribute("position", new THREE.Float32BufferAttribute(arcBase.flatMap((v) => [v.x, v.y, v.z]), 3));
+  tGeo.setAttribute("aColor", new THREE.Float32BufferAttribute(arcBase.flatMap(() => (DARK ? [0.8, 0.88, 1.0] : [0.35, 0.55, 1.0])), 3));
+  tGeo.setAttribute("aSize", new THREE.Float32BufferAttribute(arcBase.map(() => 0), 1));
+  tGeo.setAttribute("aPhase", new THREE.Float32BufferAttribute(arcBase.map((_, i) => i * 0.35), 1));
+  tGeo.setAttribute("aLit", new THREE.Float32BufferAttribute(arcBase.map(() => 0), 1));
+  const tMat = glow.clone();
+  tMat.uniforms = THREE.UniformsUtils.clone(glow.uniforms);
+  const trail = new THREE.Points(tGeo, tMat);
+  world.add(trail);
+
+  /* 하나가 된 빛(마지막 마침표) */
+  const oneGeo = new THREE.BufferGeometry();
+  oneGeo.setAttribute("position", new THREE.Float32BufferAttribute([0, 0, 0], 3));
+  oneGeo.setAttribute("aColor", new THREE.Float32BufferAttribute(DARK ? [0.55, 0.72, 1.0] : [0.04, 0.34, 0.79], 3));
+  oneGeo.setAttribute("aSize", new THREE.Float32BufferAttribute([4], 1));
+  oneGeo.setAttribute("aPhase", new THREE.Float32BufferAttribute([0], 1));
+  oneGeo.setAttribute("aLit", new THREE.Float32BufferAttribute([1], 1));
+  const oneMat = glow.clone();
+  oneMat.uniforms = THREE.UniformsUtils.clone(glow.uniforms);
+  const one = new THREE.Points(oneGeo, oneMat);
+  one.visible = false;
+  oneMat.uniforms.uWhite.value = DARK ? 0.6 : 0.0;
+  scene.add(one);
+
+  /* 드래그로 돌려 보기(관성). 터치는 페이지 스크롤과 부딪혀서 받지 않는다 */
+  const userQ = new THREE.Quaternion();
+  let vx = 0, vy = 0, dragging = false, lx = 0, ly = 0;
+  stage.addEventListener("pointerdown", (e) => { if (e.pointerType === "touch") return; dragging = true; lx = e.clientX; ly = e.clientY; stage.classList.add("dragging"); stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener("pointermove", (e) => { if (!dragging) return; vx = (e.clientX - lx) * 0.005; vy = (e.clientY - ly) * 0.005; lx = e.clientX; ly = e.clientY; });
+  const end = () => { dragging = false; stage.classList.remove("dragging"); };
+  stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end);
+  const ax = new THREE.Vector3(), tmpQ = new THREE.Quaternion();
+  function spin(dx, dy) {
+    tmpQ.setFromAxisAngle(ax.set(0, 1, 0), dx); userQ.premultiply(tmpQ);
+    tmpQ.setFromAxisAngle(ax.set(1, 0, 0), dy); userQ.premultiply(tmpQ);
+  }
+
+  /* 경험 i가 카메라 쪽(조금 왼쪽)을 보도록 돌리는 회전 */
+  const faceDir = new THREE.Vector3(-0.32, 0.06, 1).normalize();
+  const faceQ = expDir.map((v) => new THREE.Quaternion().setFromUnitVectors(v.clone().normalize(), faceDir));
+  const centroid = expDir.reduce((a, v) => a.add(v), new THREE.Vector3()).multiplyScalar(0.25);
+  const allQ = new THREE.Quaternion().setFromUnitVectors(centroid.clone().normalize(), new THREE.Vector3(0, 0, 1));
+
+  let W = 0, H = 0, periodWorld = new THREE.Vector3(), periodPx = 10;
+  function layout() {
+    W = stage.clientWidth; H = stage.clientHeight;
+    renderer.setSize(W, H, false);
+    cam.aspect = W / H; cam.updateProjectionMatrix();
+    for (const m of [glow, eMat, oneMat, tMat]) m.uniforms.uPx.value = H / 900 * renderer.getPixelRatio();
+    /* 마침표 자리를 최종 카메라 기준 3D 위치로 */
+    const keep = lines[2].style.transform; lines[2].style.transform = "none";
+    const pr = period.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+    lines[2].style.transform = keep;
+    const sx = pr.left + pr.width * 0.5 - sr.left, sy = pr.top + pr.height * 0.5 - sr.top;
+    periodPx = pr.height;
+    const c2 = new THREE.PerspectiveCamera(40, W / H, 0.1, 100); c2.position.set(0, 0, 10); c2.lookAt(0, 0, 0); c2.updateMatrixWorld();
+    const v = new THREE.Vector3((sx / W) * 2 - 1, -(sy / H) * 2 + 1, 0.5).unproject(c2);
+    periodWorld = c2.position.clone().addScaledVector(v.sub(c2.position).normalize(), 6);
+  }
+
+  const q = new THREE.Quaternion(), v = new THREE.Vector3();
+  let shown = -1, ps = 0;
+  const clock = new THREE.Clock();
+  function frame() {
+    const t = clock.getElapsedTime();
+    /* 스크롤 위치를 그대로 쓰지 않고 부드럽게 따라가게 한다(휠 한 번에 툭 넘어가지 않게) */
+    const target = clamp(-intro.getBoundingClientRect().top / (intro.offsetHeight - innerHeight));
+    ps += (target - ps) * 0.07;
+    const p = ps;
+    for (const m of [glow, eMat, oneMat]) m.uniforms.uTime.value = t;
+
+    /* 첫 화면: 천천히 돌고, 드래그하면 관성으로 */
+    if (!dragging) { vx *= 0.94; vy *= 0.94; }
+    spin(vx + (1 - ease(p / 0.06)) * 0.0016, vy);
+
+    /* 시간표: 이력마다 '다가가기(0.05) → 머물기(0.10)'. 머무는 동안 이름표를 읽을 수 있다 */
+    const ARR = [0.13, 0.28, 0.43, 0.58];
+    let idx = 0, k = 1;
+    for (let i = 1; i < 4; i++) if (p >= ARR[i] - 0.05) { idx = i; k = ease((p - (ARR[i] - 0.05)) / 0.05); }
+    const into = ease((p - 0.03) / 0.1);                 // 사용자 회전 → 정해진 회전으로
+    if (p < 0.68) {
+      q.slerpQuaternions(idx === 0 ? faceQ[0] : faceQ[idx - 1], faceQ[idx], idx === 0 ? 1 : k);
+    } else {
+      q.slerpQuaternions(faceQ[3], allQ, ease((p - 0.68) / 0.07));
+    }
+    world.quaternion.slerpQuaternions(userQ, q, into);
+
+    /* 카메라: 밖에서 → 경험 가까이 → 다시 물러나 넷을 함께 */
+    const near = ease((p - 0.05) / 0.08);
+    const back = ease((p - 0.68) / 0.07);
+    cam.position.set(0, 0, lerp(lerp(11, 6.4, near), 10, back));
+    cam.lookAt(0, 0, 0);
+
+    /* 지나온 경험 빛은 켜진 채로 */
+    const eLit = eGeo.attributes.aLit;
+    for (let i = 0; i < 4; i++) eLit.setX(i, ease((p - (ARR[i] - 0.03)) / 0.03));
+    eLit.needsUpdate = true;
+
+    /* 연결 → 하나로 */
+    /* 빛의 궤적: 다음 경험으로 이동하는 동안 그 사이 호가 앞에서부터 그려지고, 맨 앞 알갱이가 가장 밝다(혜성처럼) */
+    const tSize = tGeo.attributes.aSize, tLit = tGeo.attributes.aLit;
+    for (let s = 0; s < 3; s++) {
+      const prog = clamp((p - (ARR[s + 1] - 0.05)) / 0.05);
+      for (let j = 0; j < ARC; j++) {
+        const u = j / (ARC - 1), i = s * ARC + j;
+        const on = u <= prog ? 1 : 0;
+        const head = prog < 1 ? Math.max(0, 1 - Math.abs(u - prog) * 12) : 0;
+        tSize.setX(i, on * (0.9 + head * 2.2));
+        tLit.setX(i, head);
+      }
+    }
+    tSize.needsUpdate = true; tLit.needsUpdate = true;
+    tMat.uniforms.uTime.value = t;
+    tMat.uniforms.uFade.value = 1 - ease((p - 0.84) / 0.04);
+    const merge = ease((p - 0.81) / 0.06);
+    const ePos = eGeo.attributes.position;
+    expDir.forEach((d, i) => { v.copy(d).lerp(centroid, merge); ePos.setXYZ(i, v.x, v.y, v.z); });
+    ePos.needsUpdate = true;
+    const tp = tGeo.attributes.position;
+    arcBase.forEach((b, i) => { v.copy(b).lerp(centroid, merge); tp.setXYZ(i, v.x, v.y, v.z); });
+    tp.needsUpdate = true;
+    /* 작은 빛들은 바깥으로 퍼지며 사라진다 */
+    const scatter = ease((p - 0.81) / 0.09);
+    const dp = geo.attributes.position;
+    for (let i = 0; i < N; i++) { const b = base[i]; dp.setXYZ(i, b.x * (1 + scatter * 1.6), b.y * (1 + scatter * 1.6), b.z * (1 + scatter * 1.6)); }
+    dp.needsUpdate = true;
+    glow.uniforms.uFade.value = 1 - scatter;
+
+    /* 하나가 된 빛이 마침표 자리로 */
+    const fly = ease((p - 0.87) / 0.07);
+    world.updateMatrixWorld();
+    const cWorld = centroid.clone().applyMatrix4(world.matrixWorld);
+    one.visible = merge > 0.95;
+    eMat.uniforms.uFade.value = one.visible ? 0 : 1;
+    one.position.copy(cWorld).lerp(periodWorld, fly);
+    const oneSize = one.geometry.attributes.aSize;
+    const camDist = cam.position.distanceTo(one.position);
+    /* 빛의 또렷한 가운데가 마침표 크기쯤 되도록 */
+    /* 빛의 또렷한 가운데(점 크기의 약 1/3)가 마침표 점 크기가 되도록 */
+    const targetPx = (3.0 * periodPx * camDist) / (2.2 * (H / 900) * 60);
+    /* 합쳐지는 순간 한 번 크게 반짝였다가 마침표 크기로 */
+    const flash = Math.sin(clamp((p - 0.84) / 0.06) * Math.PI);
+    oneSize.setX(0, lerp(9 + flash * 10, targetPx, fly)); oneSize.needsUpdate = true;
+
+    renderer.render(scene, cam);
+
+    /* 이름표: 지금 다가간 경험 옆. 도착하면 나타나고, 다음으로 떠나기 전에 사라진다 */
+    if (idx !== shown) {
+      shown = idx;
+      label.querySelector("time").textContent = exps[idx].time;
+      label.querySelector("strong").textContent = exps[idx].name;
+      label.querySelector("p").innerHTML = exps[idx].text.map((s) => `<span>${s}</span>`).join("");
+    }
+    const a0 = ARR[idx];
+    const la = ease((p - (a0 - 0.01)) / 0.025) * (1 - ease((p - (a0 + 0.085)) / 0.015));
+    v.copy(expDir[idx]).applyMatrix4(world.matrixWorld).project(cam);
+    const lx2 = (v.x * 0.5 + 0.5) * W, ly2 = (-v.y * 0.5 + 0.5) * H;
+    label.style.transform = `translate(${lx2 + 40}px, ${ly2 - 40}px)`;
+    label.style.opacity = String(la);
+
+    /* 문장 */
+    lines.forEach((l, i) => { const a = ease((p - 0.9 - i * 0.02) / 0.05); l.style.opacity = String(a); l.style.transform = `translateY(${(1 - a) * 16}px)`; });
+    const s = ease((p - 0.96) / 0.035);
+    story.style.opacity = String(s); story.style.transform = `translateY(${(1 - s) * 14}px)`;
+    hint.style.opacity = String(1 - clamp(p / 0.04));
+    requestAnimationFrame(frame);
+  }
+  addEventListener("resize", layout);
+  document.fonts.ready.then(() => { layout(); frame(); });
+</script>
+</body>
+</html>

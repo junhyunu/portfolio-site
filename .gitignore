@@ -1,0 +1,12 @@
+# 이력서·포트폴리오 PDF(용량·개인정보)는 올리지 않는다
+*.pdf
+# 영상 시험판 폴더
+시험판/
+# 지금 사이트에서 쓰지 않는 영상
+site/public/videos/keepgoing-intro.mp4
+# 개인 설정
+.claude/settings.local.json
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

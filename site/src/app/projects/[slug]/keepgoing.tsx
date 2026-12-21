@@ -1,0 +1,578 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ProtoEmbed } from "@/components/proto-embed";
+import { PhoneVideo } from "@/components/phone-video";
+
+/*
+ * 킵고잉 케이스. 포트폴리오 PDF(4~12쪽)의 짜임을 웹으로 옮겼다.
+ * 한 장 = 작은 라벨 + 두 줄 헤드라인 + 가운데 화면 + 양옆 짧은 설명.
+ * 순서는 3차 프로젝트 가이드(문제 → 결과 → 유저 테스트 → 과정 → 배운 점 → 링크).
+ * 글은 PDF·회고 장표·이력서 문장을 고르기만 하고 고쳐 쓰지 않았다.
+ */
+
+const PROTOTYPE = "https://keepgoing-two.vercel.app/";
+
+/*
+ * 주요 화면은 포트폴리오 PDF 7~12쪽 장표를 그대로 옮겼다.
+ * 좌표는 장표(1920×1080) 기준 숫자이고, 화면에서는 같은 비율로 줄어든다.
+ * 화면 이미지는 PDF가 아니라 Figma 원본 프레임에서 2배로 받았다.
+ */
+/** cut: 이 높이(장표 기준)에서 화면을 잘라 보여 준다 */
+type Shot = { src: string; alt: string; x: number; y: number; w: number; h?: number; cut?: number };
+/** a: l = 왼쪽 정렬(x가 글 시작), r = 오른쪽 정렬(x가 글 끝) */
+/** w: 글이 넘으면 안 되는 너비(장표 기준). 작은 화면에서 글자가 최소 크기에 걸려 옆 화면을 덮을 때만 줄을 바꾼다 */
+type Callout = { a: "l" | "r"; x: number; y: number; label?: string; title: string; big?: boolean; body: string[]; w?: number };
+/** pts: 글 쪽 점 → 화면 쪽 동그라미. arrow면 끝을 화살촉으로. */
+type Wire = { pts: [number, number][]; end: "ring" | "arrow"; start?: boolean };
+type Box = { x: number; y: number; w: number; h: number; r: number };
+type Flow = {
+  name: string;
+  lead: [string, string];
+  top: number;
+  /** 장표를 자를 아래 끝. 없으면 slideBottom이 폰에 맞춰 정한다. 다른 장표처럼 제목과 함께 한 화면에 들어오게 줄어든다. */
+  bottom?: number;
+  shots: Shot[];
+  callouts: Callout[];
+  wires: Wire[];
+  boxes?: Box[];
+  bracket?: { x: number; y1: number; y2: number };
+  /** 장표처럼 제목이 장표 왼쪽 위에 겹쳐 놓인다(오른쪽 화면이 제목 옆 위쪽까지 올라감). PC에서만 */
+  over?: boolean;
+};
+
+const flows: Flow[] = [
+  {
+    name: "홈",
+    lead: ["검색어가 없어도 *탐색을 시작하고*,", "저장한 콘텐츠로 바로 이어지는 홈"],
+    /* 장표 화면 구성 그대로(0~1080): 제목은 장표 왼쪽 위에 겹쳐 놓고, 오른쪽 화면은 제목 옆 장표 맨 위부터 이어진다 */
+    over: true,
+    top: 0,
+    bottom: 1080,
+    shots: [
+      { src: "home-full-v2", alt: "킵고잉 홈 위쪽. 검색창, 추천 검색어 칩, 최근 추가한 킵 콘텐츠가 차례로 있다.", x: 125, y: 324, w: 500, h: 2957 },
+      { src: "home-full-v2", alt: "킵고잉 홈을 아래로 내린 모습. 교토 여행자들이 많이 저장한 콘텐츠, 모두가 찾는 교토 여행지, 디저트 맛집 추천이 이어진다.", x: 1295, y: -745, w: 500, h: 2957 },
+    ],
+    callouts: [
+      { a: "l", x: 745, y: 494, title: "추천 검색어", body: ["검색어를 정하지 못해도 바로 탐색할 수 있게,", "검색창 하단에 원탭 검색 칩으로 제공"] },
+      { a: "r", x: 1153, y: 705, title: "내 검색 기반 추천", body: ["놓치기 쉬운 콘텐츠를 발견할 수 있게,", "검색 기록 기반 맞춤 묶음 제공"] },
+      { a: "l", x: 745, y: 916, title: "최근 추가한 킵 콘텐츠", body: ["저장한 콘텐츠에 바로 접근할 수 있게,", "추천 영역보다 상단에 배치"] },
+    ],
+    wires: [
+      /* 콜아웃끼리 붙지 않게 위아래로 벌리고 선을 꺾어 이은 예전 배치(사용자 요청) */
+      { pts: [[733, 509], [663, 509], [603, 569]], end: "ring", start: true },
+      { pts: [[1164, 720], [1261, 720]], end: "ring", start: true },
+      { pts: [[733, 931], [663, 931], [603, 871]], end: "ring", start: true },
+    ],
+    bracket: { x: 1261, y1: 30, y2: 1050 },
+  },
+  {
+    name: "검색",
+    lead: ["검색 의도에 따라,", "*장소는 지도로, 정보는 콘텐츠로* 우선 노출"],
+    top: 280,
+    shots: [
+      { src: "search-place-v2", alt: "‘교토 단풍 명소’ 검색 결과. 위쪽 지도에 장소 핀이 있고, 아래 시트는 콘텐츠 탭이 먼저 열려 AI 추천 핵심 내용과 블로그 글 목록이 보인다.", x: 593, y: 305, w: 330 },
+      { src: "search-context", alt: "‘오사카에서 교토 가는 법’ 검색 결과. 지도 없이 맨 위에 AI 추천 핵심 내용이 접혀 있고, 그 아래 블로그 글 목록이 이어진다.", x: 997, y: 305, w: 330 },
+    ],
+    callouts: [
+      { a: "r", x: 505, y: 306, label: "장소형 검색", title: "장소를 찾을 때, 지도 먼저", body: ["위치는 지도 위 핀으로 보여주고,", "아래 시트는 바로 저장할 수 있는 콘텐츠부터 노출"] },
+      { a: "r", x: 505, y: 531, title: "시트 높이로 보기 전환", body: ["시트를 내리면 지도 탐색,", "올리면 장소·콘텐츠 정보에 집중"] },
+      { a: "l", x: 1415, y: 306, label: "정보형 검색", title: "방법·정보를 찾을 때, 콘텐츠 먼저", body: ["위치보다 내용이 중요한 정보 검색은,", "지도 없이 콘텐츠 리스트 우선 노출"] },
+      { a: "l", x: 1415, y: 487, title: "AI 요약은 상단에, 접힘으로", body: ["콘텐츠를 열지 않아도 핵심을 파악할 수 있게,", "상단 배치 후 접힘 처리로 리스트 영역 확보"] },
+    ],
+    wires: [
+      { pts: [[517, 546], [613, 546]], end: "ring", start: true },
+      { pts: [[1403, 502], [1315, 502]], end: "ring", start: true },
+    ],
+  },
+  {
+    name: "저장",
+    lead: ["원문 이탈 없이,", "*보던 자리에서 바로 저장·메모*"],
+    top: 260,
+    shots: [
+      { src: "save-original", alt: "‘기요미즈데라 야간 특별관람 후기’ 블로그 원문을 앱 안에서 보는 화면. 맨 아래에 ‘이 글 킵하기’ 버튼이 있다.", x: 604, y: 285, w: 330 },
+      { src: "save-category", alt: "카테고리 선택 시트. 맨 위 메모 칸 아래에 추천 카테고리 ‘명소’가 미리 선택되어 있다.", x: 986, y: 285, w: 330 },
+    ],
+    callouts: [
+      { a: "r", x: 516, y: 916, title: "원문 아래 킵하기", body: ["콘텐츠를 보다가 바로 저장할 수 있게,", "원문 하단에 ‘이 글 킵하기’ 버튼 배치"] },
+      { a: "l", x: 1404, y: 592, title: "저장 시 메모", body: ["저장 이유를 직접 남길 수 있게,", "저장 단계에 메모 입력 영역 배치"] },
+      { a: "l", x: 1404, y: 731, title: "추천 카테고리 미리 선택", body: ["카테고리 선택 부담을 줄이도록,", "추천 카테고리 기본 선택"] },
+    ],
+    wires: [
+      { pts: [[528, 931], [604, 931], [634, 961]], end: "ring", start: true },
+      { pts: [[1392, 607], [1292, 607]], end: "ring", start: true },
+      { pts: [[1392, 748], [1292, 748]], end: "ring", start: true },
+    ],
+  },
+  {
+    name: "킵",
+    lead: ["저장한 콘텐츠의 *빠른 재탐색*과,", "필요한 순간의 *즉시 활용*"],
+    top: 250,
+    shots: [
+      { src: "keep-list", alt: "킵 목록. 맨 위 검색창 아래 카드마다 제목과 함께 작성한 메모가 보인다.", x: 602, y: 274, w: 330 },
+      { src: "keep-summary", alt: "저장한 라멘 가게 글의 AI 요약 시트. 식당 정보, 웨이팅, 메뉴 및 맛이 항목별로 정리되어 있다.", x: 988, y: 274, w: 330 },
+    ],
+    callouts: [
+      { a: "r", x: 514, y: 393, title: "킵 검색", body: ["저장 콘텐츠가 쌓여도 빠르게 찾을 수 있게,", "킵 목록 상단에 검색창 배치"] },
+      { a: "r", x: 514, y: 625, title: "카드 안 메모", body: ["메모 모달을 열지 않아도,", "저장 이유를 확인할 수 있게 카드에 노출"] },
+      { a: "l", x: 1406, y: 610, title: "AI 요약", body: ["여행 중 원문을 다시 읽지 않도록,", "저장한 글을 항목별로 요약 제공"] },
+    ],
+    wires: [
+      { pts: [[526, 408], [614, 408]], end: "ring", start: true },
+      { pts: [[526, 640], [614, 640]], end: "ring", start: true },
+      { pts: [[1394, 625], [1288, 625]], end: "ring", start: true },
+    ],
+  },
+  {
+    name: "킵 지도",
+    lead: ["장소로 찾아 저장한 콘텐츠를,", "*장소별로 묶어 한눈에*"],
+    top: 250,
+    shots: [
+      { src: "keep-list", alt: "킵 목록. 오른쪽 위에 ‘장소별 보기’ 버튼이 있다.", x: 108, y: 274, w: 400, h: 867 },
+      { src: "map-bubble-v2", alt: "킵 지도. 지도 위에 ‘저장한 장소와 글·영상에 나온 장소를 모았어요’ 말풍선이 있고, 아래 ‘저장된 장소’ 시트에 장소마다 대표 사진 카드가 장소 이름, 저장 수와 함께 놓여 있다.", x: 816, y: 274, w: 330 },
+      { src: "map-places-v2", alt: "킵 지도에서 ‘혼케 다이이치 아사히 혼텐’을 고른 화면. 장소 정보 아래에 그 라멘 가게와 관련된 저장 글이 모여 있다.", x: 1226, y: 274, w: 330 },
+    ],
+    callouts: [
+      { a: "l", x: 540, y: 336, title: "장소별 보기", body: ["핵심 동선이 아닌 보조 기능이라,", "상단 버튼으로만 진입"] },
+      { a: "l", x: 540, y: 453, label: "저장한 장소와 콘텐츠 속 장소를 함께", title: "", body: ["직접 저장한 장소와 글\u2060·\u2060영상 속 장소를,", "장소별로 모아서 노출"], w: 262 }, // 줄이 바뀔 때 ‘글·영상’이 끊기지 않게 보이지 않는 이음표를 넣었다
+      { a: "r", x: 723, y: 714, title: "사진 장소 카드", body: ["장소를 시각적으로", "확인할 수 있게,", "대표 사진과", "장소명·저장 수를 노출"] },
+      { a: "l", x: 1644, y: 763, title: "장소별 관련 콘텐츠", body: ["한 장소의 글·영상을", "한 번에 볼 수 있게,", "장소 정보 하단에 모아서 노출"] },
+    ],
+    wires: [
+      { pts: [[499, 302], [806, 302]], end: "arrow" },
+      { pts: [[735, 729], [825, 729]], end: "ring", start: true },
+      { pts: [[1160, 729], [1216, 729]], end: "arrow" },
+      { pts: [[1632, 778], [1543, 778]], end: "ring", start: true },
+    ],
+    boxes: [
+      { x: 385, y: 278, w: 114, h: 48, r: 24 },
+      { x: 825, y: 651, w: 157, h: 156, r: 15 },
+    ],
+  },
+  {
+    name: "먼저 알려주기",
+    lead: ["검색할 때도, 근처에 왔을 때도,", "저장한 콘텐츠 *우선 노출*"],
+    top: 280,
+    shots: [
+      { src: "remind-search", alt: "‘일본 교통카드 애플페이’ 검색 결과 맨 위에 ‘이미 저장한 콘텐츠 2개’ 묶음이 보이고, 가장 관련 높은 1개만 펼쳐져 있다.", x: 593, y: 305, w: 330 },
+      { src: "remind-nearby", alt: "잠금화면에 ‘교토역과 관련된 저장 콘텐츠가 있어요’ 알림이 와 있다.", x: 997, y: 305, w: 330 },
+    ],
+    callouts: [
+      { a: "r", x: 505, y: 306, label: "검색할 때", title: "이미 저장한 콘텐츠 먼저", big: true, body: ["저장한 콘텐츠의 중복 검색을 막도록,", "검색 결과 최상단에 우선 노출"] },
+      { a: "r", x: 505, y: 479, title: "가장 관련 높은 1개만", body: ["AI 요약과 검색 결과가 밀리지 않도록,", "관련도가 가장 높은 1개만 노출"] },
+      { a: "l", x: 1415, y: 306, label: "현장에 왔을 때", title: "근처에 오면 알림", big: true, body: ["저장만 하고 잊지 않도록,", "저장 장소 200m 반경 진입 시 푸시 알림"] },
+      { a: "l", x: 1415, y: 651, title: "알림으로 킵 지도", body: ["알림 탭 시,", "내 위치 기준 킵 지도로 바로 연결"] },
+    ],
+    wires: [
+      { pts: [[517, 494], [560, 494], [606, 448]], end: "ring", start: true },
+      { pts: [[1403, 666], [1314, 666]], end: "ring", start: true },
+    ],
+  },
+];
+
+const states = [
+  { src: "state-loading", title: "불러오는 중", alt: "검색 결과를 불러오는 동안 지도와 목록 자리에 회색 틀이 보이는 화면." },
+  { src: "state-error", title: "검색 실패", alt: "‘검색 결과를 불러오지 못했어요’ 문구와 다시 시도 버튼이 있는 화면." },
+  { src: "state-empty", title: "킵이 비었을 때", alt: "‘아직 저장한 콘텐츠가 없어요’ 문구와 여행 정보 검색하기 버튼이 있는 킵 화면." },
+];
+
+const aiDid = [
+  "프로토타입 제작",
+  "유저 테스트 제작",
+  "빈 화면, 오류, 로딩 등 화면 제작",
+  "디자인 시스템 고도화",
+  "처음 Figma로 디자인한 것을 정리해, 이후 화면을 고도화할 때 AI로 빠르게 화면 제작·수정",
+];
+
+const iDecided = [
+  ["홈 화면에 무엇을 둘까?", "저장보다 둘러보기에 힘을 주고, 저장한 콘텐츠는 함께 보이게 했다"],
+  ["저장된 걸 확실히 인지시키려면 무엇을 활용해야 할까?", "검색할 때와 근처에 왔을 때, 저장한 콘텐츠를 먼저 알려 줬다"],
+  ["쌓이는 저장 콘텐츠를 어떻게 깔끔하게 인지시킬까?", "정보와 버튼을 카드 하나로 묶어, 하나하나 구분되게 했다"],
+  ["AI 추천 핵심 내용을 어떻게 보여 줄까?", "맨 위에 두고, 아래 콘텐츠가 밀리지 않게 접었다"],
+];
+
+const beforeAfter = [
+  ["저장할 때", "여러 플랫폼과 카톡 ‘나에게 보내기’에 흩어 저장했다", "보던 원문에서 바로, 카테고리를 골라 한 곳에 저장한다"],
+  ["찾을 때", "어디에 저장했는지 기억하지 못해 찾는 데 오래 걸렸다", "카테고리·검색·장소(지도)로 바로 다시 찾는다"],
+  ["확인할 때", "다시 찾아도 핵심 내용을 다시 파악하기 어려웠다", "AI 요약과 내 메모로 필요한 정보만 확인한다"],
+  ["잊었을 때", "저장해 놓고 깜빡하고 또 찾았다", "저장해 둔 콘텐츠를 잊지 않고 꺼내 쓸 수 있게 알려준다"],
+];
+
+const lessons = [
+  { label: "배운 점 1", title: "리서치가 서비스의 중심을 바꿨다", body: "처음엔 한 곳에서 탐색하는 것을 중심으로 생각했지만, 리서치 뒤 저장한 정보를 다시 꺼내 쓰는 쪽으로 중심을 옮겼다." },
+  { label: "배운 점 2", title: "기능을 정한 뒤에도,\n화면에서 다시 고민해야 했다", body: "기능이 정해져도 어떻게 보여 줄지는 또 다른 문제였다." },
+  { label: "아쉬운 점", title: "디자인 결정을 사용자에게 확인하지 못했다", body: "그 결정이 맞았는지 근거로 말할 수 없다. 다음 프로젝트에서는 UT를 통해 사용성을 테스트해 보고 싶다." },
+];
+
+function Label({ step, sub, children, id }: { step: string; sub?: string; children: React.ReactNode; id?: string }) {
+  return (
+    <p className="kg-label" id={id}>
+      <span>{step}</span>
+      {sub && <span>{sub}</span>}
+      {children}
+    </p>
+  );
+}
+
+/** *…*로 감싼 부분은 장표처럼 파란 강조 */
+/** 유저 테스트: 문제 → 원인 → 개선 (13쪽 장표 그대로) */
+const test: { label: string; key: string; body: string[]; fix?: boolean }[] = [
+  { label: "문제", key: "5/11", body: ["저장 위치를 찾지 못해", "글 저장 실패"] },
+  { label: "원인", key: "장소 탭 먼저", body: ["10명이 장소부터 확인했지만,", "저장 버튼은 콘텐츠에만 있음"] },
+  { label: "개선", key: "콘텐츠 탭 먼저", body: ["검색 결과·장소 상세에서", "저장할 콘텐츠를 먼저 노출, 장소 저장 추가"], fix: true },
+];
+
+function Emph({ text }: { text: string }) {
+  return (
+    <>
+      {text.split("*").map((part, i) => (i % 2 ? <em key={i} className="kg-em">{part}</em> : part))}
+    </>
+  );
+}
+
+function Lead({ lead }: { lead: [string, string] }) {
+  return (
+    <>
+      <span className="phrase"><Emph text={lead[0]} /></span> <span className="phrase"><Emph text={lead[1]} /></span>
+    </>
+  );
+}
+
+const SLIDE_W = 1920;
+const SLIDE_H = 1080;
+/* 폰 테두리(8)와 그림자(20 아래로 + 48 번짐)가 잘리지 않게 폰 아래로 남기는 여백 */
+const SHADOW = 72;
+const shotH = (shot: Shot) => shot.h ?? (shot.w * 852) / 393;
+/*
+ * 장표를 자를 아래 끝. 폰이 장표 안에서 끝나면 폰 끝 + 그림자까지 다 보이게,
+ * 장표 밖(1080)으로 넘어가는 폰이 있으면 장표처럼 1080에서 자른다.
+ */
+function slideBottom(flow: Flow) {
+  if (flow.bottom) return flow.bottom;
+  const end = Math.max(...flow.shots.map((shot) => shot.y + shotH(shot)));
+  return end > SLIDE_H ? SLIDE_H : end + SHADOW;
+}
+
+function CalloutText({ c }: { c: Callout }) {
+  return (
+    <>
+      {c.label && <span className="kg-co-label">{c.label}</span>}
+      {c.title && <strong className={c.big ? "kg-co-title kg-co-big" : "kg-co-title"}>{c.title}</strong>}
+      <span className="kg-co-body">
+        {c.body.map((line) => (
+          <span key={line}>{line}</span>
+        ))}
+      </span>
+    </>
+  );
+}
+
+function Wires({ flow }: { flow: Flow }) {
+  const h = slideBottom(flow) - flow.top;
+  return (
+    <svg className="kg-wires" viewBox={`0 ${flow.top} ${SLIDE_W} ${h}`} aria-hidden="true" focusable="false">
+      {flow.bracket && (
+        <path
+          className="kg-wire"
+          d={`M${flow.bracket.x + 15} ${flow.bracket.y1}H${flow.bracket.x}V${flow.bracket.y2}H${flow.bracket.x + 15}`}
+        />
+      )}
+      {flow.boxes?.map((b) => (
+        <rect key={`${b.x}-${b.y}`} className="kg-wire-box" x={b.x} y={b.y} width={b.w} height={b.h} rx={b.r} />
+      ))}
+      {flow.wires.map((w) => {
+        const [sx, sy] = w.pts[0];
+        const [ex, ey] = w.pts[w.pts.length - 1];
+        const [px, py] = w.pts[w.pts.length - 2];
+        const ang = Math.atan2(ey - py, ex - px);
+        const tip = (d: number, t: number) => `${ex - Math.cos(ang) * d - Math.sin(ang) * t},${ey - Math.sin(ang) * d + Math.cos(ang) * t}`;
+        return (
+          <g key={`${sx}-${sy}`}>
+            <polyline className="kg-wire" points={w.pts.map((p) => p.join(",")).join(" ")} />
+            {w.start && <circle className="kg-wire-dot" cx={sx} cy={sy} r={3.5} />}
+            {w.end === "ring" ? (
+              <>
+                <circle className="kg-wire-ring" cx={ex} cy={ey} r={8} />
+                <circle className="kg-wire-dot" cx={ex} cy={ey} r={3.5} />
+              </>
+            ) : (
+              <polygon className="kg-wire-dot" points={`${ex},${ey} ${tip(10, -6)} ${tip(10, 6)}`} />
+            )}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+const pct = (v: number, of: number) => `${(v / of) * 100}%`;
+
+function Slide({ flow }: { flow: Flow }) {
+  const h = slideBottom(flow) - flow.top;
+
+  return (
+    <article className={flow.over ? "kg-flow kg-flow-over" : "kg-flow"} data-flow={flow.name} style={flow.over ? { ["--ar" as string]: SLIDE_W / h } : undefined}>
+      <div className="kg-flow-head">
+        <p className="kg-flow-name"><span>Key Flow</span>{flow.name}</p>
+        <h3>
+          <Lead lead={flow.lead} />
+        </h3>
+      </div>
+
+      {/* PC: 포트폴리오 장표 배치 그대로 */}
+      <div className="kg-slide" style={{ aspectRatio: `${SLIDE_W} / ${h}`, ["--ar" as string]: SLIDE_W / h }}>
+        {flow.shots.map((shot, i) => {
+          const sh = shotH(shot);
+          return (
+            <div
+              key={`${shot.src}-${i}`}
+              className="kg-device"
+              style={{ left: pct(shot.x, SLIDE_W), top: pct(shot.y - flow.top, h), width: pct(shot.w, SLIDE_W), height: pct(sh, h), ["--r" as string]: shot.w >= 500 ? 60 : 30, ...(shot.cut ? { clipPath: `inset(-40px -40px ${(((shot.y + sh - shot.cut) / sh) * 100).toFixed(3)}% -40px)` } : {}) }}
+            >
+              <Image
+                src={`/images/keepgoing/${shot.src}.webp`}
+                alt={shot.alt}
+                width={786}
+                height={shot.src === "home-full-v2" ? 4648 : 1704}
+                sizes="(max-width: 1100px) 1px, 360px"
+              />
+            </div>
+          );
+        })}
+        <Wires flow={flow} />
+        {flow.callouts.map((c) => (
+          <p
+            key={c.title || c.label}
+            className={`kg-co kg-co-${c.a}`}
+            style={{
+              ...(c.a === "l" ? { left: pct(c.x, SLIDE_W) } : { right: pct(SLIDE_W - c.x, SLIDE_W) }),
+              top: pct(c.y - flow.top, h),
+              ...(c.w ? { maxWidth: `calc(${c.w} * var(--u))`, whiteSpace: "normal" } : {}),
+            }}
+          >
+            <CalloutText c={c} />
+          </p>
+        ))}
+      </div>
+
+      {/* 좁은 화면: 화면은 옆으로 넘기고, 설명은 아래에 차례로 */}
+      <div className="kg-slide-m">
+        <div className="kg-phones" role="group" aria-label={`${flow.name} 화면`} tabIndex={0}>
+          {flow.shots
+            .filter((shot, i, all) => all.findIndex((o) => o.src === shot.src) === i)
+            .map((shot) => (
+              <Image
+                key={shot.src}
+                src={`/images/keepgoing/${shot.src === "home-full-v2" ? "home-v2" : shot.src}.webp`}
+                alt={shot.alt}
+                width={786}
+                height={1704}
+                sizes="(max-width: 1100px) 56vw, 1px"
+              />
+            ))}
+        </div>
+        <ul className="kg-notes-list">
+          {flow.callouts.map((c) => (
+            <li key={c.title || c.label}>
+              {c.label && <em>{c.label}</em>}
+              {c.title && <strong>{c.title}</strong>}
+              <span>{c.body.join(" ")}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </article>
+  );
+}
+
+export function KeepgoingCase() {
+  return (
+    <main id="main" className="kg kg-keep">
+      <section className="kg-hero" aria-label="킵고잉 소개">
+        <div className="kg-hero-inner">
+          <div>
+            <h1>
+              <Image src="/images/keepgoing-logo.svg" alt="킵고잉" width={320} height={64} priority />
+            </h1>
+            <p className="kg-summary">
+              <span className="phrase">여러 플랫폼에 흩어 저장하던 일본 여행 정보를</span>{" "}
+              <span className="phrase">한 곳에서 탐색하고 저장해서</span>{" "}
+              <span className="phrase">필요할 때 바로 확인하는 서비스</span>
+            </p>
+            <dl className="kg-facts">
+              <div><dt>팀</dt><dd>PM 1, 디자이너 1</dd></div>
+              <div><dt>내 역할</dt><dd>리서치 &amp; 인사이트 도출, UX 설계, UI 디자인, 디자인 시스템</dd></div>
+              <div><dt>범위</dt><dd>홈, 검색, 저장(킵)</dd></div>
+              <div><dt>기간</dt><dd>2026.08 – 09</dd></div>
+            </dl>
+            <a className="kg-cta" href={PROTOTYPE} target="_blank" rel="noreferrer">
+              프로토타입 열기<span className="sr-only"> (새 탭)</span>
+            </a>
+          </div>
+          <div className="kg-hero-phone">
+            <PhoneVideo
+              src="/videos/keepgoing-demo-v2"
+              poster="/images/keepgoing-demo-v2-poster.webp"
+              label="킵고잉에서 교토 맛집을 검색해 글을 저장하고, 교토역 근처에서 받은 잠금화면 알림을 눌러 저장한 글을 다시 꺼내 보는 영상"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="kg-section" aria-labelledby="kg-problem">
+        <Label step="1" id="kg-problem">문제 정의</Label>
+        <h2>
+          <Lead lead={["*불편은* 검색할 때가 아니라,", "저장한 정보를 *다시 꺼낼 때 생김*"]} />
+        </h2>
+        <div className="kg-cards">
+          <div className="kg-card-dim">
+            <p className="kg-card-label">가설 · 반복 검색을 불편으로 꼽은 사람</p>
+            <p className="kg-number">0/6</p>
+            <p className="kg-card-body">같은 키워드를 여러 플랫폼에서 반복 검색하느라 지칠 것이다</p>
+          </div>
+          <div className="kg-card-strong">
+            <p className="kg-card-label">인터뷰 · 저장한 콘텐츠를 다시 찾기 어려웠다</p>
+            <p className="kg-number">5/6</p>
+            <p className="kg-card-body">여러 플랫폼에 흩어 저장해 찾는 데 오래 걸리는 모습을 관찰했다</p>
+          </div>
+          <div className="kg-define">
+            <p className="kg-card-label">문제 정의</p>
+            <p className="kg-define-text">
+              <span>여행 정보를 여러</span> <span>플랫폼에 흩어 저장해,</span> <span>필요한 순간에</span> <span>다시 찾기 어렵다.</span>
+            </p>
+            <p className="kg-card-body">
+              <span className="kg-hmw">HMW</span>
+              어떻게 하면 저장해 둔 여행 정보를 필요한 순간에 바로 다시 꺼내 쓸 수 있을까?
+            </p>
+          </div>
+        </div>
+      </section>
+
+
+      <section className="kg-section" aria-labelledby="kg-result">
+        <Label step="2" id="kg-result">해결 방향</Label>
+        <h2>
+          <Lead lead={["흩어 저장하던 여행 정보를,", "*한 곳에서 저장하고 꺼내 쓸 수 있도록*"]} />
+        </h2>
+        <table className="kg-compare">
+          <caption className="sr-only">킵고잉 전과 후 비교</caption>
+          <thead>
+            <tr>
+              <td />
+              <th scope="col">Before</th>
+              <td aria-hidden="true" />
+              <th scope="col">After · 킵고잉</th>
+            </tr>
+          </thead>
+          <tbody>
+            {beforeAfter.map(([moment, before, after]) => (
+              <tr key={moment}>
+                <th scope="row">{moment}</th>
+                <td>{before}</td>
+                <td className="kg-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
+                </td>
+                <td className="kg-after">{after}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <div className="kg-flows">
+          {flows.map((flow) => (
+            <Slide key={flow.name} flow={flow} />
+          ))}
+        </div>
+      </section>
+
+      {/* 13쪽 유저 테스트(4. Evaluation). 글은 장표 그대로 */}
+      <section className="kg-section" aria-labelledby="kg-test">
+        <Label step="3" id="kg-test">유저 테스트</Label>
+        <h2>
+          <Lead lead={["장소로 향한 사용자에게,", "*저장할 콘텐츠를 먼저*"]} />
+        </h2>
+        <p className="kg-ut-sub">
+          <span>프로토타입으로 진행한 비대면 사용성 테스트 · 완료 11명</span>
+          <span>미션: ‘교토 맛집’을 검색해 마음에 드는 글 하나 저장하기</span>
+        </p>
+        <ol className="kg-ut">
+          {test.map((t) => (
+            <li key={t.label} className={t.fix ? "kg-ut-fix" : undefined}>
+              <p className="kg-ut-label">{t.label}</p>
+              <p className="kg-ut-key">{t.key}</p>
+              <p className="kg-ut-body">
+                {t.body.map((b) => (
+                  <span key={b}>{b}</span>
+                ))}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="kg-section" aria-labelledby="kg-process">
+        <Label step="4" id="kg-process">과정</Label>
+        <div className="kg-process">
+          <div>
+            <h3>AI가 한 것</h3>
+            <ul className="kg-ai">
+              {aiDid.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <div className="kg-states">
+              {states.map((state) => (
+                <figure key={state.src}>
+                  <Image src={`/images/keepgoing/${state.src}.webp`} alt={state.alt} width={786} height={1704} sizes="120px" />
+                  <figcaption>{state.title}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+          <div>
+            <h3>내가 결정한 것</h3>
+            <ol className="kg-decide">
+              {iDecided.map(([question, answer]) => (
+                <li key={question}>
+                  <strong>{question}</strong>
+                  <span>{answer}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section className="kg-section" aria-labelledby="kg-learn">
+        <Label step="5" id="kg-learn">배운 점</Label>
+        <h2>
+          <Lead lead={["리서치로 문제를 찾고,", "디자인으로 푸는 법을 배움"]} />
+        </h2>
+        <div className="kg-cards">
+          {lessons.map((lesson) => (
+            <div key={lesson.label}>
+              <p className="kg-card-label">{lesson.label}</p>
+              <h3>
+                {lesson.title.split("\n").map((line, i) => (
+                  <span key={line}>
+                    {i > 0 && <br />}
+                    {line}
+                  </span>
+                ))}
+              </h3>
+              <p className="kg-card-body">{lesson.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="kg-section kg-end" aria-labelledby="kg-links">
+        <Label step="6" id="kg-links">링크</Label>
+        <p className="kg-proto-title">킵고잉 프로토타입</p>
+        <ProtoEmbed src={PROTOTYPE} poster="/images/keepgoing/proto-poster.webp" title="킵고잉 프로토타입" />
+        <Link className="kg-next" href="/projects/dots">
+          <span>다음 프로젝트</span>
+          <strong>dots</strong>
+        </Link>
+      </section>
+    </main>
+  );
+}

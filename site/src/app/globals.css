@@ -1230,6 +1230,30 @@ main[tabindex="-1"]:focus { outline: none; }
 /* 홈 맨 위 소개(빛의 구): 흩어진 경험의 빛이 하나로 이어져 소개 문장의 마침표가 된다.
    소개 화면이 멈춰 있는 구간을 길게 두어, 이력마다 다가가 읽을 시간을 준다. */
 .hero[data-anim] { background: radial-gradient(70% 60% at 50% 45%, #eef3fd 0%, var(--paper) 72%); }
+/* 빛의 번짐: 가장자리에 빛점 색(파랑 · 보라 · 하늘 · 연파랑)이 흐리게 번지고 가운데는 흰빛(mymind 참고).
+   --m(0 → 1)은 hero-aura.tsx가 정한다: 빛이 모여 마침표가 되는 구간에 번짐이 가운데로 모이며 옅어진다. */
+.hero-aura {
+  --m: 0;
+  --a: calc(1 - var(--m));
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 58% 52% at 50% 47%, #fff 0%, rgb(255 255 255 / 0.92) 42%, rgb(255 255 255 / 0) 100%),
+    radial-gradient(42% 46% at calc(4% + 46% * var(--m)) calc(8% + 39% * var(--m)), rgb(88 132 255 / calc(0.42 * var(--a))) 0%, rgb(88 132 255 / 0) 100%),
+    radial-gradient(40% 44% at calc(97% - 47% * var(--m)) calc(12% + 35% * var(--m)), rgb(168 118 255 / calc(0.36 * var(--a))) 0%, rgb(168 118 255 / 0) 100%),
+    radial-gradient(44% 42% at calc(6% + 44% * var(--m)) calc(95% - 48% * var(--m)), rgb(72 196 255 / calc(0.34 * var(--a))) 0%, rgb(72 196 255 / 0) 100%),
+    radial-gradient(40% 44% at calc(95% - 45% * var(--m)) calc(92% - 45% * var(--m)), rgb(126 150 255 / calc(0.32 * var(--a))) 0%, rgb(126 150 255 / 0) 100%),
+    #fbfcff;
+}
+@media (max-width: 768px) {
+  .hero-aura {
+    background:
+      radial-gradient(ellipse 70% 42% at 50% 46%, #fff 0%, rgb(255 255 255 / 0.9) 45%, rgb(255 255 255 / 0) 100%),
+      radial-gradient(70% 34% at calc(0% + 50% * var(--m)) calc(6% + 40% * var(--m)), rgb(88 132 255 / calc(0.40 * var(--a))) 0%, rgb(88 132 255 / 0) 100%),
+      radial-gradient(70% 34% at calc(100% - 50% * var(--m)) calc(14% + 32% * var(--m)), rgb(168 118 255 / calc(0.34 * var(--a))) 0%, rgb(168 118 255 / 0) 100%),
+      radial-gradient(80% 34% at calc(10% + 40% * var(--m)) calc(96% - 50% * var(--m)), rgb(72 196 255 / calc(0.32 * var(--a))) 0%, rgb(72 196 255 / 0) 100%),
+      #fbfcff;
+  }
+}
 .hero-hold { height: calc(200svh + var(--hold)); margin-bottom: -100svh; }
 .hero-hold > .hero { margin-bottom: 0; }
 .hero-hold:has(.hero[data-anim="on"]) { height: 1000svh; }

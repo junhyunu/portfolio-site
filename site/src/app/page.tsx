@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Fan } from "@/components/fan";
+import { HeroAura } from "@/components/hero-aura";
 import { HeroIntro } from "@/components/hero-intro";
 import { PhoneVideo } from "@/components/phone-video";
 import { ProjectPanel } from "@/components/project-panel";
@@ -13,6 +14,8 @@ export default function Home() {
         {/* 소개 화면은 머무는 구간이 길어서 따로 감싼다(감싼 상자 안에서 끝까지 고정되고, 마지막 한 화면 동안 다음 패널이 위를 덮는다) */}
         <div className="hero-hold">
           <section className="panel hero">
+            {/* 빛점 색이 가장자리에 번지는 바탕. 빛이 모여 마침표가 될 때 가운데로 모이며 옅어진다 */}
+            <HeroAura />
             <HeroIntro />
           </section>
         </div>

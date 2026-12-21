@@ -6,7 +6,7 @@ import { PhoneVideo } from "@/components/phone-video";
 /*
  * 킵고잉 케이스. 포트폴리오 PDF(4~12쪽)의 짜임을 웹으로 옮겼다.
  * 한 장 = 작은 라벨 + 두 줄 헤드라인 + 가운데 화면 + 양옆 짧은 설명.
- * 순서는 3차 프로젝트 가이드(문제 → 결과 → 유저 테스트 → 과정 → 배운 점 → 링크).
+ * 순서는 3차 프로젝트 가이드(문제 → 결과 → 평가 결과 · 평가 인사이트 → 과정 → 배운 점 → 링크). 평가 두 섹션은 dots와 같은 계층.
  * 글은 PDF·회고 장표·이력서 문장을 고르기만 하고 고쳐 쓰지 않았다.
  */
 
@@ -40,9 +40,12 @@ type Flow = {
   over?: boolean;
   /** 작은 라벨 영문(기본 Key Flow) */
   kicker?: string;
-  /** 제목 아래 회색 설명, 장표 아래 작은 글(한계 등) */
+  /** 제목 아래 회색 설명 */
   sub?: string[];
-  note?: string[];
+  /** 장표 안 작은 글(한계 등). x·y는 장표 좌표, 좁은 화면에서는 설명 아래 */
+  note?: { x: number; y: number; lines: string[] };
+  /** 섹션 제목이 곧 장표 제목일 때: 장표 머리(라벨·h3)를 빼고 장표만 */
+  bare?: boolean;
   /** 화면 위 짧은 이름표(Before / After). blue면 파랑 */
   tags?: { x: number; y: number; text: string; blue?: boolean }[];
 };
@@ -100,12 +103,12 @@ const flows: Flow[] = [
       { src: "save-category", alt: "카테고리 선택 시트. 맨 위 메모 칸 아래에 추천 카테고리 ‘명소’가 미리 선택되어 있다.", x: 986, y: 285, w: 330 },
     ],
     callouts: [
-      { a: "r", x: 516, y: 916, title: "원문 아래 킵하기", body: ["콘텐츠를 보다가 바로 저장할 수 있게,", "원문 하단에 ‘이 글 킵하기’ 버튼 배치"] },
+      { a: "r", x: 516, y: 868, title: "원문 아래 킵하기", body: ["콘텐츠를 보다가 바로 저장할 수 있게,", "원문 하단에 ‘이 글 킵하기’ 버튼 배치"] },
       { a: "l", x: 1404, y: 592, title: "저장 시 메모", body: ["저장 이유를 직접 남길 수 있게,", "저장 단계에 메모 입력 영역 배치"] },
       { a: "l", x: 1404, y: 731, title: "추천 카테고리 미리 선택", body: ["카테고리 선택 부담을 줄이도록,", "추천 카테고리 기본 선택"] },
     ],
     wires: [
-      { pts: [[528, 931], [604, 931], [634, 961]], end: "ring", start: true },
+      { pts: [[528, 885], [558, 885], [634, 961]], end: "ring", start: true },
       { pts: [[1392, 607], [1292, 607]], end: "ring", start: true },
       { pts: [[1392, 748], [1292, 748]], end: "ring", start: true },
     ],
@@ -233,7 +236,8 @@ const insight: Flow = {
   kicker: "Evaluation",
   lead: ["장소 화면에서 콘텐츠로 넘어가지 못하면,", "*저장하지 못했다*"],
   sub: ["장소 상세 화면을 연 10명 중 콘텐츠를 연 6명은 5명이 저장,", "콘텐츠를 열지 않은 4명은 모두 실패"],
-  note: ["한계: 완료 11명 · 장소형 검색어로 진행", "고친 뒤 다시 테스트하지 않음"],
+  note: { x: 100, y: 976, lines: ["한계: 완료 11명 · 장소형 검색어로 진행", "고친 뒤 다시 테스트하지 않음"] },
+  bare: true,
   top: 260,
   tags: [
     { x: 601, y: 276, text: "Before" },
@@ -251,7 +255,7 @@ const insight: Flow = {
   wires: [
     { pts: [[517, 502], [643, 502]], end: "ring", start: true },
     { pts: [[1403, 434], [1256, 434]], end: "ring", start: true },
-    { pts: [[1403, 640], [1123, 502]], end: "ring", start: true },
+    { pts: [[1403, 640], [1371, 640], [1153, 502], [1123, 502]], end: "ring", start: true },
   ],
 };
 
@@ -345,6 +349,7 @@ function Slide({ flow }: { flow: Flow }) {
 
   return (
     <article className={flow.over ? "kg-flow kg-flow-over" : "kg-flow"} data-flow={flow.name} style={flow.over ? { ["--ar" as string]: SLIDE_W / h } : undefined}>
+      {!flow.bare && (
       <div className="kg-flow-head">
         <p className="kg-flow-name"><span>{flow.kicker ?? "Key Flow"}</span>{flow.name}</p>
         <h3>
@@ -358,6 +363,7 @@ function Slide({ flow }: { flow: Flow }) {
           </p>
         )}
       </div>
+      )}
 
       {/* PC: 포트폴리오 장표 배치 그대로 */}
       <div className="kg-slide" style={{ aspectRatio: `${SLIDE_W} / ${h}`, ["--ar" as string]: SLIDE_W / h }}>
@@ -385,6 +391,13 @@ function Slide({ flow }: { flow: Flow }) {
           </p>
         ))}
         <Wires flow={flow} />
+        {flow.note && (
+          <p className="kg-slide-note" style={{ left: pct(flow.note.x, SLIDE_W), top: pct(flow.note.y - flow.top, h) }}>
+            {flow.note.lines.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </p>
+        )}
         {flow.callouts.map((c) => (
           <p
             key={c.title || c.label}
@@ -437,14 +450,14 @@ function Slide({ flow }: { flow: Flow }) {
             </li>
           ))}
         </ul>
+        {flow.note && (
+          <p className="kg-flow-note">
+            {flow.note.lines.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </p>
+        )}
       </div>
-      {flow.note && (
-        <p className="kg-flow-note">
-          {flow.note.map((line) => (
-            <span key={line}>{line}</span>
-          ))}
-        </p>
-      )}
     </article>
   );
 }
@@ -548,43 +561,51 @@ export function KeepgoingCase() {
         </div>
       </section>
 
-      {/* 13·14쪽 유저 테스트(4. Evaluation). 글은 장표 그대로 */}
-      <section className="kg-section" aria-labelledby="kg-test">
-        <Label step="3" id="kg-test">유저 테스트</Label>
-        <div className="kg-flows">
-          <article className="kg-flow kg-eval">
-            <div className="kg-flow-head">
-              <p className="kg-flow-name"><span>Evaluation</span>평가 결과</p>
-              <h3>
-                <Lead lead={["다시 찾기는 10명이 성공,", "*저장은 5명이 실패했다*"]} />
-              </h3>
-              <p className="kg-flow-sub">프로토타입으로 진행한 비대면 사용성 테스트 · 완료 11명</p>
-            </div>
-            <ul className="kg-missions">
-              {missions.map((m) => (
-                <li key={m.name}>
-                  <p className="kg-mission-name">
-                    <strong>{m.name}</strong>
-                    <span>{m.task}</span>
-                  </p>
-                  <p className="kg-mission-key">
-                    <strong>{m.key}</strong>
-                    <span>{m.result}</span>
-                  </p>
-                  <p className="kg-mission-note">
-                    <span>쉬움 점수 <b>{m.score}</b> / 5</span>
-                    <span>{m.note}</span>
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </article>
+      {/* 13쪽 평가 결과(4. Evaluation). dots와 같은 계층: 라벨 + h2. 글은 장표 그대로 */}
+      <section className="kg-section" aria-labelledby="kg-eval">
+        <Label step="3" id="kg-eval">평가 결과</Label>
+        <h2>
+          <Lead lead={["다시 찾기는 10명이 성공,", "*저장은 5명이 실패했다*"]} />
+        </h2>
+        <p className="kg-flow-sub">프로토타입으로 진행한 비대면 사용성 테스트 · 완료 11명</p>
+        <ul className="kg-missions">
+          {missions.map((m) => (
+            <li key={m.name}>
+              <p className="kg-mission-name">
+                <strong>{m.name}</strong>
+                <span>{m.task}</span>
+              </p>
+              <p className="kg-mission-key">
+                <strong>{m.key}</strong>
+                <span>{m.result}</span>
+              </p>
+              <p className="kg-mission-note">
+                <span>쉬움 점수 <b>{m.score}</b> / 5</span>
+                <span>{m.note}</span>
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 14쪽 평가 인사이트 */}
+      <section className="kg-section" aria-labelledby="kg-insight">
+        <Label step="4" id="kg-insight">평가 인사이트</Label>
+        <h2>
+          <Lead lead={insight.lead} />
+        </h2>
+        <p className="kg-flow-sub">
+          {insight.sub?.map((line) => (
+            <span key={line}>{line}</span>
+          ))}
+        </p>
+        <div className="kg-flows kg-insight">
           <Slide flow={insight} />
         </div>
       </section>
 
       <section className="kg-section" aria-labelledby="kg-process">
-        <Label step="4" id="kg-process">과정</Label>
+        <Label step="5" id="kg-process">과정</Label>
         <div className="kg-process">
           <div>
             <h3>AI가 한 것</h3>
@@ -617,7 +638,7 @@ export function KeepgoingCase() {
       </section>
 
       <section className="kg-section" aria-labelledby="kg-learn">
-        <Label step="5" id="kg-learn">배운 점</Label>
+        <Label step="6" id="kg-learn">배운 점</Label>
         <h2>
           <Lead lead={["리서치로 문제를 찾고,", "디자인으로 푸는 법을 배움"]} />
         </h2>
@@ -640,7 +661,7 @@ export function KeepgoingCase() {
       </section>
 
       <section className="kg-section kg-end" aria-labelledby="kg-links">
-        <Label step="6" id="kg-links">링크</Label>
+        <Label step="7" id="kg-links">링크</Label>
         <p className="kg-proto-title">킵고잉 프로토타입</p>
         <ProtoEmbed src={PROTOTYPE} poster="/images/keepgoing/proto-poster.webp" title="킵고잉 프로토타입" />
         <Link className="kg-next" href="/projects/dots">

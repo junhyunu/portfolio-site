@@ -67,9 +67,11 @@ h1, h2, dt { font-weight: 600; }
   background: rgb(255 255 255 / 72%);
   -webkit-backdrop-filter: blur(24px) saturate(1.8);
   backdrop-filter: blur(24px) saturate(1.8);
-  transition: background-color 200ms ease;
+  transition: background-color 200ms ease, opacity 200ms ease;
 }
 .site-header[data-dark="true"]::before { background: rgb(0 0 0 / 56%); }
+/* 홈 빛의 구 위: 유리 바탕을 꺼서 빛점이 메뉴 밑까지 끊김 없이 이어지게 */
+.site-header[data-clear="true"]::before { opacity: 0; }
 /* 반투명 유리 알약. 상단 메뉴와 View 글씨가 같이 쓴다. */
 .glass {
   border-radius: 999px;
@@ -1263,8 +1265,13 @@ main[tabindex="-1"]:focus { outline: none; }
 .kg-flow-sub { margin-top: 16px; color: #767676; line-height: 1.6; }
 .kg-flow-sub span, .kg-flow-note span { display: block; }
 .kg-flow-note { margin-top: 24px; color: #767676; font-size: 14px; line-height: 1.5; }
+/* 평가 인사이트: 섹션 h2가 장표 제목이라 장표만 바로 잇고, 한계는 장표 안 왼쪽 아래(장표 좌표 그대로) */
+.kg-keep .kg-insight .kg-flow { padding-top: 0; }
+/* 라벨 · 제목 · 설명 두 줄까지 장표와 함께 한 화면에 들어오게, 높이 몫을 조금 더 뺀다 */
+.kg-insight .kg-slide { --sw: min(calc(100vw - 2 * var(--edge) - 16px), 1600px, calc((100svh - 330px) * var(--ar))); }
+.kg-slide-note { position: absolute; margin: 0; color: #767676; font-size: max(12px, calc(16 * var(--u))); line-height: 1.4; white-space: nowrap; }
+.kg-slide-note span { display: block; }
 /* 평가 결과: 미션 카드 두 장(테두리 #e5e5e5, 둥근 16, 큰 숫자 + 결과, 쉬움 점수) */
-.kg-flow.kg-eval { padding-top: 64px; }
 .kg-missions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 56px; list-style: none; }
 .kg-missions li { padding: clamp(28px, 3.2vw, 56px) clamp(24px, 2.6vw, 44px); border: 1px solid #e5e5e5; border-radius: 16px; background: #fff; }
 .kg-mission-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }

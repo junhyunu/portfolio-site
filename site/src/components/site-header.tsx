@@ -15,6 +15,8 @@ export function SiteHeader() {
   const [dark, setDark] = useState(false);
   // 휴대폰에서는 프로젝트 목록이 메뉴 아래 줄에 있어서, 목록 자리의 배경을 따로 본다.
   const [listDark, setListDark] = useState(false);
+  // 홈 빛의 구 위에서는 유리 바탕 없이 글자만.
+  const [clear, setClear] = useState(false);
   // 프로젝트 목록이 열려 있는지. 목록이 알려 주는 대로 따른다. 목록이 없으면 null.
   const [listOpen, setListOpen] = useState<boolean | null>(false);
   const path = usePathname();
@@ -38,6 +40,17 @@ export function SiteHeader() {
       const box = list && !list.hidden ? list.getBoundingClientRect() : null;
       setDark(darkAt(30));
       setListDark(box ? darkAt(box.top + box.height / 2) : darkAt(30));
+      // 홈 첫 화면(빛의 구) 위에서는 유리 바탕을 끈다. 바탕 아래 끝이 직선이라 빛점이 잘려 보이기 때문.
+      // 유리가 깔리는 맨 아래 줄까지 빛의 구일 때만 끈다(다음 패널이 올라오면 바로 돌아온다).
+      const heroAt = (y: number) =>
+        Boolean(
+          document
+            .elementsFromPoint(window.innerWidth / 2, y)
+            .find((element) => !element.closest(".site-header"))
+            ?.closest(".hero"),
+        );
+      const glassBottom = box ? box.bottom + 8 : 60;
+      setClear(heroAt(30) && heroAt(glassBottom));
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(check);
@@ -60,7 +73,7 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header className="site-header" data-dark={dark} data-list-dark={listDark}>
+    <header className="site-header" data-dark={dark} data-list-dark={listDark} data-clear={clear}>
       <a className="skip-link" href="#main">
         본문으로 건너뛰기
       </a>

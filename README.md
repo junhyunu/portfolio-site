@@ -31,13 +31,13 @@
 | --- | --- | --- | --- |
 | 한 줄 소개 · 소개 글 | Claude Code | 소개 문장 안 비교(A안 · B안) | 최종 한 줄 소개, 이력서 문장을 고쳐 쓰지 않기 |
 | 디자인 규칙 | Claude Code | `DESIGN.md` · frontend-design, design-elevation, unslop | 색 3개, 글꼴 하나, 사이트는 조용하게 · 색과 움직임은 프로젝트가 |
-| 홈 소개 '빛의 구' | Claude Code + Three.js | frontend-design · 레퍼런스 조사 → 시안 여러 개(조각이 모이는 문장, 경험 카드, 빛 프리즘, 점이 한 줄로) | 콘셉트("흩어진 경험이 모여 하나"), 밝은 바탕, 이력 4개, 문구('Connecting the dots')는 쓰지 않기, 속도와 머무는 시간 |
+| 홈 소개 '빛의 구' | Claude Code + Three.js (+ 바탕 '빛의 번짐': Claude in Chrome으로 mymind.com 히어로 분석 → 시안) | frontend-design · 레퍼런스 조사 → 시안 여러 개(조각이 모이는 문장, 경험 카드, 빛 프리즘, 점이 한 줄로) | 콘셉트("흩어진 경험이 모여 하나"), 밝은 바탕, 이력 4개, 문구('Connecting the dots')는 쓰지 않기, 속도와 머무는 시간 |
 | 케이스 페이지 | Claude Code + Figma MCP | figma-design-to-code · 포트폴리오 Figma 최종 섹션 장표 | 장표 글 그대로, 없는 숫자 · 섹션 만들지 않기, 섹션 순서('내 역할·판단' 삭제, '과정'을 배운 점 앞으로) |
 | 케이스 글 다듬기 | Claude Code | ux-writing | 고른 문장, "안 먼저 보여 주기" 뒤 반영 |
 | 킵고잉 사용 영상 | Claude Code + Playwright | 프로토타입 자동 조작 녹화 | 보여 줄 흐름(검색 → 저장 → 잠금화면 알림 → 지도) |
 | 접근성 · 대비 | Claude Code | contrast-check, design-critique | 고칠 항목 |
 | 배포 | Claude Code | vercel:deploy | 배포 시점 |
-| 문서 자동 갱신 | Claude Code | `CLAUDE.md`(무엇이 바뀌면 어느 문서를 고칠지 표) · Stop 훅 `.claude/hooks/check-log.js` · update-config | 고칠 문서 짝, 훅은 사이트만 바뀌고 작업기록이 그대로일 때 한 번만 알리기 |
+| 문서 자동 갱신 | Claude Code | `CLAUDE.md`(무엇이 바뀌면 어느 문서를 고칠지 표) · Stop 훅 `.claude/hooks/check-docs.js`(바뀐 파일 종류별로 고칠 문서를 짚고, 사용자가 바로잡은 말이 있으면 위임 로그를 상기) · update-config | 고칠 문서 짝, 변경 종류 → 문서 짝, 한 번 고친 뒤 다시 바뀌어도 다시 잡기, 같은 알림 반복 안 함 |
 
 **AI 실수를 잡아 고친 사례**는 [`docs/위임로그/전현우.md`](docs/위임로그/전현우.md)에 6칸 양식(목표 · 프롬프트 · 결과 · 검증 · 수정 · 배운 점)으로 정리했습니다. 예: Figma에 맞추며 말하지 않은 콜아웃까지 덮어쓴 일, 바뀐 이미지가 캐시 때문에 안 보인 일.
 

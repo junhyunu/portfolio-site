@@ -66,7 +66,9 @@ export function PhoneVideo({
         } else introVideo.current?.pause();
         return;
       }
-      if (visible && !covered && !stoppedByUser.current) {
+      // 화면 크기에 따라 숨긴 영상(예: 휴대폰 킵고잉 표지)은 재생하지 않는다.
+      const shown = element.getClientRects().length > 0;
+      if (visible && !covered && shown && !stoppedByUser.current) {
         element.play().catch(() => {});
       } else {
         element.pause();

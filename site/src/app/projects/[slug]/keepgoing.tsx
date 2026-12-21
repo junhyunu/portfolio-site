@@ -18,10 +18,12 @@ const PROTOTYPE = "https://keepgoing-two.vercel.app/";
  * 화면 이미지는 PDF가 아니라 Figma 원본 프레임에서 2배로 받았다.
  */
 /** cut: 이 높이(장표 기준)에서 화면을 잘라 보여 준다 */
-type Shot = { src: string; alt: string; x: number; y: number; w: number; h?: number; cut?: number };
+/** m: 휴대폰에서 쓸 이미지(없으면 src). mCrop: 휴대폰 이미지가 원본에서 차지하는 범위 [위 비율, 높이 비율] */
+type Shot = { src: string; alt: string; x: number; y: number; w: number; h?: number; cut?: number; m?: string; mCrop?: [number, number] };
 /** a: l = 왼쪽 정렬(x가 글 시작), r = 오른쪽 정렬(x가 글 끝) */
 /** w: 글이 넘으면 안 되는 너비(장표 기준). 작은 화면에서 글자가 최소 크기에 걸려 옆 화면을 덮을 때만 줄을 바꾼다 */
-type Callout = { a: "l" | "r"; x: number; y: number; label?: string; title: string; big?: boolean; body: string[]; w?: number };
+/** mPos: 휴대폰 번호 위치를 직접 정할 때 [가로 비율, 세로 비율](그 화면 이미지 기준) */
+type Callout = { a: "l" | "r"; x: number; y: number; label?: string; title: string; big?: boolean; body: string[]; w?: number; mPos?: [number, number] };
 /** pts: 글 쪽 점 → 화면 쪽 동그라미. arrow면 끝을 화살촉으로. */
 type Wire = { pts: [number, number][]; end: "ring" | "arrow"; start?: boolean };
 type Box = { x: number; y: number; w: number; h: number; r: number };
@@ -59,13 +61,13 @@ const flows: Flow[] = [
     top: 0,
     bottom: 1080,
     shots: [
-      { src: "home-full-v2", alt: "킵고잉 홈 위쪽. 검색창, 추천 검색어 칩, 최근 추가한 킵 콘텐츠가 차례로 있다.", x: 125, y: 324, w: 500, h: 2957 },
-      { src: "home-full-v2", alt: "킵고잉 홈을 아래로 내린 모습. 교토 여행자들이 많이 저장한 콘텐츠, 모두가 찾는 교토 여행지, 디저트 맛집 추천이 이어진다.", x: 1295, y: -745, w: 500, h: 2957 },
+      { src: "home-full-v2", alt: "킵고잉 홈 위쪽. 검색창, 추천 검색어 칩, 최근 추가한 킵 콘텐츠가 차례로 있다.", x: 125, y: 324, w: 500, h: 2957, m: "home-v2", mCrop: [0, 1704 / 4648] },
+      { src: "home-full-v2", alt: "킵고잉 홈을 아래로 내린 모습. 교토 여행자들이 많이 저장한 콘텐츠, 모두가 찾는 교토 여행지, 디저트 맛집 추천이 이어진다.", x: 1295, y: -745, w: 500, h: 2957, m: "home-v2-lower", mCrop: [1171 / 4648, 1704 / 4648] },
     ],
     callouts: [
       { a: "l", x: 745, y: 494, title: "추천 검색어", body: ["검색어를 정하지 못해도 바로 탐색할 수 있게,", "검색창 하단에 원탭 검색 칩으로 제공"] },
-      { a: "r", x: 1153, y: 705, title: "내 검색 기반 추천", body: ["놓치기 쉬운 콘텐츠를 발견할 수 있게,", "검색 기록 기반 맞춤 묶음 제공"] },
-      { a: "l", x: 745, y: 916, title: "최근 추가한 킵 콘텐츠", body: ["저장한 콘텐츠에 바로 접근할 수 있게,", "추천 영역보다 상단에 배치"] },
+      { a: "r", x: 1153, y: 705, title: "내 검색 기반 추천", mPos: [0.42, 0.034], body: ["놓치기 쉬운 콘텐츠를 발견할 수 있게,", "검색 기록 기반 맞춤 묶음 제공"] },
+      { a: "l", x: 745, y: 916, title: "최근 추가한 킵 콘텐츠", mPos: [0.535, 0.342], body: ["저장한 콘텐츠에 바로 접근할 수 있게,", "추천 영역보다 상단에 배치"] },
     ],
     wires: [
       /* 콜아웃끼리 붙지 않게 위아래로 벌리고 선을 꺾어 이은 예전 배치(사용자 요청) */
@@ -87,7 +89,7 @@ const flows: Flow[] = [
       { a: "r", x: 505, y: 306, label: "장소형 검색", title: "장소를 찾을 때, 지도 먼저", body: ["위치 정보가 중요한 장소 검색은,", "결과를 지도 위 핀과 함께 노출"] },
       { a: "r", x: 505, y: 531, title: "시트 높이로 보기 전환", body: ["시트를 내리면 지도 탐색,", "올리면 장소·콘텐츠 정보에 집중"] },
       { a: "l", x: 1415, y: 306, label: "정보형 검색", title: "방법·정보를 찾을 때, 콘텐츠 먼저", body: ["위치보다 내용이 중요한 정보 검색은,", "지도 없이 콘텐츠 리스트 우선 노출"] },
-      { a: "l", x: 1415, y: 487, title: "AI 요약은 상단에, 접힘으로", body: ["콘텐츠를 열지 않아도 핵심을 파악할 수 있게,", "상단 배치 후 접힘 처리로 리스트 영역 확보"] },
+      { a: "l", x: 1415, y: 487, title: "AI 요약은 상단에, 접힘으로", mPos: [0.355, 0.101], body: ["콘텐츠를 열지 않아도 핵심을 파악할 수 있게,", "상단 배치 후 접힘 처리로 리스트 영역 확보"] },
     ],
     wires: [
       { pts: [[517, 546], [613, 546]], end: "ring", start: true },
@@ -104,8 +106,8 @@ const flows: Flow[] = [
     ],
     callouts: [
       { a: "r", x: 516, y: 868, title: "원문 아래 킵하기", body: ["콘텐츠를 보다가 바로 저장할 수 있게,", "원문 하단에 ‘이 글 킵하기’ 버튼 배치"] },
-      { a: "l", x: 1404, y: 592, title: "저장 시 메모", body: ["저장 이유를 직접 남길 수 있게,", "저장 단계에 메모 입력 영역 배치"] },
-      { a: "l", x: 1404, y: 731, title: "추천 카테고리 미리 선택", body: ["카테고리 선택 부담을 줄이도록,", "추천 카테고리 기본 선택"] },
+      { a: "l", x: 1404, y: 592, title: "저장 시 메모", mPos: [0.04, 0.45], body: ["저장 이유를 직접 남길 수 있게,", "저장 단계에 메모 입력 영역 배치"] },
+      { a: "l", x: 1404, y: 731, title: "추천 카테고리 미리 선택", mPos: [0.04, 0.6471], body: ["카테고리 선택 부담을 줄이도록,", "추천 카테고리 기본 선택"] },
     ],
     wires: [
       { pts: [[528, 885], [558, 885], [634, 961]], end: "ring", start: true },
@@ -124,7 +126,7 @@ const flows: Flow[] = [
     callouts: [
       { a: "r", x: 514, y: 393, title: "킵 검색", body: ["저장 콘텐츠가 쌓여도 빠르게 찾을 수 있게,", "킵 목록 상단에 검색창 배치"] },
       { a: "r", x: 514, y: 625, title: "카드 안 메모", body: ["메모 모달을 열지 않아도,", "저장 이유를 확인할 수 있게 카드에 노출"] },
-      { a: "l", x: 1406, y: 610, title: "AI 요약", body: ["여행 중 원문을 다시 읽지 않도록,", "저장한 글을 항목별로 요약 제공"] },
+      { a: "l", x: 1406, y: 610, title: "AI 요약", mPos: [0.06, 0.44], body: ["여행 중 원문을 다시 읽지 않도록,", "저장한 글을 항목별로 요약 제공"] },
     ],
     wires: [
       { pts: [[526, 408], [614, 408]], end: "ring", start: true },
@@ -170,7 +172,7 @@ const flows: Flow[] = [
       { a: "r", x: 505, y: 306, label: "검색할 때", title: "이미 저장한 콘텐츠 먼저", big: true, body: ["저장한 콘텐츠의 중복 검색을 막도록,", "검색 결과 최상단에 우선 노출"] },
       { a: "r", x: 505, y: 479, title: "가장 관련 높은 1개만", body: ["AI 요약과 검색 결과가 밀리지 않도록,", "관련도가 가장 높은 1개만 노출"] },
       { a: "l", x: 1415, y: 306, label: "현장에 왔을 때", title: "근처에 오면 알림", big: true, body: ["저장만 하고 잊지 않도록,", "저장 장소 200m 반경 진입 시 푸시 알림"] },
-      { a: "l", x: 1415, y: 651, title: "알림으로 킵 지도", body: ["알림 탭 시,", "내 위치 기준 킵 지도로 바로 연결"] },
+      { a: "l", x: 1415, y: 651, title: "알림으로 킵 지도", mPos: [0.04, 0.5045], body: ["알림 탭 시,", "내 위치 기준 킵 지도로 바로 연결"] },
     ],
     wires: [
       { pts: [[517, 494], [560, 494], [606, 448]], end: "ring", start: true },
@@ -383,6 +385,57 @@ function Wires({ flow }: { flow: Flow }) {
 
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
+/*
+ * 휴대폰 번호: PC 장표에서 콜아웃 → 선 → 화면을 잇던 자리를 휴대폰 화면 위 번호로 바꾼다.
+ * 콜아웃마다 시작점이 가장 가까운 선을 찾고, 선 끝이 닿는 화면 안 위치(비율)에 번호를 놓는다.
+ * 선이 없는 콜아웃(화면 제목)은 그 화면 위 이름표로 쓴다.
+ */
+type Mark = { n: number; ci: number; si: number; rx: number; ry: number };
+function mobileMarks(flow: Flow) {
+  const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+  const used = new Set<number>();
+  const marks: Omit<Mark, "n">[] = [];
+  const caps: { ci: number; si: number }[] = [];
+  const nearestShot = (x: number) =>
+    flow.shots.reduce((best, sh, i) => {
+      const d = Math.abs(x - (sh.x + sh.w / 2));
+      return d < best.d ? { i, d } : best;
+    }, { i: 0, d: Infinity }).i;
+  flow.callouts.forEach((c, ci) => {
+    const ay = c.y + (c.label ? 40 : 17);
+    let pick = -1;
+    let best = 160;
+    flow.wires.forEach((w, wi) => {
+      if (used.has(wi)) return;
+      const [sx, sy] = w.pts[0];
+      const d = Math.hypot(sx - c.x, (sy - ay) * 1.5);
+      if (d < best) {
+        best = d;
+        pick = wi;
+      }
+    });
+    if (pick < 0) {
+      /* 글 가운데로 가까운 화면을 고른다(왼쪽 정렬은 x에서 오른쪽으로, 오른쪽 정렬은 왼쪽으로 글이 이어짐) */
+      caps.push({ ci, si: nearestShot(c.a === "l" ? c.x + 150 : c.x - 150) });
+      return;
+    }
+    used.add(pick);
+    /* 화살표(흐름)는 누르는 곳에서 시작하니 시작점에, 선(콜아웃)은 화면 쪽 끝점에 번호를 둔다 */
+    const wp = flow.wires[pick].pts;
+    const [ex, ey] = flow.wires[pick].end === "arrow" ? wp[0] : wp[wp.length - 1];
+    let si = flow.shots.findIndex((sh) => ex >= sh.x && ex <= sh.x + sh.w && ey >= sh.y && ey <= sh.y + shotH(sh));
+    if (si < 0) si = nearestShot(ex);
+    const sh = flow.shots[si];
+    let ry = (ey - sh.y) / shotH(sh);
+    if (sh.mCrop) ry = (ry - sh.mCrop[0]) / sh.mCrop[1];
+    /* 화면 전체를 묶는 괄호처럼 선 끝이 한 곳을 가리키지 않으면 mPos로 자리를 정한다(예: 홈 '내 검색 기반 추천' → 화면 맨 위 제목 옆) */
+    const [rx0, ry0] = c.mPos ?? [(ex - sh.x) / sh.w, ry];
+    marks.push(c.mPos ? { ci, si, rx: rx0, ry: ry0 } : { ci, si, rx: clamp(rx0, 0.06, 0.94), ry: clamp(ry0, 0.04, 0.96) });
+  });
+  marks.sort((a, b) => a.si - b.si || a.ry - b.ry);
+  return { marks: marks.map((m, i) => ({ ...m, n: i + 1 })) as Mark[], caps };
+}
+
 function Slide({ flow }: { flow: Flow }) {
   const h = slideBottom(flow) - flow.top;
 
@@ -467,51 +520,73 @@ function Slide({ flow }: { flow: Flow }) {
       )}
 
       {/* 좁은 화면: 화면은 옆으로 넘기고, 설명은 아래에 차례로 */}
-      <div className="kg-slide-m">
-        <div className="kg-phones" role="group" aria-label={`${flow.name} 화면`} tabIndex={0}>
-          {flow.shots
-            .filter((shot, i, all) => all.findIndex((o) => o.src === shot.src) === i)
-            .map((shot, i) => {
-              const img = (
-                <Image
-                  key={shot.src}
-                  src={`/images/keepgoing/${shot.src === "home-full-v2" ? "home-v2" : shot.src}.webp`}
-                  alt={shot.alt}
-                  width={786}
-                  height={1704}
-                  sizes="(max-width: 1100px) 56vw, 1px"
-                />
-              );
-              const tag = flow.tags?.[i];
-              /* Before / After가 있는 장표는 화면 위에 이름표를 붙인다 */
-              return tag ? (
-                <figure key={shot.src} className="kg-phone-tagged">
-                  <figcaption className={tag.blue ? "kg-tag-blue" : undefined} aria-hidden="true">{tag.text}</figcaption>
-                  {img}
-                </figure>
-              ) : (
-                img
-              );
-            })}
-        </div>
-        <ul className="kg-notes-list">
-          {flow.callouts.map((c) => (
-            <li key={c.title || c.label}>
-              {c.label && <em>{c.label}</em>}
-              {c.title && <strong>{c.title}</strong>}
-              <span>{c.body.join(" ")}</span>
-            </li>
-          ))}
-        </ul>
-        {flow.note && (
-          <p className="kg-flow-note">
-            {flow.note.lines.map((line) => (
-              <span key={line}>{line}</span>
-            ))}
-          </p>
-        )}
-      </div>
+      <SlideMobile flow={flow} />
     </article>
+  );
+}
+
+/** 휴대폰 장표: 화면마다 이름표 · 번호, 아래 설명도 같은 번호 순서 */
+function SlideMobile({ flow }: { flow: Flow }) {
+  const { marks, caps } = mobileMarks(flow);
+  const shots = flow.shots.map((shot, si) => ({ shot, si })).filter(({ shot }, i, all) => all.findIndex((o) => (o.shot.m ?? o.shot.src) === (shot.m ?? shot.src)) === i);
+  return (
+    <div className="kg-slide-m">
+      <div className="kg-phones" role="group" aria-label={`${flow.name} 화면`} tabIndex={0}>
+        {shots.map(({ shot, si }) => {
+          const tag = flow.tags?.[si];
+          const cap = caps.filter((c) => c.si === si).map((c) => flow.callouts[c.ci]);
+          return (
+            <figure key={shot.m ?? shot.src} className="kg-m-shot">
+              {tag && <figcaption className={tag.blue ? "kg-m-cap kg-tag-blue" : "kg-m-cap"}>{tag.text}</figcaption>}
+              {cap.map((c) => (
+                <figcaption key={c.title || c.label} className="kg-m-cap">
+                  {c.label && <em>{c.label}</em>}
+                  {c.title && <strong>{c.title}</strong>}
+                </figcaption>
+              ))}
+              <div className="kg-m-img">
+                <Image src={`/images/keepgoing/${shot.m ?? shot.src}.webp`} alt={shot.alt} width={786} height={1704} sizes="(max-width: 1100px) 56vw, 1px" />
+                {marks.filter((m) => m.si === si).map((m) => (
+                  <span key={m.n} className="kg-m-num" style={{ left: `${m.rx * 100}%`, top: `${m.ry * 100}%` }} aria-hidden="true">
+                    {m.n}
+                  </span>
+                ))}
+              </div>
+            </figure>
+          );
+        })}
+      </div>
+      <ol className="kg-notes-list kg-m-notes">
+        {caps.map((c) => {
+          const co = flow.callouts[c.ci];
+          return (
+            <li key={co.title || co.label} className="kg-m-note-cap">
+              {co.label && <em>{co.label}</em>}
+              {co.title && <strong>{co.title}</strong>}
+              <span>{co.body.join(" ")}</span>
+            </li>
+          );
+        })}
+        {marks.map((m) => {
+          const co = flow.callouts[m.ci];
+          return (
+            <li key={m.n}>
+              <span className="kg-m-n" aria-hidden="true">{m.n}</span>
+              {co.label && <em>{co.label}</em>}
+              {co.title && <strong>{co.title}</strong>}
+              <span>{co.body.join(" ")}</span>
+            </li>
+          );
+        })}
+      </ol>
+      {flow.note && (
+        <p className="kg-flow-note">
+          {flow.note.lines.map((line) => (
+            <span key={line}>{line}</span>
+          ))}
+        </p>
+      )}
+    </div>
   );
 }
 

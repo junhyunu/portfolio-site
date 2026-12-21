@@ -514,6 +514,10 @@ h1, h2, dt { font-weight: 600; }
 .kg-hero-phone { display: flex; justify-content: center; }
 .kg-hero .phone { --w: min(300px, 26vw); }
 .kg-hero .video-toggle { right: var(--edge); bottom: var(--edge); }
+/* 킵고잉 표지 휴대폰: 그림 없이 소개 · 정보 · 버튼만(윗부분만 잘린 폰은 덜 만든 것처럼 보여서 뺌). PC 표지 · 홈 패널 영상은 그대로 */
+@media (max-width: 768px) {
+  .kg-hero-phone { display: none; }
+}
 
 .kg-section { max-width: 1200px; margin: 0 auto; padding: 200px var(--edge) 0; }
 .kg-label { display: flex; gap: 8px; font-size: var(--small); font-weight: 600; line-height: 1.5; }
@@ -971,7 +975,7 @@ h1, h2, dt { font-weight: 600; }
 @media (max-width: 768px) {
   .kg-keep .kg-process h3, .kg-keep .kg-flow h3, .kg-keep .kg-link, .kg-keep .kg-next strong { font-size: 20px; }
   .kg-keep .kg-ai, .kg-keep .kg-decide strong, .kg-keep .kg-decide span, .kg-keep .kg-compare tbody td { font-size: 16px; }
-  .kg-keep .kg-flow { padding-top: 88px; }
+  .kg-keep .kg-flow { padding-top: 128px; }
 }
 /* 장표가 아주 좁을 때(작은 노트북)는 콜아웃이 폰에 닿지 않게 최소 12px로 둔다. */
 @container (max-width: 1120px) {
@@ -1284,6 +1288,21 @@ main[tabindex="-1"]:focus { outline: none; }
   .hs-label p { font-size: 15px; }
   .hs-story span { display: inline; }
 }
+
+/* 휴대폰 Key Flow: 화면 위 번호 = 아래 설명 번호. 선이 없는 콜아웃은 화면 이름표 */
+.kg-m-shot { flex: 0 0 auto; display: grid; align-content: start; gap: 8px; width: min(56vw, 240px); margin: 0; scroll-snap-align: start; }
+.kg-m-img { position: relative; }
+.kg-phones .kg-m-img img { display: block; width: 100%; }
+.kg-m-cap { display: grid; gap: 2px; color: #505050; font-size: 14px; font-weight: 600; line-height: 1.4; }
+.kg-m-cap em { color: var(--blue); font-size: 13px; font-style: normal; }
+.kg-m-cap strong { color: var(--ink); font-weight: 600; }
+/* 번호는 강조가 아니라 표시: 파랑 대신 차분한 먹색. 화면 위는 작게(20), 목록은 잘 보이게(22 · 13 굵게) */
+.kg-m-num, .kg-m-n { display: grid; place-items: center; border-radius: 50%; background: #2b2f36; color: #fff; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.kg-m-n { width: 22px; height: 22px; font-size: 13px; }
+.kg-m-num { width: 20px; height: 20px; font-size: 11px; position: absolute; margin: -10px 0 0 -10px; box-shadow: 0 0 0 2px #fff, 0 2px 8px rgb(20 24 31 / 22%); }
+.kg-m-notes li:not(.kg-m-note-cap) { position: relative; padding-left: 36px; border-left: 0; }
+/* 목록 안 글(span)은 회색이라, 번호 숫자는 흰색으로 다시 정한다 */
+.kg-m-notes .kg-m-n { position: absolute; left: 0; top: 0; color: #fff; }
 
 /* 킵고잉 과정 · 배운 점: dots 카드(.dt-proc · .dt-lessons)를 쓰되, 그림 칸은 낮게, 글은 두 줄씩 */
 .kg-proc .dt-proc-visual { height: 150px; padding-top: 20px; }

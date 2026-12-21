@@ -57,10 +57,12 @@ process.stdin.on("end", () => {
     let e;
     try { e = JSON.parse(line); } catch { continue; }
     if (e.type !== "user" || e.isMeta || e.toolUseResult || e.message?.role !== "user") continue;
+    /* 대화를 줄일 때 생긴 요약문은 사용자 말이 아니다(예전 대화의 단어가 섞여 있어 잘못 잡힘) */
+    if (e.isCompactSummary || e.isVisibleInTranscriptOnly) continue;
     const c = e.message.content;
     const texts = typeof c === "string" ? [c] : Array.isArray(c) ? c.filter((x) => x.type === "text").map((x) => x.text) : [];
     for (const t of texts) {
-      if (!t || t.trimStart().startsWith("<")) continue;
+      if (!t || t.trimStart().startsWith("<") || t.startsWith("This session is being continued")) continue;
       const m = t.match(CORRECTION);
       if (m) quotes.push(t.replace(/\s+/g, " ").slice(0, 40));
     }

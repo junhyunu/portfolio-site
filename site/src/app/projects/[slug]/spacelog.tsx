@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Stars as Sky } from "@/components/stars";
+import { KeyflowMobile } from "@/components/keyflow-mobile";
 
 /*
  * spacelog 케이스. 글은 포트폴리오 Figma ‘최종’ 섹션 장표(23~31쪽)와 회고 장표 문장 그대로.
@@ -18,7 +19,9 @@ const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 /* 장표 속 화면. w·h는 장표에서 차지하는 상자, iw·ih는 이미지 실제 크기 */
 type Shot = { src: string; alt: string; iw: number; ih: number; x: number; y: number; w: number; h: number; r?: number; edge?: "soft" | "strong" | "none"; shadow?: string };
 /* right: 오른쪽 정렬 콜아웃의 오른쪽 끝(장표 좌표). 웹에서 글이 커져도 화면 쪽이 아니라 빈 쪽(왼쪽)으로 늘어나게 오른쪽 끝을 기준으로 놓는다 */
-type Callout = { x: number; y: number; title: string; body: string[]; right?: number };
+/* to: 연결선이 화면을 가리키는 끝점(장표 좌표, f*_lines.svg의 고리 위치). 휴대폰 번호 자리로 쓴다 */
+/* m: 휴대폰 번호 자리(그 화면 이미지의 픽셀, 가리키는 요소의 왼쪽). line: 작아서 가리키기 어려운 곳은 번호에서 이 점까지 연한 선 */
+type Callout = { x: number; y: number; title: string; body: string[]; right?: number; to?: [number, number]; m?: [number, number]; line?: [number, number] };
 type Tag = { x: number; y: number; text: string };
 type Flow = {
   name: string;
@@ -51,9 +54,9 @@ const flows: Flow[] = [
       { x: 900, y: 344, text: "기록 상세 · 다시 볼 때" },
     ],
     callouts: [
-      { x: 529, y: 775, right: 807, title: "바탕화면 우주인", body: ["웹 페이지 진입 없이 빠르게 저장하도록,", "바탕화면 우주인에 드래그·클릭 저장 제공"] },
-      { x: 666, y: 955, right: 876, title: "그룹 고민 없이", body: ["카톡 ‘나에게 보내기’처럼,", "‘분류 안 된 기록’으로 우선 저장"] },
-      { x: 1090, y: 955, title: "AI 추천, 선택은 내가", body: ["분류 고민을 줄이도록,", "AI 그룹 추천 제공, 이동은 직접 선택"] },
+      { x: 529, y: 775, right: 807, to: [804, 654], m: [1140, 610], title: "바탕화면 우주인", body: ["웹 페이지 진입 없이 빠르게 저장하도록,", "바탕화면 우주인에 드래그·클릭 저장 제공"] },
+      { x: 666, y: 955, right: 876, to: [911, 834], m: [308, 1193], title: "그룹 고민 없이", body: ["카톡 ‘나에게 보내기’처럼,", "‘분류 안 된 기록’으로 우선 저장"] },
+      { x: 1090, y: 955, to: [1093, 834], m: [1127, 1193], title: "AI 추천, 선택은 내가", body: ["분류 고민을 줄이도록,", "AI 그룹 추천 제공, 이동은 직접 선택"] },
     ],
   },
   {
@@ -73,9 +76,9 @@ const flows: Flow[] = [
       { x: 100, y: 294, text: "Space · 둘러볼 때" },
     ],
     callouts: [
-      { x: 348, y: 457, title: "찾기와 둘러보기를 탭 하나로", body: ["상황에 맞는 보기를 직접 고르도록,", "사이드바 상단에 List·Space 전환 탭 배치"] },
-      { x: 898, y: 717, title: "둘러볼 땐, 기록이 별이 되는 우주로", body: ["탐험하듯 둘러보도록,", "기록을 별로 띄운 3D 우주와 방향키 이동 제공"] },
-      { x: 1538, y: 852, title: "기록에 집중하는 List", body: ["기록 보기에 집중할 수 있게,", "같은 기록을 꾸밈 없는 목록으로 추가 제공"] },
+      { x: 348, y: 457, to: [251, 474], m: [110, 306], title: "찾기와 둘러보기를 탭 하나로", body: ["상황에 맞는 보기를 직접 고르도록,", "사이드바 상단에 List·Space 전환 탭 배치"] },
+      { x: 898, y: 717, to: [627, 734], m: [1215, 860], title: "둘러볼 땐, 기록이 별이 되는 우주로", body: ["탐험하듯 둘러보도록,", "기록을 별로 띄운 3D 우주와 방향키 이동 제공"] },
+      { x: 1538, y: 852, to: [1541, 726], m: [592, 452], title: "기록에 집중하는 List", body: ["기록 보기에 집중할 수 있게,", "같은 기록을 꾸밈 없는 목록으로 추가 제공"] },
     ],
   },
   {
@@ -91,10 +94,10 @@ const flows: Flow[] = [
     ],
     tags: [{ x: 640, y: 254, text: "답이 길 때" }],
     callouts: [
-      { x: 137, y: 920, title: "기억나는 대로 묻기", body: ["제목 없이 내용만 기억나도 찾을 수 있게,", "자연어 질문으로 내 기록 검색 제공"] },
-      { x: 549, y: 920, title: "출처와 함께 답하기", body: ["AI 답을 믿고 확인할 수 있게,", "답변 하단에 출처 카드 노출,", "카드 클릭 시 기록 상세 진입"] },
-      { x: 855, y: 920, title: "긴 답은 넓은 창으로", body: ["좁은 챗봇 창에서도 긴 답을 읽을 수 있게,", "‘새 창으로 보기’로 넓은 창 제공"] },
-      { x: 1518, y: 737, title: "챗봇이 읽지 않을 그룹", body: ["AI에 맡기기 불안한 기록도 지킬 수 있게,", "챗봇 설정에 제외 그룹 선택 제공"] },
+      { x: 137, y: 920, to: [140, 796], m: [32, 925], title: "기억나는 대로 묻기", body: ["제목 없이 내용만 기억나도 찾을 수 있게,", "자연어 질문으로 내 기록 검색 제공"] },
+      { x: 549, y: 920, to: [492, 595], m: [35, 632], title: "출처와 함께 답하기", body: ["AI 답을 믿고 확인할 수 있게,", "답변 하단에 출처 카드 노출,", "카드 클릭 시 기록 상세 진입"] },
+      { x: 855, y: 920, to: [858, 624], m: [946, 1002], title: "긴 답은 넓은 창으로", body: ["좁은 챗봇 창에서도 긴 답을 읽을 수 있게,", "‘새 창으로 보기’로 넓은 창 제공"] },
+      { x: 1518, y: 737, to: [1521, 565], m: [55, 1543], title: "챗봇이 읽지 않을 그룹", body: ["AI에 맡기기 불안한 기록도 지킬 수 있게,", "챗봇 설정에 제외 그룹 선택 제공"] },
     ],
   },
   {
@@ -112,7 +115,7 @@ const flows: Flow[] = [
     callouts: [
       { x: 100, y: 519, title: "Claude 안에서 바로 찾기", body: ["Claude에서 물으면 spacelog 기록을 바로 불러오게 연결"] },
       { x: 300, y: 929, title: "Claude 안에서 바로 저장", body: ["작업 중 남길 내용을 잊지 않도록,", "Claude에서 ‘저장해 줘’ 한마디로 spacelog 저장 제공"] },
-      { x: 1545, y: 604, title: "‘AI로 저장’ 표시", body: ["직접 넣은 기록과 구분되도록,", "AI가 넣은 기록에 ‘AI로 저장’ 배지 노출"] },
+      { x: 1545, y: 604, to: [1300, 621], m: [1440, 778], line: [1132, 778], title: "‘AI로 저장’ 표시", body: ["직접 넣은 기록과 구분되도록,", "AI가 넣은 기록에 ‘AI로 저장’ 배지 노출"] },
     ],
   },
 ];
@@ -123,10 +126,14 @@ const conceptWhy = [
   { key: "시작", lines: ["쌓인 기록물과 파일에서 느낀,", "광활한 우주를 헤매는 감각"] },
   { key: "그래서", lines: ["그 감각을 살려,", "기록이 쌓이는 공간을 우주로 시각화"] },
 ];
+/* lineY: 콜아웃 점선 끝 높이(c_lines.webp, 점선은 x 1570에서 끝남). 휴대폰은 이 끝에 번호를 단다 */
+const LINE_END_X = 1570;
+/* 휴대폰 그림 창(1200 폭)의 왼쪽 끝. 고리 행성 궤도 왼쪽(770)부터 번호(약 1600)까지가 가운데 오게 */
+const M_OX = 585;
 const conceptNotes = [
-  { y: 163, title: "그룹 = 행성", body: "기록을 묶는 단위" },
-  { y: 423, title: "기록 = 별", body: "저장한 기록 하나하나" },
-  { y: 723, title: "분류 안 된 기록 = 성운", body: "그룹을 정하기 전 기록이 모이는 곳" },
+  { y: 163, lineY: 180, title: "그룹 = 행성", body: "기록을 묶는 단위" },
+  { y: 423, lineY: 440, title: "기록 = 별", body: "저장한 기록 하나하나" },
+  { y: 723, lineY: 740, title: "분류 안 된 기록 = 성운", body: "그룹을 정하기 전 기록이 모이는 곳" },
 ];
 
 /* 25쪽 원인 1 막대 (폭은 장표 그대로) */
@@ -293,28 +300,22 @@ function Slide({ flow }: { flow: Flow }) {
       </div>
 
       {/* 좁은 화면: 화면을 차례로 놓고 설명은 목록으로 */}
-      <div className="kg-slide-m">
-        <div className="sl-shots-m">
-          {[...flow.shots].sort((a, b) => a.x - b.x).map((shot) => (
-            <figure key={`${shot.src}-${shot.x}`}>
-              {flow.tags.find((t) => Math.abs(t.x - shot.x) < 200 && Math.abs(t.y - shot.y) < 80) && (
-                <figcaption className="sl-tag-m">{flow.tags.find((t) => Math.abs(t.x - shot.x) < 200 && Math.abs(t.y - shot.y) < 80)!.text}</figcaption>
-              )}
-              <Image className="sl-shot-m" src={`${IMG}/${shot.src}.webp`} alt={shot.alt} width={shot.iw} height={shot.ih} sizes="(max-width: 1100px) 100vw, 1px" />
-            </figure>
-          ))}
-        </div>
-        <ul className="kg-notes-list">
-          {flow.callouts.map((c) => (
-            <li key={c.title}>
-              <strong>{c.title}</strong>
-              <span className="sl-note-body">
-                <Lines lines={c.body} />
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <KeyflowMobile
+        name={flow.name}
+        shots={[...flow.shots]
+          .sort((a, b) => a.x - b.x)
+          .map((s) => ({
+            key: `${s.src}-${s.x}`,
+            src: `${IMG}/${s.src}.webp`,
+            alt: s.alt,
+            iw: s.iw,
+            ih: s.ih,
+            box: { x: s.x, y: s.y, w: s.w, h: s.h },
+            tag: flow.tags.find((t) => Math.abs(t.x - s.x) < 200 && Math.abs(t.y - s.y) < 80)?.text,
+          }))}
+        layer={flow.shots.map((s) => `${s.src}-${s.x}`)}
+        callouts={flow.callouts.map((c) => ({ ...c, x: c.right ? c.right - 300 : c.x, mPx: c.m, linePx: c.line }))}
+      />
     </article>
   );
 }
@@ -413,16 +414,23 @@ function Concept() {
           ))}
         </dl>
         <div className="sl-concept-m" aria-hidden="true">
-          <ConceptArt ox={760} oy={80 + ART_DY} />
+          <ConceptArt ox={M_OX} oy={80 + ART_DY} />
+          {/* 점선 끝에 번호, 아래 목록과 같은 번호 */}
+          {conceptNotes.map((c, i) => (
+            <span key={c.title} className="kg-m-num sl-concept-num" style={{ left: `calc(${LINE_END_X - M_OX + 14} * var(--u))`, top: `calc(${c.lineY + ART_DY - (80 + ART_DY)} * var(--u))` }}>
+              {i + 1}
+            </span>
+          ))}
         </div>
-        <ul className="kg-notes-list">
-          {conceptNotes.map((c) => (
+        <ol className="kg-notes-list kg-m-notes">
+          {conceptNotes.map((c, i) => (
             <li key={c.title}>
+              <span className="kg-m-n" aria-hidden="true">{i + 1}</span>
               <strong>{c.title}</strong>
               <span>{c.body}</span>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </>
   );

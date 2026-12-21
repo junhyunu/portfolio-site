@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { InView } from "@/components/in-view";
+import { KeyflowMobile, type KfCallout } from "@/components/keyflow-mobile";
 
 /*
  * dots 케이스. 주요 화면은 포트폴리오 PDF(16~20쪽) 장표 배치를 그대로 옮겼다(좌표는 1920×1080 장표 기준).
@@ -13,7 +14,8 @@ const DEMO = "https://dots-phi-black.vercel.app/demo";
 
 /* 화면 한 장. iw/ih는 이미지 실제 크기, clip은 장표에서 화면이 잘려 보이는 창(없으면 이미지 전체). */
 type Shot = { src: string; alt: string; iw: number; ih: number; x: number; y: number; w: number; clip?: { x: number; y: number; w: number; h: number }; card?: boolean };
-type Callout = { x: number; y: number; title: string; body: string[] };
+/* m: 휴대폰 번호 자리(선이 가리키는 화면 이미지의 픽셀). 가리키는 요소의 왼쪽 */
+type Callout = { x: number; y: number; title: string; body: string[]; m?: [number, number]; line?: [number, number] };
 type Wire = { pts: [number, number][]; end: "ring" | "arrow"; start?: boolean };
 type Box = { x: number; y: number; w: number; h: number; r: number };
 type Flow = {
@@ -35,8 +37,8 @@ const flows: Flow[] = [
       { src: "flow-new2", iw: 2856, ih: 1592, x: 224, y: 323, w: 1180, alt: "새 경험 정리하기 화면. 경험명 ‘학과 축제 먹거리 부스 운영’, 시기, 역할 세 칸과 질문 시작하기 버튼이 있다." },
     ],
     callouts: [
-      { x: 1484, y: 389, title: "경험 단위 입력", body: ["정리가 흩어지지 않도록,", "한 번에 경험 하나만 입력"] },
-      { x: 1484, y: 577, title: "최소 입력 필드", body: ["첫 진입 부담을 줄이도록,", "입력 필드 3개 중 경험명만 필수"] },
+      { x: 1484, y: 389, m: [1004, 196], title: "경험 단위 입력", body: ["정리가 흩어지지 않도록,", "한 번에 경험 하나만 입력"] },
+      { x: 1484, y: 577, m: [1004, 652], title: "최소 입력 필드", body: ["첫 진입 부담을 줄이도록,", "입력 필드 3개 중 경험명만 필수"] },
     ],
     wires: [
       { pts: [[1472, 404], [1121, 404]], end: "ring", start: true },
@@ -51,9 +53,9 @@ const flows: Flow[] = [
       { src: "flow-interview2", iw: 2856, ih: 1936, x: 207, y: 280, w: 1180, alt: "질문 화면. 왼쪽 진행선의 상황 단계에서 답변 3개를 낸 뒤, 추가 질문 ‘옆 부스 항의를 받았을 때 어떻게 대응했나요?’와 그 의도가 한 줄로 보인다." },
     ],
     callouts: [
-      { x: 1467, y: 600, title: "단계 진행선", body: ["전체 단계와 현재 위치를 알 수 있게,", "카드 좌측에 진행선 배치"] },
-      { x: 1467, y: 760, title: "빈 부분만 추가 질문", body: ["지어내지 않고 구체성을 채우도록,", "빈 부분만 단계당 최대 2회 추가 질문"] },
-      { x: 1467, y: 920, title: "질문 의도 노출", body: ["무엇을 떠올릴지 바로 알 수 있게,", "추가 질문마다 의도 한 줄 노출"] },
+      { x: 1467, y: 600, m: [869, 440], title: "단계 진행선", body: ["전체 단계와 현재 위치를 알 수 있게,", "카드 좌측에 진행선 배치"] },
+      { x: 1467, y: 760, m: [953, 1197], title: "빈 부분만 추가 질문", body: ["지어내지 않고 구체성을 채우도록,", "빈 부분만 단계당 최대 2회 추가 질문"] },
+      { x: 1467, y: 920, m: [953, 1354], title: "질문 의도 노출", body: ["무엇을 떠올릴지 바로 알 수 있게,", "추가 질문마다 의도 한 줄 노출"] },
     ],
     wires: [
       { pts: [[1455, 615], [1333, 737], [610, 737]], end: "ring", start: true },
@@ -69,10 +71,10 @@ const flows: Flow[] = [
       { src: "flow-star", iw: 2856, ih: 2154, x: 246, y: 250, w: 1100, alt: "STAR 원고 화면. 상황, 목표, 행동, 결과 블록이 차례로 있고 블록마다 수정과 다시 생성 버튼이 있다. 결과 끝에 ‘(매출 금액은 확인 필요)’가 붙어 있다." },
     ],
     callouts: [
-      { x: 1426, y: 325, title: "STAR 구조화", body: ["상황에서 결과까지 한눈에 보이도록,", "답변을 STAR 순서로 재구성"] },
-      { x: 1426, y: 584, title: "블록별 수정", body: ["AI 문장을 자기 말로 다듬을 수 있게,", "블록마다 [수정]·[다시 생성] 제공"] },
-      { x: 1426, y: 773, title: "행동 단위 분리", body: ["내가 한 일이 하나씩 드러나도록,", "행동마다 소제목을 달아 분리"] },
-      { x: 1426, y: 934, title: "미확인 정보 표시", body: ["답변에 없는 수치를 지어내지 않도록,", "빈 곳은 ‘(확인 필요)’로 표시"] },
+      { x: 1426, y: 325, m: [859, 329], line: [1180, 329], title: "STAR 구조화", body: ["상황에서 결과까지 한눈에 보이도록,", "답변을 STAR 순서로 재구성"] },
+      { x: 1426, y: 584, m: [2100, 907], title: "블록별 수정", body: ["AI 문장을 자기 말로 다듬을 수 있게,", "블록마다 [수정]·[다시 생성] 제공"] },
+      { x: 1426, y: 773, m: [900, 1396], title: "행동 단위 분리", body: ["내가 한 일이 하나씩 드러나도록,", "행동마다 소제목을 달아 분리"] },
+      { x: 1426, y: 934, m: [900, 1922], title: "미확인 정보 표시", body: ["답변에 없는 수치를 지어내지 않도록,", "빈 곳은 ‘(확인 필요)’로 표시"] },
     ],
     wires: [
       { pts: [[1414, 341], [772, 341], [752, 361]], end: "ring", start: true },
@@ -89,9 +91,9 @@ const flows: Flow[] = [
       { src: "flow-match", iw: 2856, ih: 2154, x: 235, y: 250, w: 1100, alt: "역량 연결 화면. 문제 해결이 대표, 판단·의사결정과 갈등 조율이 보조로 골라져 있고 역량마다 원고 속 근거 문장이 붙어 있다." },
     ],
     callouts: [
-      { x: 1415, y: 377, title: "AI 역량 제안", body: ["역량을 몰라 버리는 경험이 없도록,", "원고 속 행동을 근거로 AI가 먼저 제안"] },
-      { x: 1415, y: 551, title: "대표 1 · 보조 최대 2", body: ["억지 연결도, 놓치는 역량도 없도록,", "대표 1개·보조 최대 2개로 제한"] },
-      { x: 1415, y: 725, title: "근거 장면 노출", body: ["내 답에서 나온 근거인지 확인할 수 있게,", "역량마다 원고 속 행동 장면 노출"] },
+      { x: 1415, y: 377, m: [881, 424], title: "AI 역량 제안", body: ["역량을 몰라 버리는 경험이 없도록,", "원고 속 행동을 근거로 AI가 먼저 제안"] },
+      { x: 1415, y: 551, m: [1767, 646], title: "대표 1 · 보조 최대 2", body: ["억지 연결도, 놓치는 역량도 없도록,", "대표 1개·보조 최대 2개로 제한"] },
+      { x: 1415, y: 725, m: [894, 761], title: "근거 장면 노출", body: ["내 답에서 나온 근거인지 확인할 수 있게,", "역량마다 원고 속 행동 장면 노출"] },
     ],
     wires: [
       { pts: [[1403, 392], [1023, 392], [1001, 414]], end: "ring", start: true },
@@ -109,9 +111,9 @@ const flows: Flow[] = [
       { src: "flow-story-v2", iw: 2856, ih: 2400, x: 312, y: 260, w: 1314, clip: { x: 720, y: 260, w: 738, h: 820 }, alt: "스토리 화면. 문항 탭 아래에 소제목 ‘사람을 늘리기 전에, 과정을 먼저 봤습니다’와 자기소개서 본문, 글자 수와 글 복사 버튼이 있다." },
     ],
     callouts: [
-      { x: 119, y: 746, title: "확정 역량 기반 작성", body: ["확정한 역량이 글까지 이어지도록,", "경험 완성 후에만 스토리 진입"] },
-      { x: 1539, y: 496, title: "문항별 다중 작성", body: ["한 경험을 여러 문항에 쓸 수 있게,", "문항마다 별도 글 생성"] },
-      { x: 1539, y: 772, title: "감정·의도 보충 질문", body: ["딱딱하지 않은 글이 되도록,", "생각·의도·감정이 부족할 때만 1회 질문"] },
+      { x: 119, y: 746, m: [8, 937], title: "확정 역량 기반 작성", body: ["확정한 역량이 글까지 이어지도록,", "경험 완성 후에만 스토리 진입"] },
+      { x: 1539, y: 496, m: [858, 544], title: "문항별 다중 작성", body: ["한 경험을 여러 문항에 쓸 수 있게,", "문항마다 별도 글 생성"] },
+      { x: 1539, y: 772, m: [899, 1145], title: "감정·의도 보충 질문", body: ["딱딱하지 않은 글이 되도록,", "생각·의도·감정이 부족할 때만 1회 질문"] },
     ],
     wires: [
       { pts: [[212, 601], [212, 720], [719, 720]], end: "arrow" },
@@ -267,6 +269,41 @@ function Paint({ n }: { n: number }) {
   return <Image className={`dt-wp dt-wp-${n}`} src={`/images/dots/wpaint-${n}.webp`} alt="" width={w} height={h} sizes="50vw" />;
 }
 
+/** 휴대폰 번호: 콜아웃마다 가장 가까운 선의 화면 쪽 끝을 찾는다. 흐름 화살표는 누르는 버튼(상자) 쪽 */
+function mobileCallouts(flow: Flow): KfCallout[] {
+  const used = new Set<number>();
+  return flow.callouts.map((c) => {
+    let pick = -1;
+    let best = 160;
+    flow.wires.forEach((w, wi) => {
+      if (used.has(wi)) return;
+      const [sx, sy] = w.pts[0];
+      const d = Math.hypot(sx - c.x, (sy - (c.y + 17)) * 1.5);
+      if (d < best) {
+        best = d;
+        pick = wi;
+      }
+    });
+    /* 흐름 화살표는 콜아웃이 아니라 버튼에서 시작한다(스토리: 콜아웃은 카드 아래, 화살표는 카드 속 버튼에서) */
+    if (pick < 0)
+      flow.wires.forEach((w, wi) => {
+        if (used.has(wi) || w.end !== "arrow") return;
+        const d = Math.hypot(w.pts[0][0] - c.x, w.pts[0][1] - c.y);
+        if (d < 300 && pick < 0) pick = wi;
+      });
+    if (pick < 0) return { ...c, mPx: c.m, linePx: c.line };
+    used.add(pick);
+    const w = flow.wires[pick];
+    if (w.end === "arrow") {
+      const [sx, sy] = w.pts[0];
+      const b = flow.boxes?.find((b) => sx >= b.x && sx <= b.x + b.w && sy >= b.y - 2 && sy <= b.y + b.h + 2);
+      /* 버튼 글자를 가리지 않게 버튼 왼쪽 끝에 둔다 */
+      return { ...c, to: b ? [b.x, b.y + b.h / 2] : [sx, sy], mPx: c.m, linePx: c.line };
+    }
+    return { ...c, to: w.pts[w.pts.length - 1], mPx: c.m, linePx: c.line };
+  });
+}
+
 function Slide({ flow, n }: { flow: Flow; n: number }) {
   const h = SLIDE_BOTTOM - flow.top;
   return (
@@ -313,31 +350,19 @@ function Slide({ flow, n }: { flow: Flow; n: number }) {
       </div>
 
       {/* 좁은 화면: 화면 한 장과 설명 목록 */}
-      <div className="kg-slide-m">
-        {flow.shots.map((shot) => (
-            <Image
-              key={shot.src}
-              className={shot.card ? "dt-shot-m dt-shot-m-card" : "dt-shot-m"}
-              src={`/images/dots/${shot.src}.webp`}
-              alt={shot.alt}
-              width={shot.iw}
-              height={shot.ih}
-              sizes="(max-width: 1100px) 100vw, 1px"
-            />
-          ))}
-        <ul className="kg-notes-list">
-          {flow.callouts.map((c) => (
-            <li key={c.title}>
-              <strong>{c.title}</strong>
-              <span className="dt-note-body">
-                {c.body.map((line) => (
-                  <span key={line}>{line}</span>
-                ))}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <KeyflowMobile
+        name={flow.name}
+        shots={flow.shots.map((s) => ({
+          key: s.src,
+          src: `/images/dots/${s.src}.webp`,
+          alt: s.alt,
+          iw: s.iw,
+          ih: s.ih,
+          box: { x: s.x, y: s.y, w: s.w, h: (s.w * s.ih) / s.iw },
+          className: s.card ? "dt-kf-card" : undefined,
+        }))}
+        callouts={mobileCallouts(flow)}
+      />
     </article>
   );
 }

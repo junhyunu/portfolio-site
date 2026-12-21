@@ -742,7 +742,6 @@ h1, h2, dt { font-weight: 600; }
 .dt-frame { position: absolute; overflow: hidden; border-radius: calc(16 * var(--u)); background: var(--paper); box-shadow: 0 0 0 1px rgb(20 24 31 / 9%), 0 calc(24 * var(--u)) calc(56 * var(--u)) rgb(20 24 31 / 10%); }
 .dt-frame img { display: block; width: 100%; height: auto; }
 .dt-frame-card { border-radius: calc(20 * var(--u)); }
-.dt-shot-m { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px rgb(20 24 31 / 9%), 0 12px 32px rgb(20 24 31 / 10%); }
 
 /* ── dots 과정: AI 활용 과정 장표 ── */
 .dt-proc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 48px; }
@@ -899,13 +898,12 @@ h1, h2, dt { font-weight: 600; }
 .dt .kg-compare tbody th { width: calc(240 * var(--k)); color: var(--black); font-size: max(14px, calc(20 * var(--k))); font-weight: 500; }
 .dt .kg-compare tbody td { height: calc(110 * var(--k)); padding: 0 calc(33 * var(--k)); border-color: #e5e5ec; background: var(--paper); color: var(--g1); font-size: max(15px, calc(24 * var(--k))); font-weight: 500; }
 .dt .kg-compare tbody .kg-after { border-color: var(--blue); color: var(--black); font-weight: 600; }
-.dt .kg-compare tbody .kg-arrow { width: calc(80 * var(--k)); padding: 0; border: 0; color: #8e8e8e; font-size: calc(32 * var(--k)); font-weight: 400; text-align: center; }
+/* 화살표 칸은 바탕 없음: 칸 바탕(흰색)이 남으면 휴대폰에서 90° 돌린 칸이 세로 흰 띠가 되어 글을 가린다 */
+.dt .kg-compare tbody .kg-arrow { width: calc(80 * var(--k)); padding: 0; border: 0; background: none; color: #8e8e8e; font-size: calc(32 * var(--k)); font-weight: 400; text-align: center; }
 
 /* 주요 화면 연결선 */
 .dt .kg-wire { stroke: #c9d6ea; stroke-dasharray: 8 6; }
 .dt .kg-wire-box { stroke-width: 2; }
-.dt .dt-note-body { display: flex; flex-direction: column; }
-.dt .dt-shot-m-card { width: min(100%, 360px); margin-bottom: 16px; }
 
 /* 평가 결과 */
 .dt .dt-eval h3 { font-size: max(28px, calc(64 * var(--k))); font-weight: 600; line-height: 1.3; }
@@ -1089,7 +1087,7 @@ h1, h2, dt { font-weight: 600; }
 .sl-bars li.is-top .sl-bar span { background: var(--ink); }
 .sl-quotes { display: grid; gap: 20px; margin: 24px 0 0; }
 .sl-quotes dt { color: rgb(255 255 255 / 60%); font-size: 13px; }
-.sl-quotes dd, .sl-why dd, .sl-define-text, .sl-hmw, .sl-note-body { display: flex; flex-direction: column; }
+.sl-quotes dd, .sl-why dd, .sl-define-text, .sl-hmw { display: flex; flex-direction: column; }
 .sl-quotes dd { margin: 4px 0 0; color: rgb(255 255 255 / 80%); font-size: 15px; line-height: 1.6; }
 .sl-define .kg-card-label { color: var(--blue); font-weight: 600; }
 .sl-define-text { margin: 12px 0 24px; font-size: 22px; font-weight: 600; line-height: 1.45; }
@@ -1121,10 +1119,6 @@ h1, h2, dt { font-weight: 600; }
 .sl-why-m dd { margin-top: 8px; font-size: 18px; }
 .sl-concept-m { position: relative; aspect-ratio: 16 / 9; margin-top: 32px; overflow: hidden; }
 .sl-concept-m img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
-.sl-shots-m { display: grid; gap: 24px; }
-.sl-shots-m figure { margin: 0; }
-.sl-tag-m { margin-bottom: 8px; color: rgb(255 255 255 / 60%); font-size: 14px; font-weight: 600; }
-.sl-shot-m { display: block; width: 100%; height: auto; border-radius: 12px; outline: 1px solid rgb(255 255 255 / 18%); outline-offset: -1px; }
 .sl .kg-notes-list li { border-left-color: rgb(92 157 255 / 50%); }
 .sl .kg-notes-list span { color: rgb(255 255 255 / 70%); }
 
@@ -1303,6 +1297,28 @@ main[tabindex="-1"]:focus { outline: none; }
 .kg-m-notes li:not(.kg-m-note-cap) { position: relative; padding-left: 36px; border-left: 0; }
 /* 목록 안 글(span)은 회색이라, 번호 숫자는 흰색으로 다시 정한다 */
 .kg-m-notes .kg-m-n { position: absolute; left: 0; top: 0; color: #fff; }
+
+/* dots · spacelog 휴대폰 Key Flow(components/keyflow-mobile.tsx): 넓은 화면이라 위아래로 쌓고, 번호 규칙은 킵고잉과 같다 */
+.kf-m-shots { display: grid; gap: 24px; }
+.kf-m-shot { display: grid; gap: 8px; margin: 0; }
+.kf-m .kg-m-img img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.dt .kf-m .kg-m-img img { box-shadow: 0 0 0 1px rgb(20 24 31 / 9%), 0 12px 32px rgb(20 24 31 / 10%); }
+.dt .dt-kf-card { width: min(100%, 360px); }
+.sl .kf-m .kg-m-img img { outline: 1px solid rgb(255 255 255 / 18%); outline-offset: -1px; }
+/* 어두운 우주 바탕: 먹색 번호가 묻혀서 흰 번호 · 검은 숫자로 뒤집는다 */
+.sl .kg-m-cap { color: rgb(255 255 255 / 60%); }
+.sl .kg-m-cap strong { color: #fff; }
+.sl .kg-m-num { background: #fff; color: #000; box-shadow: 0 0 0 2px #2b2f36, 0 2px 8px rgb(0 0 0 / 50%); }
+/* 번호는 가리키는 요소의 왼쪽. 작아서 가리키기 어려운 곳만 연한 선 + 작은 끝점 */
+.kf-m-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.kf-m-line { vector-effect: non-scaling-stroke; stroke: #2b2f36; stroke-opacity: 0.45; stroke-width: 1; }
+.kf-m-end { position: absolute; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: rgb(43 47 54 / 60%); }
+.sl .kf-m-line { stroke: #fff; stroke-opacity: 0.55; }
+.sl .kf-m-end { background: rgb(255 255 255 / 70%); }
+.sl .kg-m-notes .kg-m-n { background: #fff; color: #000; }
+@media (max-width: 768px) {
+  .dt .kg-flow, .sl .kg-flow { padding-top: 128px; }
+}
 
 /* 킵고잉 과정 · 배운 점: dots 카드(.dt-proc · .dt-lessons)를 쓰되, 그림 칸은 낮게, 글은 두 줄씩 */
 .kg-proc .dt-proc-visual { height: 150px; padding-top: 20px; }

@@ -37,7 +37,7 @@
 | 킵고잉 사용 영상 | Claude Code + Playwright | 프로토타입 자동 조작 녹화 | 보여 줄 흐름(검색 → 저장 → 잠금화면 알림 → 지도) |
 | 접근성 · 대비 | Claude Code | contrast-check, design-critique | 고칠 항목 |
 | 배포 | Claude Code | vercel:deploy | 배포 시점 |
-| 문서 자동 갱신 | Claude Code | `CLAUDE.md`(무엇이 바뀌면 어느 문서를 고칠지 표) · Stop 훅 `.claude/hooks/check-docs.js`(바뀐 파일 종류별로 고칠 문서를 짚고, 사용자가 바로잡은 말이 있으면 위임 로그를 상기) · update-config | 고칠 문서 짝, 변경 종류 → 문서 짝, 한 번 고친 뒤 다시 바뀌어도 다시 잡기, 같은 알림 반복 안 함 |
+| 문서 자동 갱신 | Claude Code | `CLAUDE.md`(무엇이 바뀌면 어느 문서를 고칠지 표) · Stop 훅 `.claude/hooks/check-docs.js`(바뀐 파일 종류별로 고칠 문서를 짚고, 사용자가 바로잡은 말이 있으면 위임 로그를 상기, 대화 요약문은 제외) · update-config | 고칠 문서 짝, 변경 종류 → 문서 짝, 한 번 고친 뒤 다시 바뀌어도 다시 잡기, 같은 알림 반복 안 함 |
 
 **AI 실수를 잡아 고친 사례**는 [`docs/위임로그/전현우.md`](docs/위임로그/전현우.md)에 6칸 양식(목표 · 프롬프트 · 결과 · 검증 · 수정 · 배운 점)으로 정리했습니다. 예: Figma에 맞추며 말하지 않은 콜아웃까지 덮어쓴 일, 바뀐 이미지가 캐시 때문에 안 보인 일.
 

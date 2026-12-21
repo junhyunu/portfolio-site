@@ -3,12 +3,13 @@
 import { useEffect, useRef } from "react";
 import type { Exp } from "@/components/hero-sphere";
 
-/* 이력서 문장 그대로, 가장 옛날부터. 줄은 의미 단위로 나눈다 */
+/* 가장 옛날부터. 기간 · 이름은 이력서 그대로, carry는 그 경험에서 다음으로 가져간 것(사용자가 직접 정한 문장, 2026-12-21).
+   이력서 문장(한 일)은 About me에 있으니 여기서는 쓰지 않는다. 줄은 의미 단위로 나눈다 */
 const exps: Exp[] = [
-  { time: "2019.10 - 2020.04", name: "양평군청", text: ["농지법 행정집행, 보조사업 집행"] },
-  { time: "2020.10 - 2022.03", name: "구리시청", text: ["3개 부서의 역할을 나눠,", "지연된 업무의 추진 계획을 3일 만에 수립"] },
-  { time: "2022.03 - 2025.03", name: "국립농산물품질관리원", text: ["고령 농가를 위한 대면 교육을 기획해", "약 80명 이수"] },
-  { time: "2026", name: "프로덕트 디자이너", text: ["사용자 인터뷰를 근거로 서비스 방향 전환을 제안했고,", "혼자 기획부터 배포까지 마친 경험이 있습니다."] },
+  { time: "2019.10 - 2020.04", name: "양평군청", carry: ["현장에서 제도를 직접 집행하며,", "민원인의 목소리를 듣기 시작함"] },
+  { time: "2020.10 - 2022.03", name: "구리시청", carry: ["흩어진 일을 나눠 정리하고,", "다른 부서와 협업하며 주도적으로 수행함"] },
+  { time: "2022.03 - 2025.03", name: "국립농산물품질관리원", carry: ["현장에서 사용자의 불편과 특성을 파악하고,", "사용자에 맞는 방식을 제공함"] },
+  { time: "2026", name: "프로덕트 디자이너", carry: ["이 경험들이 리서치 · 검증과", "구현으로 이어짐"] },
 ];
 
 /**
@@ -54,7 +55,6 @@ export function HeroIntro() {
             stage: hero,
             label: q(".hs-label"),
             lines: [...el.querySelectorAll<HTMLElement>(".hs-line")],
-            story: q(".hs-story"),
             period: q(".hs-period"),
             hint: el.querySelector<HTMLElement>(".hs-hint"),
             exps,
@@ -89,10 +89,6 @@ export function HeroIntro() {
             <span className="sr-only">.</span>
           </span>
         </h1>
-        <p className="hs-story">
-          <span>디자인을 하기 전 공직 약 5년 동안에도,</span>
-          <span>고령 농가를 위해 대면 교육을 열며 현장에서 사용자의 불편을 풀었습니다.</span>
-        </p>
       </div>
       {/* 지금 다가간 경험의 이름표(화면 읽기 프로그램에는 아래 목록으로 따로 알려 준다) */}
       <div className="hs-label" aria-hidden="true">
@@ -103,7 +99,7 @@ export function HeroIntro() {
       <ul className="sr-only">
         {exps.map((e) => (
           <li key={e.name}>
-            {e.time} {e.name}: {e.text.join(" ")}
+            {e.time} {e.name}: {e.carry.join(" ")}
           </li>
         ))}
       </ul>

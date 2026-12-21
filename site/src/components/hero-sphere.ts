@@ -6,21 +6,20 @@
  */
 import * as THREE from "three";
 
-export type Exp = { time: string; name: string; text: string[] };
+export type Exp = { time: string; name: string; carry: string[] };
 
 export function startSphere(opts: {
   canvas: HTMLCanvasElement;
   stage: HTMLElement;
   label: HTMLElement;
   lines: HTMLElement[];
-  story: HTMLElement;
   period: HTMLElement;
   hint: HTMLElement | null;
   exps: Exp[];
   progress: () => number;
   drag: boolean;
 }) {
-  const { canvas, stage, label, lines, story, period, hint, exps } = opts;
+  const { canvas, stage, label, lines, period, hint, exps } = opts;
   const clamp = (v: number) => Math.min(1, Math.max(0, v));
   const ease = (t: number) => {
     t = clamp(t);
@@ -169,9 +168,20 @@ export function startSphere(opts: {
   /* 경험 i가 카메라 쪽(조금 왼쪽)을 보도록 돌리는 회전 */
   const faceDir = new THREE.Vector3(-0.32, 0.06, 1).normalize();
   const faceQ = expDir.map((v) => new THREE.Quaternion().setFromUnitVectors(v.clone().normalize(), faceDir));
+  /* 휴대폰: 다가간 빛을 가운데(이름표 위)에 두고, 지나온 빛이 화면 위쪽에 오도록 돌린다.
+     좁은 화면은 가로가 짧아 PC처럼 왼쪽에 두면 빛과 궤적이 화면 밖으로 나가서, 궤적이 위에서 내려와 빛에 닿게 한다 */
+  const faceDirM = new THREE.Vector3(0, 0.06, 1).normalize();
+  const faceQM = expDir.map((v, i) => {
+    const q1 = new THREE.Quaternion().setFromUnitVectors(v.clone().normalize(), faceDirM);
+    if (i === 0) return q1;
+    const prev = expDir[i - 1].clone().normalize().applyQuaternion(q1);
+    const roll = Math.atan2(prev.x, prev.y);   /* 지나온 빛이 화면 위(+y)로 가도록 시선 축으로 돌린다 */
+    return new THREE.Quaternion().setFromAxisAngle(faceDirM, roll).multiply(q1);
+  });
   const centroid = expDir.reduce((a, v) => a.add(v), new THREE.Vector3()).multiplyScalar(0.25);
   const allQ = new THREE.Quaternion().setFromUnitVectors(centroid.clone().normalize(), new THREE.Vector3(0, 0, 1));
 
+  const narrow = () => W < 769;
   let W = 0, H = 0, periodWorld = new THREE.Vector3(), periodPx = 10;
   function layout() {
     W = stage.clientWidth; H = stage.clientHeight;
@@ -210,17 +220,25 @@ export function startSphere(opts: {
     let idx = 0, k = 1;
     for (let i = 1; i < 4; i++) if (p >= ARR[i] - 0.05) { idx = i; k = ease((p - (ARR[i] - 0.05)) / 0.05); }
     const into = ease((p - 0.03) / 0.1);                 // 사용자 회전 → 정해진 회전으로
+    const FQ = narrow() ? faceQM : faceQ;
     if (p < 0.68) {
-      q.slerpQuaternions(idx === 0 ? faceQ[0] : faceQ[idx - 1], faceQ[idx], idx === 0 ? 1 : k);
+      q.slerpQuaternions(idx === 0 ? FQ[0] : FQ[idx - 1], FQ[idx], idx === 0 ? 1 : k);
     } else {
-      q.slerpQuaternions(faceQ[3], allQ, ease((p - 0.68) / 0.07));
+      q.slerpQuaternions(FQ[3], allQ, ease((p - 0.68) / 0.07));
     }
     world.quaternion.slerpQuaternions(userQ, q, into);
 
     /* 카메라: 밖에서 → 경험 가까이 → 다시 물러나 넷을 함께 */
     const near = ease((p - 0.05) / 0.08);
     const back = ease((p - 0.68) / 0.07);
-    cam.position.set(0, 0, lerp(lerp(11, 6.4, near), 10, back));
+    /* 휴대폰: 조금 덜 다가가서 위에서 내려오는 궤적이 함께 보이게 */
+    /* 휴대폰: 넷을 함께 보는 장면은 가로가 좁아 빛이 밖으로 나가므로 더 물러났다가, 하나로 모일 때(마침표 자리 계산 기준인 10으로) 돌아온다 */
+    const backZ = narrow() ? lerp(15, 10, ease((p - 0.79) / 0.07)) : 10;
+    cam.position.set(0, 0, lerp(lerp(11, narrow() ? 7.4 : 6.4, near), backZ, back));
+    /* 휴대폰: 이력 빛은 2배, 궤적 알갱이도 키우고, 주변 먼지 빛은 연하게 해서 이력 빛과 궤적이 앞으로 */
+    const big = narrow() ? 2 : 1;
+    const eSz = eGeo.attributes.aSize;
+    if (eSz.getX(0) !== 5 * big) { for (let i = 0; i < 4; i++) eSz.setX(i, 5 * big); eSz.needsUpdate = true; }
     cam.lookAt(0, 0, 0);
 
     /* 지나온 경험 빛은 켜진 채로 */
@@ -237,7 +255,7 @@ export function startSphere(opts: {
         const u = j / (ARC - 1), i = s * ARC + j;
         const on = u <= prog ? 1 : 0;
         const head = prog < 1 ? Math.max(0, 1 - Math.abs(u - prog) * 12) : 0;
-        tSize.setX(i, on * (0.9 + head * 2.2));
+        tSize.setX(i, on * (0.9 + head * 2.2) * (big > 1 ? 1.7 : 1));
         tLit.setX(i, head);
       }
     }
@@ -256,7 +274,8 @@ export function startSphere(opts: {
     const dp = geo.attributes.position;
     for (let i = 0; i < N; i++) { const b = base[i]; dp.setXYZ(i, b.x * (1 + scatter * 1.6), b.y * (1 + scatter * 1.6), b.z * (1 + scatter * 1.6)); }
     dp.needsUpdate = true;
-    glow.uniforms.uFade.value = 1 - scatter;
+    const dim = narrow() ? lerp(1, 0.45, ease((p - 0.03) / 0.08)) : 1;
+    glow.uniforms.uFade.value = (1 - scatter) * dim;
 
     /* 하나가 된 빛이 마침표 자리로 */
     const fly = ease((p - 0.87) / 0.07);
@@ -281,7 +300,7 @@ export function startSphere(opts: {
       shown = idx;
       label.querySelector("time")!.textContent = exps[idx].time;
       label.querySelector("strong")!.textContent = exps[idx].name;
-      label.querySelector("p")!.replaceChildren(...exps[idx].text.map((s) => Object.assign(document.createElement("span"), { textContent: s })));
+      label.querySelector("p")!.replaceChildren(...exps[idx].carry.map((s) => Object.assign(document.createElement("span"), { textContent: s })));
     }
     const a0 = ARR[idx];
     const la = ease((p - (a0 - 0.01)) / 0.025) * (1 - ease((p - (a0 + 0.085)) / 0.015));
@@ -292,8 +311,6 @@ export function startSphere(opts: {
 
     /* 문장 */
     lines.forEach((l, i) => { const a = ease((p - 0.9 - i * 0.02) / 0.05); l.style.opacity = String(a); l.style.transform = `translateY(${(1 - a) * 16}px)`; });
-    const s = ease((p - 0.96) / 0.035);
-    story.style.opacity = String(s); story.style.transform = `translateY(${(1 - s) * 14}px)`;
     if (hint) hint.style.opacity = String(1 - clamp(p / 0.04));
     if (running) raf = requestAnimationFrame(frame);
   }

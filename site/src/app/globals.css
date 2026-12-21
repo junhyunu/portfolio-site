@@ -488,10 +488,22 @@ h1, h2, dt { font-weight: 600; }
 @media (max-width: 768px) {
   .cv { padding-top: 128px; padding-bottom: 96px; }
   .cv-intro { padding-bottom: 48px; }
-  .cv-section { grid-template-columns: 1fr; gap: 16px; padding: 32px 0; }
   .cv-section > h2 { position: static; }
-  .cv-entry + .cv-entry { margin-top: 32px; }
   .cv-pairs > div { grid-template-columns: 1fr; gap: 0; }
+
+  /* 휴대폰 위계: 휴대폰에선 PC 왼쪽 칸이 없어 섹션 이름이 항목 이름보다 작아 보였다.
+     섹션 이름 20 굵게 > 항목 이름 18, 섹션 위 56 · 항목 사이 40, 프로젝트는 한 줄 소개 아래 역할 · 기술을 작고 연하게(경력의 부서 · 업무 줄은 그대로),
+     AI 활용 · 스킬의 작은 제목은 14px 연한 라벨 */
+  .cv-section { grid-template-columns: 1fr; gap: 20px; padding: 56px 0 8px; }
+  .cv-section > h2 { font-size: 20px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; }
+  .cv-entry + .cv-entry { margin-top: 40px; }
+  .cv-entry-head h3 { font-size: 18px; }
+  .cv-meta { gap: 2px 12px; margin-top: 6px; }
+  [aria-labelledby="cv-projects"] .cv-meta span:first-child { flex-basis: 100%; color: var(--ink-soft); font-size: 15px; }
+  [aria-labelledby="cv-projects"] .cv-meta span:not(:first-child) { color: #6e7075; font-size: 13px; }
+  .cv-lead { font-size: 18px; }
+  .cv-pairs dt { margin-top: 4px; color: #6e7075; font-size: 14px; font-weight: 600; }
+  .cv-pairs > div + div { margin-top: 16px; }
 }
 
 /* ── 프로젝트 상세 (킵고잉) ──
@@ -1266,21 +1278,21 @@ main[tabindex="-1"]:focus { outline: none; }
 /* 마침표 자리: 3D 빛이 이 점의 한가운데로 내려앉는다. 움직임이 없을 때는 이 점이 파란 마침표가 된다 */
 .hs-period { display: inline-block; width: 0.2em; height: 0.2em; margin-left: 0.05em; border-radius: 50%; vertical-align: baseline; }
 .hero[data-anim="still"] .hs-period { background: var(--blue); box-shadow: 0 0 0.25em rgb(10 87 201 / 45%); }
-.hs-story { margin-top: 28px; color: var(--ink-soft); }
-.hs-story span, .hs-label p span { display: block; }
+.hs-label p span { display: block; }
 .hs-label { position: absolute; left: 0; top: 0; max-width: min(560px, 62vw); pointer-events: none; opacity: 0; will-change: transform, opacity; }
 .hs-label time { display: block; color: rgb(20 24 31 / 55%); font-size: 14px; font-variant-numeric: tabular-nums; }
 .hs-label strong { display: block; margin-top: 4px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
-.hs-label p { margin-top: 10px; color: var(--ink-soft); font-size: 17px; line-height: 1.6; }
+/* 그 경험에서 다음으로 가져간 것(파랑). 이력서 문장(한 일)은 About me에 있어 이름표에는 쓰지 않는다 */
+.hs-label p { margin-top: 10px; color: var(--blue); font-size: 17px; font-weight: 600; line-height: 1.6; }
 .hs-hint { position: absolute; left: 50%; bottom: 8px; translate: -50% 0; color: rgb(20 24 31 / 50%); font-size: 13px; pointer-events: none; }
 /* 움직이는 모드에서만 처음에 문장을 숨겨 둔다(스크립트가 없으면 처음부터 다 보인다) */
-.hero[data-anim="on"] .hs-line, .hero[data-anim="on"] .hs-story { opacity: 0; }
+.hero[data-anim="on"] .hs-line { opacity: 0; }
 .hero:not([data-anim="on"]) .hs-hint, .hero:not([data-anim="on"]) .hs-label { display: none; }
 @media (max-width: 768px) {
-  .hs-label { left: var(--edge); max-width: calc(100vw - 2 * var(--edge)); }
+  /* 이력 빛이 화면 가운데에 오므로 이름표도 빛 아래 가운데로 */
+  .hs-label { left: var(--edge); right: var(--edge); max-width: none; text-align: center; }
   .hs-label strong { font-size: 22px; }
-  .hs-label p { font-size: 15px; }
-  .hs-story span { display: inline; }
+  .hs-label p { font-size: 16px; }
 }
 
 /* 휴대폰 Key Flow: 화면 위 번호 = 아래 설명 번호. 선이 없는 콜아웃은 화면 이름표 */

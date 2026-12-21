@@ -56,14 +56,17 @@ export function SiteHeader() {
       if (!frame) frame = requestAnimationFrame(check);
     };
     check();
+    // 페이지를 옮기면(예: spacelog → 홈) 스크롤 없이 맨 위에 도착하므로, 새 화면이 그려진 뒤 다시 본다.
+    const settle = window.setTimeout(schedule, 300);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     return () => {
       cancelAnimationFrame(frame);
+      window.clearTimeout(settle);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
-  }, []);
+  }, [path]);
 
   useEffect(() => {
     const update = (event: Event) =>

@@ -37,6 +37,7 @@
 | 킵고잉 사용 영상 | Claude Code + Playwright | 프로토타입 자동 조작 녹화 | 보여 줄 흐름(검색 → 저장 → 잠금화면 알림 → 지도) |
 | 접근성 · 대비 | Claude Code | contrast-check, design-critique | 고칠 항목 |
 | 배포 | Claude Code | vercel:deploy | 배포 시점 |
+| 문서 자동 갱신 | Claude Code | `CLAUDE.md`(무엇이 바뀌면 어느 문서를 고칠지 표) · Stop 훅 `.claude/hooks/check-log.js` · update-config | 고칠 문서 짝, 훅은 사이트만 바뀌고 작업기록이 그대로일 때 한 번만 알리기 |
 
 **AI 실수를 잡아 고친 사례**는 [`docs/위임로그/전현우.md`](docs/위임로그/전현우.md)에 6칸 양식(목표 · 프롬프트 · 결과 · 검증 · 수정 · 배운 점)으로 정리했습니다. 예: Figma에 맞추며 말하지 않은 콜아웃까지 덮어쓴 일, 바뀐 이미지가 캐시 때문에 안 보인 일.
 
@@ -49,8 +50,10 @@
 │  ├─ src/components/     빛의 구, 프로젝트 패널, 영상, 프로토타입 임베드 등
 │  ├─ src/lib/resume.ts   이력서 문장(사이트 글의 원본)
 │  └─ public/             화면 이미지, 영상
+├─ .claude/               개발 서버 설정, 문서 점검 훅
 ├─ docs/                  역량 매트릭스, 위임 로그
 ├─ 시안/                  홈 소개 시안(빛의 구 HTML)
+├─ CLAUDE.md              AI 작업 규칙(바뀌면 같이 고칠 문서)
 ├─ brand.md · DESIGN.md   브랜드 · 디자인 규칙
 ├─ 작업기록.md            날짜별 변경 기록
 └─ 제출서.md

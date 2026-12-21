@@ -8,3 +8,6 @@
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# 점검 훅 상태 파일
+.claude/hooks/.last-alert

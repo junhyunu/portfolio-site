@@ -20,14 +20,14 @@ export default function Home() {
         <div id="projects" />
         <ProjectPanel slug="keepgoing">
           <PhoneVideo
-            src="/videos/keepgoing-demo-v2"
-            poster="/images/keepgoing-demo-v2-poster.webp"
+            src="/videos/keepgoing-demo-v3"
+            poster="/images/keepgoing-demo-v3-poster.webp"
             intro={{
               src: "/videos/keepgoing-intro-1080.mp4",
               poster: "/images/keepgoing-intro-poster-1080.webp",
               label: "킵고잉 캐릭터가 걸어와 폴짝 뛰어올라 로고의 K가 되는 영상",
             }}
-            label="킵고잉에서 교토 맛집을 검색해 글을 저장하고, 교토역 근처에서 받은 잠금화면 알림을 눌러 저장한 글을 다시 꺼내 보는 영상"
+            label="킵고잉에서 교토 맛집을 검색해 지도와 장소 목록을 본 뒤 콘텐츠 탭에서 글을 저장하고, 교토역 근처에서 받은 잠금화면 알림을 눌러 저장한 글을 다시 꺼내 보는 영상"
           />
         </ProjectPanel>
 

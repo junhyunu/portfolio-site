@@ -38,6 +38,13 @@ type Flow = {
   bracket?: { x: number; y1: number; y2: number };
   /** 장표처럼 제목이 장표 왼쪽 위에 겹쳐 놓인다(오른쪽 화면이 제목 옆 위쪽까지 올라감). PC에서만 */
   over?: boolean;
+  /** 작은 라벨 영문(기본 Key Flow) */
+  kicker?: string;
+  /** 제목 아래 회색 설명, 장표 아래 작은 글(한계 등) */
+  sub?: string[];
+  note?: string[];
+  /** 화면 위 짧은 이름표(Before / After). blue면 파랑 */
+  tags?: { x: number; y: number; text: string; blue?: boolean }[];
 };
 
 const flows: Flow[] = [
@@ -70,11 +77,11 @@ const flows: Flow[] = [
     lead: ["검색 의도에 따라,", "*장소는 지도로, 정보는 콘텐츠로* 우선 노출"],
     top: 280,
     shots: [
-      { src: "search-place-v2", alt: "‘교토 단풍 명소’ 검색 결과. 위쪽 지도에 장소 핀이 있고, 아래 시트는 콘텐츠 탭이 먼저 열려 AI 추천 핵심 내용과 블로그 글 목록이 보인다.", x: 593, y: 305, w: 330 },
+      { src: "search-place-v3", alt: "‘교토 단풍 명소’ 검색 결과. 위쪽 지도에 장소 핀이 있고, 아래 시트는 장소 탭이 먼저 열려 기요미즈데라, 아라시야마 치쿠린 등 장소 목록과 사진이 보인다.", x: 593, y: 305, w: 330 },
       { src: "search-context", alt: "‘오사카에서 교토 가는 법’ 검색 결과. 지도 없이 맨 위에 AI 추천 핵심 내용이 접혀 있고, 그 아래 블로그 글 목록이 이어진다.", x: 997, y: 305, w: 330 },
     ],
     callouts: [
-      { a: "r", x: 505, y: 306, label: "장소형 검색", title: "장소를 찾을 때, 지도 먼저", body: ["위치는 지도 위 핀으로 보여주고,", "아래 시트는 바로 저장할 수 있는 콘텐츠부터 노출"] },
+      { a: "r", x: 505, y: 306, label: "장소형 검색", title: "장소를 찾을 때, 지도 먼저", body: ["위치 정보가 중요한 장소 검색은,", "결과를 지도 위 핀과 함께 노출"] },
       { a: "r", x: 505, y: 531, title: "시트 높이로 보기 전환", body: ["시트를 내리면 지도 탐색,", "올리면 장소·콘텐츠 정보에 집중"] },
       { a: "l", x: 1415, y: 306, label: "정보형 검색", title: "방법·정보를 찾을 때, 콘텐츠 먼저", body: ["위치보다 내용이 중요한 정보 검색은,", "지도 없이 콘텐츠 리스트 우선 노출"] },
       { a: "l", x: 1415, y: 487, title: "AI 요약은 상단에, 접힘으로", body: ["콘텐츠를 열지 않아도 핵심을 파악할 수 있게,", "상단 배치 후 접힘 처리로 리스트 영역 확보"] },
@@ -214,12 +221,39 @@ function Label({ step, sub, children, id }: { step: string; sub?: string; childr
 }
 
 /** *…*로 감싼 부분은 장표처럼 파란 강조 */
-/** 유저 테스트: 문제 → 원인 → 개선 (13쪽 장표 그대로) */
-const test: { label: string; key: string; body: string[]; fix?: boolean }[] = [
-  { label: "문제", key: "5/11", body: ["저장 위치를 찾지 못해", "글 저장 실패"] },
-  { label: "원인", key: "장소 탭 먼저", body: ["10명이 장소부터 확인했지만,", "저장 버튼은 콘텐츠에만 있음"] },
-  { label: "개선", key: "콘텐츠 탭 먼저", body: ["검색 결과·장소 상세에서", "저장할 콘텐츠를 먼저 노출, 장소 저장 추가"], fix: true },
+/** 유저 테스트 13쪽 평가 결과: 미션 카드 두 장 (장표 글 그대로) */
+const missions = [
+  { name: "미션 1 · 콘텐츠 저장", task: "‘교토 맛집’ 검색 후 콘텐츠 하나 저장", key: "5/11", result: "저장 실패", score: "2.3", note: "실패한 5명 모두 장소 상세 화면을 거쳤고, 그중 4명은 콘텐츠를 한 번도 열지 않았음" },
+  { name: "미션 2 · 다시 찾기", task: "저장해 둔 콘텐츠에서 정보 찾기", key: "10/11", result: "정답", score: "4.0", note: "맞힌 사람 걸린 시간 중간값 36.5초" },
 ];
+
+/** 유저 테스트 14쪽 평가 인사이트: 장소 상세 Before / After (장표 좌표 그대로) */
+const insight: Flow = {
+  name: "평가 인사이트",
+  kicker: "Evaluation",
+  lead: ["장소 화면에서 콘텐츠로 넘어가지 못하면,", "*저장하지 못했다*"],
+  sub: ["장소 상세 화면을 연 10명 중 콘텐츠를 연 6명은 5명이 저장,", "콘텐츠를 열지 않은 4명은 모두 실패"],
+  note: ["한계: 완료 11명 · 장소형 검색어로 진행", "고친 뒤 다시 테스트하지 않음"],
+  top: 260,
+  tags: [
+    { x: 601, y: 276, text: "Before" },
+    { x: 1005, y: 276, text: "After", blue: true },
+  ],
+  shots: [
+    { src: "ut-before", alt: "Before: 기요미즈데라 장소 상세. ‘상세 정보’ 탭이 먼저 열려 평점, 영업시간, 주소, 사진만 보이고 콘텐츠는 옆 탭에 있다.", x: 593, y: 320, w: 330 },
+    { src: "ut-after", alt: "After: 기요미즈데라 장소 상세. ‘콘텐츠’ 탭이 먼저 열려 AI 추천 핵심 내용과 블로그 글 목록이 보이고, 장소 이름 옆에 장소 저장 버튼이 생겼다.", x: 997, y: 320, w: 330 },
+  ],
+  callouts: [
+    { a: "r", x: 505, y: 485, title: "‘상세 정보’ 탭 먼저", body: ["장소 정보만 보이고,", "콘텐츠와 저장 버튼은 탭을 전환해야 노출"] },
+    { a: "l", x: 1415, y: 417, title: "장소 저장 추가", body: ["‘장소도 저장하고 싶다’는", "참가자 의견을 반영해 추가"] },
+    { a: "l", x: 1415, y: 623, title: "‘콘텐츠’ 탭 먼저", body: ["장소 진입 시 해당 장소의 콘텐츠와", "저장 버튼을 먼저 노출"] },
+  ],
+  wires: [
+    { pts: [[517, 502], [643, 502]], end: "ring", start: true },
+    { pts: [[1403, 434], [1256, 434]], end: "ring", start: true },
+    { pts: [[1403, 640], [1123, 502]], end: "ring", start: true },
+  ],
+};
 
 function Emph({ text }: { text: string }) {
   return (
@@ -312,10 +346,17 @@ function Slide({ flow }: { flow: Flow }) {
   return (
     <article className={flow.over ? "kg-flow kg-flow-over" : "kg-flow"} data-flow={flow.name} style={flow.over ? { ["--ar" as string]: SLIDE_W / h } : undefined}>
       <div className="kg-flow-head">
-        <p className="kg-flow-name"><span>Key Flow</span>{flow.name}</p>
+        <p className="kg-flow-name"><span>{flow.kicker ?? "Key Flow"}</span>{flow.name}</p>
         <h3>
           <Lead lead={flow.lead} />
         </h3>
+        {flow.sub && (
+          <p className="kg-flow-sub">
+            {flow.sub.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </p>
+        )}
       </div>
 
       {/* PC: 포트폴리오 장표 배치 그대로 */}
@@ -338,6 +379,11 @@ function Slide({ flow }: { flow: Flow }) {
             </div>
           );
         })}
+        {flow.tags?.map((t) => (
+          <p key={t.text} className={t.blue ? "kg-tag kg-tag-blue" : "kg-tag"} style={{ left: pct(t.x, SLIDE_W), top: pct(t.y - flow.top, h) }} aria-hidden="true">
+            {t.text}
+          </p>
+        ))}
         <Wires flow={flow} />
         {flow.callouts.map((c) => (
           <p
@@ -359,16 +405,28 @@ function Slide({ flow }: { flow: Flow }) {
         <div className="kg-phones" role="group" aria-label={`${flow.name} 화면`} tabIndex={0}>
           {flow.shots
             .filter((shot, i, all) => all.findIndex((o) => o.src === shot.src) === i)
-            .map((shot) => (
-              <Image
-                key={shot.src}
-                src={`/images/keepgoing/${shot.src === "home-full-v2" ? "home-v2" : shot.src}.webp`}
-                alt={shot.alt}
-                width={786}
-                height={1704}
-                sizes="(max-width: 1100px) 56vw, 1px"
-              />
-            ))}
+            .map((shot, i) => {
+              const img = (
+                <Image
+                  key={shot.src}
+                  src={`/images/keepgoing/${shot.src === "home-full-v2" ? "home-v2" : shot.src}.webp`}
+                  alt={shot.alt}
+                  width={786}
+                  height={1704}
+                  sizes="(max-width: 1100px) 56vw, 1px"
+                />
+              );
+              const tag = flow.tags?.[i];
+              /* Before / After가 있는 장표는 화면 위에 이름표를 붙인다 */
+              return tag ? (
+                <figure key={shot.src} className="kg-phone-tagged">
+                  <figcaption className={tag.blue ? "kg-tag-blue" : undefined} aria-hidden="true">{tag.text}</figcaption>
+                  {img}
+                </figure>
+              ) : (
+                img
+              );
+            })}
         </div>
         <ul className="kg-notes-list">
           {flow.callouts.map((c) => (
@@ -380,6 +438,13 @@ function Slide({ flow }: { flow: Flow }) {
           ))}
         </ul>
       </div>
+      {flow.note && (
+        <p className="kg-flow-note">
+          {flow.note.map((line) => (
+            <span key={line}>{line}</span>
+          ))}
+        </p>
+      )}
     </article>
   );
 }
@@ -410,9 +475,9 @@ export function KeepgoingCase() {
           </div>
           <div className="kg-hero-phone">
             <PhoneVideo
-              src="/videos/keepgoing-demo-v2"
-              poster="/images/keepgoing-demo-v2-poster.webp"
-              label="킵고잉에서 교토 맛집을 검색해 글을 저장하고, 교토역 근처에서 받은 잠금화면 알림을 눌러 저장한 글을 다시 꺼내 보는 영상"
+              src="/videos/keepgoing-demo-v3"
+              poster="/images/keepgoing-demo-v3-poster.webp"
+              label="킵고잉에서 교토 맛집을 검색해 지도와 장소 목록을 본 뒤 콘텐츠 탭에서 글을 저장하고, 교토역 근처에서 받은 잠금화면 알림을 눌러 저장한 글을 다시 꺼내 보는 영상"
             />
           </div>
         </div>
@@ -483,29 +548,39 @@ export function KeepgoingCase() {
         </div>
       </section>
 
-      {/* 13쪽 유저 테스트(4. Evaluation). 글은 장표 그대로 */}
+      {/* 13·14쪽 유저 테스트(4. Evaluation). 글은 장표 그대로 */}
       <section className="kg-section" aria-labelledby="kg-test">
         <Label step="3" id="kg-test">유저 테스트</Label>
-        <h2>
-          <Lead lead={["장소로 향한 사용자에게,", "*저장할 콘텐츠를 먼저*"]} />
-        </h2>
-        <p className="kg-ut-sub">
-          <span>프로토타입으로 진행한 비대면 사용성 테스트 · 완료 11명</span>
-          <span>미션: ‘교토 맛집’을 검색해 마음에 드는 글 하나 저장하기</span>
-        </p>
-        <ol className="kg-ut">
-          {test.map((t) => (
-            <li key={t.label} className={t.fix ? "kg-ut-fix" : undefined}>
-              <p className="kg-ut-label">{t.label}</p>
-              <p className="kg-ut-key">{t.key}</p>
-              <p className="kg-ut-body">
-                {t.body.map((b) => (
-                  <span key={b}>{b}</span>
-                ))}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <div className="kg-flows">
+          <article className="kg-flow kg-eval">
+            <div className="kg-flow-head">
+              <p className="kg-flow-name"><span>Evaluation</span>평가 결과</p>
+              <h3>
+                <Lead lead={["다시 찾기는 10명이 성공,", "*저장은 5명이 실패했다*"]} />
+              </h3>
+              <p className="kg-flow-sub">프로토타입으로 진행한 비대면 사용성 테스트 · 완료 11명</p>
+            </div>
+            <ul className="kg-missions">
+              {missions.map((m) => (
+                <li key={m.name}>
+                  <p className="kg-mission-name">
+                    <strong>{m.name}</strong>
+                    <span>{m.task}</span>
+                  </p>
+                  <p className="kg-mission-key">
+                    <strong>{m.key}</strong>
+                    <span>{m.result}</span>
+                  </p>
+                  <p className="kg-mission-note">
+                    <span>쉬움 점수 <b>{m.score}</b> / 5</span>
+                    <span>{m.note}</span>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </article>
+          <Slide flow={insight} />
+        </div>
       </section>
 
       <section className="kg-section" aria-labelledby="kg-process">

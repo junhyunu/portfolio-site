@@ -426,7 +426,8 @@ export function startSphere(opts: {
     const dp = geo.attributes.position;
     for (let i = 0; i < N; i++) { const b = base[i]; dp.setXYZ(i, b.x * (1 + scatter * 1.6), b.y * (1 + scatter * 1.6), b.z * (1 + scatter * 1.6)); }
     dp.needsUpdate = true;
-    const dim = narrow() ? lerp(1, 0.45, ease((p - 0.03) / 0.08)) : 1;
+    /* 빛점을 45%로 연하게: 휴대폰은 들어가면서부터, PC는 둘러볼 때는 선명하고 첫 이력 글이 뜨기 직전부터 */
+    const dim = lerp(1, 0.45, narrow() ? ease((p - 0.03) / 0.08) : ease((p - (ARR[0] - 0.05)) / 0.04));
     glow.uniforms.uFade.value = (1 - scatter) * dim;
 
     /* 하나가 된 빛이 마침표 자리로 */

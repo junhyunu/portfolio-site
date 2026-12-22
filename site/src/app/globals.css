@@ -1340,8 +1340,8 @@ main[tabindex="-1"]:focus { outline: none; }
 .hs-label { position: absolute; left: 0; top: 0; max-width: min(560px, 62vw); pointer-events: none; opacity: 0; will-change: transform, opacity; }
 .hs-label time { display: block; color: rgb(20 24 31 / 55%); font-size: 14px; font-variant-numeric: tabular-nums; }
 .hs-label strong { display: block; margin-top: 4px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
-/* 그 경험에서 다음으로 가져간 것(파랑). 이력서 문장(한 일)은 About me에 있어 이름표에는 쓰지 않는다 */
-.hs-label p { margin-top: 10px; color: var(--blue); font-size: 17px; font-weight: 600; line-height: 1.6; }
+/* 그 경험에서 다음으로 가져간 것(먹색: 뒤 빛점이 여러 색이라 파랑은 묻히고, 마지막 파란 마침표만 남긴다). 이력서 문장(한 일)은 About me에 있어 이름표에는 쓰지 않는다 */
+.hs-label p { margin-top: 10px; color: var(--ink); font-size: 17px; font-weight: 600; line-height: 1.6; }
 /* 이름표 글자가 사진보다 위에 */
 .hs-label { z-index: 2; }
 /* 구 안 둘러보기 구간의 안내는 조금 크고 또렷하게 */

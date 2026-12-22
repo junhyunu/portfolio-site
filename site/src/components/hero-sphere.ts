@@ -78,7 +78,8 @@ export function startSphere(opts: {
   let seed = 11;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   const N = 520, R = 3;
-  const palette = [[0.32, 0.56, 1.0], [0.6, 0.44, 1.0], [0.25, 0.74, 0.98], [0.45, 0.66, 1.0]];
+  /* 히어로 사진 31장에서 뽑아 선명하게 다듬은 색: 해바라기 · 들판 · 잎 · 하늘 · 분홍 · 남색 */
+  const palette = [[0.98, 0.7, 0.1], [0.58, 0.78, 0.2], [0.2, 0.7, 0.4], [0.2, 0.62, 0.97], [0.96, 0.44, 0.44], [0.3, 0.44, 0.86]];
   const pos: number[] = [], col: number[] = [], size: number[] = [], phase: number[] = [], lit: number[] = [], base: THREE.Vector3[] = [];
   for (let i = 0; i < N; i++) {
     const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = i * 2.399963;
@@ -110,7 +111,7 @@ export function startSphere(opts: {
 
   /* 경험 빛 네 개: 구 위 서로 다른 쪽에 */
   const expDir = [[-0.55, 0.45, 0.7], [0.75, 0.25, 0.6], [-0.2, -0.6, 0.78], [0.45, -0.35, -0.82]].map((d) => new THREE.Vector3(d[0], d[1], d[2]).normalize().multiplyScalar(R * 1.02));
-  const expColor = [1.0, 0.62, 0.32];
+  const expColor = [1.0, 0.38, 0.2];
   const eGeo = new THREE.BufferGeometry();
   eGeo.setAttribute("position", new THREE.Float32BufferAttribute(expDir.flatMap((v) => [v.x, v.y, v.z]), 3));
   eGeo.setAttribute("aColor", new THREE.Float32BufferAttribute(expDir.flatMap(() => expColor), 3));

@@ -1266,7 +1266,7 @@ main[tabindex="-1"]:focus { outline: none; }
 }
 .hero-hold { height: calc(200svh + var(--hold)); margin-bottom: -100svh; }
 .hero-hold > .hero { margin-bottom: 0; }
-.hero-hold:has(.hero[data-anim="on"]) { height: 1000svh; }
+.hero-hold:has(.hero[data-anim="on"]) { height: 1700svh; }
 .hero[data-anim="on"] { cursor: grab; }
 @media (prefers-reduced-motion: reduce) { .hero-hold { height: auto; margin-bottom: 0; } }
 .hero[data-anim="on"].dragging { cursor: grabbing; }
@@ -1284,6 +1284,10 @@ main[tabindex="-1"]:focus { outline: none; }
 .hs-label strong { display: block; margin-top: 4px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
 /* 그 경험에서 다음으로 가져간 것(파랑). 이력서 문장(한 일)은 About me에 있어 이름표에는 쓰지 않는다 */
 .hs-label p { margin-top: 10px; color: var(--blue); font-size: 17px; font-weight: 600; line-height: 1.6; }
+/* 이름표 글자가 사진보다 위에 */
+.hs-label { z-index: 2; }
+/* 구 안 둘러보기 구간의 안내는 조금 크고 또렷하게 */
+.hs-hint[data-mode="look"] { bottom: 9svh; color: rgb(20 24 31 / 72%); font-size: 15px; }
 .hs-hint { position: absolute; left: 50%; bottom: 8px; translate: -50% 0; color: rgb(20 24 31 / 50%); font-size: 13px; pointer-events: none; }
 /* 움직이는 모드에서만 처음에 문장을 숨겨 둔다(스크립트가 없으면 처음부터 다 보인다) */
 .hero[data-anim="on"] .hs-line { opacity: 0; }

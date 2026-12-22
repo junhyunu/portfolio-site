@@ -80,7 +80,19 @@ export function SiteHeader() {
       <a className="skip-link" href="#main">
         본문으로 건너뛰기
       </a>
-      <Link href="/">전현우</Link>
+      {/* 홈에서 누르면 같은 주소라 링크가 아무 일도 하지 않으므로, 직접 맨 위로 보낸다.
+          소개 화면이 길어(1000svh) 부드럽게 올리면 연출이 거꾸로 길게 흐르므로 바로 이동한다. 주소의 #프로젝트도 지운다 */}
+      <Link
+        href="/"
+        onClick={(event) => {
+          if (path !== "/") return;
+          event.preventDefault();
+          if (window.location.hash) history.replaceState(null, "", "/");
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }}
+      >
+        전현우
+      </Link>
       <ProjectSwitcher
         key={current ?? path}
         current={current}

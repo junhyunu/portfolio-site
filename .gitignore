@@ -12,3 +12,6 @@ desktop.ini
 # 점검 훅 상태 파일
 .claude/hooks/.last-alert
 .claude/hooks/.doc-state.json
+
+# 사진 원본(다른 사람 얼굴 · 촬영 위치 정보 포함)은 올리지 않는다
+사진자료/

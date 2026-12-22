@@ -60,6 +60,9 @@ export function HeroIntro() {
             exps,
             progress,
             drag,
+            /* 스크롤하면 구 안으로 들어가 사진 사이를 둘러본다. 사진은 256px 사본(위치 정보 없음, /images/hero-photos) */
+            inside: true,
+            photos: Array.from({ length: 22 }, (_, i) => `/images/hero-photos/p${String(i + 1).padStart(2, "0")}.webp`),
           });
         } catch {
           hero.dataset.anim = "still";

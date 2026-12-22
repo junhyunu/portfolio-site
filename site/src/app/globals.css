@@ -1297,6 +1297,9 @@ main[tabindex="-1"]:focus { outline: none; }
   .hs-label { left: var(--edge); right: var(--edge); max-width: none; text-align: center; }
   .hs-label strong { font-size: 22px; }
   .hs-label p { font-size: 16px; }
+  /* 소개 문장: 위 여백(112, 프로젝트 목록 자리)과 아래 여백(--edge)이 달라 가운데보다 아래로 처진다.
+     차이의 절반만큼 올려 화면 세로 가운데에 맞춘다 */
+  .hs-text { translate: 0 calc((var(--edge) - 112px) / 2); }
 }
 
 /* 휴대폰 Key Flow: 화면 위 번호 = 아래 설명 번호. 선이 없는 콜아웃은 화면 이름표 */

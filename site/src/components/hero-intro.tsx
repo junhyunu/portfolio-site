@@ -12,6 +12,9 @@ const exps: Exp[] = [
   { time: "2026", name: "프로덕트 디자이너", carry: ["이 경험들이 리서치 · 검증과", "구현으로 이어짐"] },
 ];
 
+/* 사용자가 뺀 사진(2026-12-22): 최우수 표시 · 구제역 상황실 · 네잎클로버 · 채소 그림. 파일도 지웠다. 번호는 다시 쓰지 않는다 */
+const REMOVED_PHOTOS = new Set([9, 17, 20, 31]);
+
 /**
  * 홈 맨 위 소개(빛의 구). 흩어진 경험의 빛이 하나로 이어져, 소개 문장의 마침표가 된다.
  * '움직임 줄이기'에서는 처음부터 완성된 문장과 파란 마침표만 보여 준다.
@@ -62,7 +65,7 @@ export function HeroIntro() {
             drag,
             /* 스크롤하면 구 안으로 들어가 사진 사이를 둘러본다. 사진은 256px 사본(위치 정보 없음, /images/hero-photos) */
             inside: true,
-            photos: Array.from({ length: 31 }, (_, i) => `/images/hero-photos/p${String(i + 1).padStart(2, "0")}.webp`),
+            photos: Array.from({ length: 31 }, (_, i) => (REMOVED_PHOTOS.has(i + 1) ? null : `/images/hero-photos/p${String(i + 1).padStart(2, "0")}.webp`)),
           });
         } catch {
           hero.dataset.anim = "still";

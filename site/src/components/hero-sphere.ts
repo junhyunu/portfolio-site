@@ -20,7 +20,8 @@ export function startSphere(opts: {
   drag: boolean;
   /* 스크롤하면 카메라가 구 안으로 들어가 둘러본다. 사진이 구 속에 흩어져 있다 */
   inside?: boolean;
-  photos?: string[];
+  /** null은 뺀 사진. 번호와 자리를 남겨 둬서 다른 사진이 움직이지 않는다 */
+  photos?: (string | null)[];
 }) {
   const { canvas, stage, label, lines, period, hint, exps } = opts;
   const clamp = (v: number) => Math.min(1, Math.max(0, v));
@@ -159,6 +160,7 @@ export function startSphere(opts: {
     const tex = new THREE.CanvasTexture(atlas);
     tex.colorSpace = THREE.SRGBColorSpace;
     opts.photos.forEach((src, i) => {
+      if (!src) return;
       const im = new Image();
       im.onload = () => { ctx.drawImage(im, (i % cols) * 256, Math.floor(i / cols) * 256, 256, 256); tex.needsUpdate = true; };
       im.src = src;
@@ -182,8 +184,10 @@ export function startSphere(opts: {
       const col = [tint, tint];
       orbs.push({ p: pos, size, photo: k, c1: col[0], c2: col[1], seed: rnd() * 6.28, push: new THREE.Vector2(), hide: 0 });
     }
+    if (orbs.length < kinds.length) console.warn(`히어로 사진 ${kinds.length}장 중 ${orbs.length}장만 배치됨`);
+    /* 뺀 사진은 자리를 다 정한 뒤에 지운다(남은 사진의 자리가 그대로) */
+    for (let i = orbs.length - 1; i >= 0; i--) if (orbs[i].photo >= 0 && !opts.photos[orbs[i].photo]) orbs.splice(i, 1);
     const n = orbs.length;
-    if (n < kinds.length) console.warn(`히어로 사진 ${kinds.length}장 중 ${n}장만 배치됨`);
     oGeo = new THREE.InstancedBufferGeometry();
     oGeo.setAttribute("position", new THREE.Float32BufferAttribute([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0], 3));
     oGeo.setIndex([0, 1, 2, 0, 2, 3]);

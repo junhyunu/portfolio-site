@@ -164,7 +164,8 @@ export function startSphere(opts: {
     });
     /* 사진과 빛구슬을 섞은 순서 */
     const kinds: number[] = [...Array.from({ length: PN }, (_, i) => i), ...Array.from({ length: GN }, () => -1)];
-    for (let i = kinds.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [kinds[i], kinds[j]] = [kinds[j], kinds[i]]; }
+    /* 처음 22장은 확인받은 자리 그대로 두고, 나중에 더한 사진은 그 뒤에 이어서 자리를 찾는다 */
+    for (let i = Math.min(kinds.length, 22) - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [kinds[i], kinds[j]] = [kinds[j], kinds[i]]; }
     let guard = 0;
     while (orbs.length < kinds.length && guard++ < 6000) {
       const dir = new THREE.Vector3(rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1);
@@ -181,6 +182,7 @@ export function startSphere(opts: {
       orbs.push({ p: pos, size, photo: k, c1: col[0], c2: col[1], seed: rnd() * 6.28, push: new THREE.Vector2(), hide: 0 });
     }
     const n = orbs.length;
+    if (n < kinds.length) console.warn(`히어로 사진 ${kinds.length}장 중 ${n}장만 배치됨`);
     oGeo = new THREE.InstancedBufferGeometry();
     oGeo.setAttribute("position", new THREE.Float32BufferAttribute([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0], 3));
     oGeo.setIndex([0, 1, 2, 0, 2, 3]);

@@ -475,15 +475,12 @@ h1, h2, dt { font-weight: 600; }
 .cv-points { margin-top: 8px; padding-left: 20px; }
 .cv-points li + li { margin-top: 4px; }
 .cv-points li::marker { color: var(--ink-soft); }
-.cv-points strong, .cv-rows strong { font-weight: 600; }
+.cv-points strong { font-weight: 600; }
 .cv-link { margin-top: 8px; font-size: var(--small); }
 
 .cv-pairs > div { display: grid; grid-template-columns: 8em minmax(0, 1fr); gap: 16px; }
 .cv-pairs > div + div { margin-top: 8px; }
 .cv-pairs dt { font-weight: 600; }
-.cv-rows { list-style: none; }
-.cv-rows li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
-.cv-rows li + li { margin-top: 8px; }
 
 @media (max-width: 768px) {
   .cv { padding-top: 128px; padding-bottom: 96px; }

@@ -119,24 +119,6 @@ export const aiUse: [string, string][] = [
   ],
 ];
 
-export const education: { school: string; detail: string; period: string }[] = [
-  {
-    school: "원티드 AI 네이티브 커리어 캠프",
-    detail: "",
-    period: "2026.10 - 2027.01 수료 예정",
-  },
-  {
-    school: "한국방송통신대학교",
-    detail: "일본학과 졸업",
-    period: "2024 - 2026",
-  },
-  {
-    school: "중앙대학교",
-    detail: "생명자원공학부 중퇴",
-    period: "2013 - 2020",
-  },
-];
-
 export const skills: [string, string][] = [
   ["디자인", "Figma, Photoshop, Illustrator"],
   ["AI", "Claude, Claude Code"],

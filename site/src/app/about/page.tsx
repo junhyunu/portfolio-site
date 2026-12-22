@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import {
   aiUse,
   contact,
-  education,
   projectEntries,
   skills,
   summary,
@@ -116,19 +115,6 @@ export default function AboutPage() {
             </div>
           ))}
         </dl>
-      </Section>
-
-      <Section id="cv-education" title="학력">
-        <ul className="cv-rows">
-          {education.map((item) => (
-            <li key={item.school}>
-              <span>
-                <strong>{item.school}</strong> {item.detail}
-              </span>
-              <span className="cv-period">{item.period}</span>
-            </li>
-          ))}
-        </ul>
       </Section>
 
       <Section id="cv-skills" title="스킬">

@@ -17,7 +17,7 @@ const ownText = (el: HTMLElement) =>
 const LANDING = 120;
 
 /* 프로젝트 상세 왼쪽 목차. 평소엔 선만 있고, 마우스를 올리거나 키보드로 들어오면 이름이 보인다.
-   이름은 페이지의 섹션 라벨과 Key Flow 이름을 그대로 읽어 쓴다. 넓은 화면에서만 보인다(globals.css .case-toc). */
+   이름은 페이지의 섹션 라벨과 Key Flow 이름을 그대로 읽어 쓴다. 마우스를 쓰는 PC에서만 보인다(globals.css .case-toc). */
 export function CaseToc({ dark = false }: { dark?: boolean }) {
   const [sections, setSections] = useState<Section[]>([]);
   const [shown, setShown] = useState(false);

@@ -1200,6 +1200,55 @@ h1, h2, dt { font-weight: 600; }
 /* 맨 위로 버튼이 본문으로 초점을 옮길 때 본문 전체에 테두리가 그려지지 않게 */
 main[tabindex="-1"]:focus { outline: none; }
 
+/* 프로젝트 상세: 왼쪽 목차. 평소엔 선, 마우스를 올리거나 키보드로 들어오면 선 자리에 이름(박스 없음).
+   이름이 본문과 겹치지 않는 넓은 화면 + 마우스에서만 둔다. 큰 섹션은 긴 선, Key Flow 단계는 짧은 선 */
+.case-toc { display: none; }
+@media (min-width: 1440px) and (min-height: 560px) and (hover: hover) and (pointer: fine) {
+  .case-toc {
+    --toc-ink: var(--ink);
+    --toc-soft: rgb(20 24 31 / 66%);
+    --toc-line: rgb(20 24 31 / 32%);
+    --toc-now: var(--blue);
+    display: block;
+    position: fixed;
+    left: 0;
+    top: 50%;
+    z-index: 14;
+    width: 48px;
+    translate: 0 -50%;
+    font-size: var(--small);
+    line-height: 1.5;
+    transition: opacity 200ms ease, visibility 200ms;
+  }
+  /* 지금 단계는 그 프로젝트의 파랑으로 */
+  .case-toc:has(+ .kg-keep) { --toc-now: #006bcf; }
+  .case-toc:has(+ .dt) { --toc-now: #014fc4; }
+  .case-toc-dark { --toc-ink: #ffffff; --toc-soft: rgb(255 255 255 / 72%); --toc-line: rgb(255 255 255 / 40%); --toc-now: #5c9dff; }
+  .case-toc[data-shown="false"] { opacity: 0; visibility: hidden; }
+  .case-toc:hover, .case-toc:has(:focus-visible) { width: 128px; }
+  .case-toc ol { list-style: none; }
+  .case-toc button { position: relative; display: flex; align-items: center; width: 100%; height: 32px; padding: 0 0 0 16px; border: 0; background: none; color: var(--toc-soft); font: inherit; text-align: left; white-space: nowrap; cursor: pointer; }
+  .case-toc button::before { content: ""; position: absolute; left: 16px; width: 16px; height: 2px; border-radius: 1px; background: var(--toc-line); transition: opacity 160ms ease; }
+  .case-toc button[data-on="true"] { color: var(--toc-ink); font-weight: 600; }
+  .case-toc button[data-on="true"]::before { width: 24px; background: var(--toc-ink); }
+  .case-toc ol ol button { height: 26px; padding-left: 26px; font-size: 14px; letter-spacing: -0.01em; }
+  .case-toc ol ol button::before { width: 8px; }
+  .case-toc ol ol button[data-on="true"] { color: var(--toc-now); }
+  .case-toc ol ol button[data-on="true"]::before { width: 16px; background: var(--toc-now); }
+  .case-toc span { opacity: 0; transition: opacity 160ms ease; }
+  .case-toc:hover span, .case-toc:has(:focus-visible) span { opacity: 1; }
+  .case-toc:hover button::before, .case-toc:has(:focus-visible) button::before { opacity: 0; }
+  /* spacelog ‘보기’ 장표는 왼쪽 끝까지 나와서, 이름이 보이는 동안만 뒤를 검게 깐다(검은 페이지라 박스로 보이지 않음) */
+  .case-toc-dark::before { content: ""; position: absolute; inset: -48px -48px -48px 0; z-index: -1; background: linear-gradient(to right, #000000 62%, transparent); -webkit-mask: linear-gradient(transparent, #000 40px calc(100% - 40px), transparent); mask: linear-gradient(transparent, #000 40px calc(100% - 40px), transparent); opacity: 0; pointer-events: none; transition: opacity 160ms ease; }
+  .case-toc-dark:hover::before, .case-toc-dark:has(:focus-visible)::before { opacity: 1; }
+  .case-toc button:hover { color: var(--toc-ink); }
+  .case-toc ol ol button[data-on="true"]:hover { color: var(--toc-now); }
+  /* 키보드로 들어오면 기다림 없이 바로 */
+  .case-toc:has(:focus-visible) span, .case-toc:has(:focus-visible) button::before { transition: none; }
+  .case-toc button:focus-visible { outline-offset: -3px; outline-color: var(--toc-now); }
+}
+[data-toc-target]:focus { outline: none; }
+
 /* spacelog 배경 별: 화면에 고정. 내용은 그 위로 지나간다 */
 .sl-sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 .sl > section { position: relative; z-index: 1; }

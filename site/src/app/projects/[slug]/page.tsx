@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CaseToc } from "@/components/case-toc";
 import { Phrases } from "@/components/phrases";
 import { ToTop } from "@/components/to-top";
 import { isProjectSlug, projects } from "@/lib/projects";
@@ -31,6 +32,7 @@ export default async function ProjectPage({
   if (Case)
     return (
       <>
+        <CaseToc key={slug} dark={slug === "spacelog"} />
         <Case />
         <ToTop dark={slug === "spacelog"} />
       </>

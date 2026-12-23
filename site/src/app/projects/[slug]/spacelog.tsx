@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Stars as Sky } from "@/components/stars";
@@ -150,7 +151,8 @@ const quotes = [
 ];
 
 /* 회고 장표 그대로 */
-type Lesson = { label: string; title: [string, string]; body: string; next: { text: string; notes?: { text: string; num: string }[] }[]; last?: boolean };
+type Lesson = { label: string; title: [string, string]; /* 배열이면 뜻이 끊기는 곳에서 줄을 나눈다 */
+  body: string | string[]; next: { text: string; notes?: { text: string; num: string }[] }[]; last?: boolean };
 const lessons: Lesson[] = [
   {
     label: "배운 점 1 · 협업",
@@ -161,7 +163,7 @@ const lessons: Lesson[] = [
   {
     label: "배운 점 2 · 디자인 판단",
     title: ["시안을 고르는 게 아니라,", "근거로 섞는다"],
-    body: "39명 A/B 테스트에서 내 시안은 선호도는 낮았지만, 사람들이 헤매지 않은 이유는 최종 화면에 살렸다",
+    body: ["39명 A/B 테스트에서", "내 시안은 선호도는 낮았지만,", "사람들이 헤매지 않은 정돈된 배치와", "눈에 띄는 버튼은 최종 화면에 살렸다"],
     next: [{ text: "시안을 비교할 때 ‘무엇이 좋았나’를 따로 묻는다" }],
   },
   {
@@ -618,7 +620,7 @@ export function SpacelogCase() {
               <h3>
                 <Lead lead={item.title} dot={false} />
               </h3>
-              <p className="sl-lesson-body">{item.body}</p>
+              <p className="sl-lesson-body">{typeof item.body === "string" ? item.body : item.body.map((t, i) => <Fragment key={t}>{i > 0 && " "}<span className="phrase">{t}</span></Fragment>)}</p>
               <div className="sl-lesson-then">
                 <p className="sl-then-key">다음엔</p>
                 <ul>

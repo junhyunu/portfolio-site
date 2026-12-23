@@ -747,7 +747,7 @@ h1, h2, dt { font-weight: 600; }
 .dt-wp-6 { top: 88px; width: min(42vw, 740px); }
 .dt-wp-7 { top: -24px; width: min(30vw, 500px); }
 /* 웹은 장표 테두리가 없다: 화면 틀·그림자·설명·물감이 상자 끝에서 잘리지 않게 */
-.dt .kg-slide { overflow: visible; margin-bottom: 48px; }
+.dt .kg-slide { overflow: visible; margin-bottom: calc(48px - var(--tail, 0) * var(--sw) / 1920); }
 .dt-frame { position: absolute; overflow: hidden; border-radius: calc(16 * var(--u)); background: var(--paper); box-shadow: 0 0 0 1px rgb(20 24 31 / 9%), 0 calc(24 * var(--u)) calc(56 * var(--u)) rgb(20 24 31 / 10%); }
 .dt-frame img { display: block; width: 100%; height: auto; }
 .dt-frame-card { border-radius: calc(20 * var(--u)); }

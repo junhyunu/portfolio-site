@@ -26,6 +26,8 @@ type Flow = {
   callouts: Callout[];
   wires: Wire[];
   boxes?: Box[];
+  /* 장표 아래쪽 빈칸(장표 좌표) */
+  tail?: number;
 };
 
 const flows: Flow[] = [
@@ -33,6 +35,8 @@ const flows: Flow[] = [
     name: "새 경험 정리하기",
     lead: ["막막한 경험 정리를,", "*입력 3개로 바로 시작*"],
     top: 300,
+    /* 그림이 장표 아래 끝(1080)보다 99 위에서 끝난다. 남는 빈칸만큼 다음 단계를 당겨 단계 사이를 같게 */
+    tail: 99,
     shots: [
       { src: "flow-new2", iw: 2856, ih: 1592, x: 224, y: 323, w: 1180, alt: "새 경험 정리하기 화면. 경험명 ‘학과 축제 먹거리 부스 운영’, 시기, 역할 세 칸과 질문 시작하기 버튼이 있다." },
     ],
@@ -315,7 +319,7 @@ function Slide({ flow, n }: { flow: Flow; n: number }) {
       </h3>
 
       {/* PC: 포트폴리오 장표 배치 그대로 */}
-      <div className="kg-slide dt-slide" style={{ aspectRatio: `${SLIDE_W} / ${h}`, ["--ar" as string]: SLIDE_W / h }}>
+      <div className="kg-slide dt-slide" style={{ aspectRatio: `${SLIDE_W} / ${h}`, ["--ar" as string]: SLIDE_W / h, ["--tail" as string]: flow.tail ?? 0 }}>
         {flow.shots.map((shot) => {
           const sh = (shot.w * shot.ih) / shot.iw;
           const box = shot.clip ?? { x: shot.x, y: shot.y, w: shot.w, h: Math.min(sh, SLIDE_BOTTOM - shot.y + 2) };

@@ -44,8 +44,7 @@ export function HeroIntro() {
     };
 
     const drag = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    /* 터치 기기에서는 드래그를 받지 않으니 안내도 스크롤만 */
-    if (!drag) q(".hs-hint").textContent = "스크롤하면 다가갑니다";
+    if (!drag) q(".hs-hint").textContent = "좌우로 쓸어 둘러보세요";
     let stop: (() => void) | undefined;
     let cancelled = false;
     /* 3D는 글자가 먼저 뜬 뒤에 불러온다. WebGL이 안 되면 완성된 문장만 남긴다 */
@@ -110,7 +109,7 @@ export function HeroIntro() {
         ))}
       </ul>
       <p className="hs-hint" aria-hidden="true">
-        드래그해서 돌려 보고, 스크롤하면 다가갑니다
+        드래그해서 둘러보세요
       </p>
     </div>
   );

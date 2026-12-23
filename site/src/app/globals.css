@@ -1331,13 +1331,21 @@ main[tabindex="-1"]:focus { outline: none; }
 .hero-name { display: none; }
 .hero[data-anim="on"] .hero-name { display: block; position: absolute; left: var(--edge); bottom: 40px; z-index: 2; pointer-events: none; will-change: transform, opacity; }
 .hero-name-role { font-size: clamp(18px, 1.7vw, 24px); line-height: 1.3; }
-.hero-name-big { margin-top: 12px; font-size: min(26svh, clamp(120px, 11vw, 176px)); line-height: 0.92; letter-spacing: -0.05em; }
+.hero { --name: min(26svh, clamp(120px, 11vw, 176px)); }
+.hero-name-big { margin-top: 12px; font-size: var(--name); line-height: 0.92; letter-spacing: -0.05em; }
 /* 글자 모양 때문에 어긋나 보이는 왼쪽 선을 줄마다 맞춘다(J의 갈고리 · H의 세로획 · 위의 직군) */
 .hero-name-big span { display: block; margin-left: 0.005em; }
 .hero-name-big span + span { margin-left: -0.09em; }
+/* 오른쪽 아래의 강점: Hyunu 글자의 아랫선에 맞춘다(0.136 = 글자 상자 아래에서 아랫선까지) */
+.hero-strengths, .hero-strengths-m { display: none; list-style: none; }
+.hero[data-anim="on"] .hero-strengths { display: flex; gap: 28px; position: absolute; right: var(--edge); bottom: calc(40px + var(--name) * 0.136 - 6px); z-index: 2; font-size: clamp(16px, 1.35vw, 20px); line-height: 1.2; white-space: nowrap; pointer-events: none; }
+@media (max-width: 900px) { .hero[data-anim="on"] .hero-strengths { flex-direction: column; align-items: flex-end; gap: 8px; } }
 @media (max-width: 768px) {
+  .hero { --name: min(26svh, 32vw); }
   .hero[data-anim="on"] .hero-name { bottom: 56px; }
-  .hero-name-big { margin-top: 8px; font-size: min(26svh, 32vw); }
+  .hero-name-big { margin-top: 8px; }
+  .hero[data-anim="on"] .hero-strengths { display: none; }
+  .hero-strengths-m { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 6px; color: var(--ink-soft); font-size: 14px; line-height: 1.5; }
 }
 .hs { display: flex; flex: 1; flex-direction: column; min-height: 0; }
 .hs-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -1356,8 +1364,7 @@ main[tabindex="-1"]:focus { outline: none; }
 /* 이름표 글자가 사진보다 위에 */
 .hs-label { z-index: 2; }
 /* 구 안 둘러보기 구간의 안내는 조금 크고 또렷하게 */
-.hs-hint[data-mode="look"] { bottom: 9svh; color: rgb(20 24 31 / 72%); font-size: 15px; }
-.hs-hint { position: absolute; left: 50%; bottom: 8px; translate: -50% 0; color: rgb(20 24 31 / 50%); font-size: 13px; pointer-events: none; }
+.hs-hint { position: absolute; left: 50%; bottom: 9svh; translate: -50% 0; opacity: 0; color: rgb(20 24 31 / 72%); font-size: 15px; pointer-events: none; }
 /* 움직이는 모드에서만 처음에 문장을 숨겨 둔다(스크립트가 없으면 처음부터 다 보인다) */
 .hero[data-anim="on"] .hs-line { opacity: 0; }
 .hero:not([data-anim="on"]) .hs-hint, .hero:not([data-anim="on"]) .hs-label { display: none; }

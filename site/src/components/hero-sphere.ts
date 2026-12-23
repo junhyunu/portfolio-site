@@ -541,15 +541,8 @@ export function startSphere(opts: {
 
     /* 문장 */
     lines.forEach((l, i) => { const a = ease((p - 0.9 - i * 0.02) / 0.05); l.style.opacity = String(a); l.style.transform = `translateY(${(1 - a) * 16}px)`; });
-    if (hint && opts.inside) {
-      /* 둘러보기 구간에는 둘러볼 수 있다는 안내를 다시 띄운다 */
-      const want = p > 0.07 ? "look" : "start";
-      if (hint.dataset.mode !== want) {
-        hint.dataset.mode = want;
-        hint.textContent = want === "look" ? (opts.drag ? "드래그해서 둘러보세요" : "좌우로 쓸어 둘러보세요") : opts.drag ? "드래그해서 돌려 보고, 스크롤하면 다가갑니다" : "스크롤하면 다가갑니다";
-      }
-      hint.style.opacity = String(Math.max(1 - clamp(p / 0.04), ease((p - 0.1) / 0.03) * (1 - ease((p - 0.2) / 0.03))));
-    } else if (hint) hint.style.opacity = String(1 - clamp(p / 0.04));
+    /* 안내는 구 안에서 둘러볼 때만. 첫 화면에는 두지 않는다 */
+    if (hint) hint.style.opacity = String(opts.inside ? ease((p - 0.1) / 0.03) * (1 - ease((p - 0.2) / 0.03)) : 0);
     if (running) raf = requestAnimationFrame(frame);
   }
 

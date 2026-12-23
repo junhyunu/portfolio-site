@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Fan } from "@/components/fan";
 import { HeroAura } from "@/components/hero-aura";
 import { HeroIntro } from "@/components/hero-intro";
+import { HeroName } from "@/components/hero-name";
 import { PhoneVideo } from "@/components/phone-video";
 import { ProjectPanel } from "@/components/project-panel";
 import { SpaceVideo } from "@/components/space-video";
@@ -17,6 +18,7 @@ export default function Home() {
             {/* 빛점 색이 가장자리에 번지는 바탕. 빛이 모여 마침표가 될 때 가운데로 모이며 옅어진다 */}
             <HeroAura />
             <HeroIntro />
+            <HeroName />
           </section>
         </div>
 

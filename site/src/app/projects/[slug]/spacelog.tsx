@@ -597,7 +597,7 @@ export function SpacelogCase() {
 
         {/* 27쪽 컨셉, 28~31쪽 주요 화면. 컨셉도 Key Flow와 같은 단계로 둔다 */}
         <div className="kg-flows">
-          <article className="kg-flow">
+          <article className="kg-flow sl-concept-flow">
             <p className="kg-flow-name">컨셉</p>
             <h3>
               <Lead lead={["쌓인 기록을 헤매는 느낌을,", "나만의 우주로"]} />

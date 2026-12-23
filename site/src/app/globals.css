@@ -1272,6 +1272,8 @@ main[tabindex="-1"]:focus { outline: none; }
 .sl .sl-bleed { overflow: visible; clip-path: inset(0 -100vw); }
 .sl-why-m dt { font-size: 14px; }
 @media (max-width: 1100px) { .sl-concept-wrap { display: none; } }
+/* PC 컨셉은 행성이 제목보다 위로 올라와서, 위 표와 붙어 보이지 않게 여백을 더 둔다(140 + 80) */
+@media (min-width: 1101px) { .sl .sl-concept-flow { padding-top: 220px; } }
 .sl-halo .kg-co { text-shadow: 0 0 4px #000, 0 0 12px #000, 0 0 24px #000, 0 0 36px #000; }
 .sl-then-note strong { white-space: nowrap; }
 /* 상세 페이지 배경 별은 내용보다 약하게 */

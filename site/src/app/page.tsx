@@ -23,27 +23,6 @@ export default function Home() {
         </div>
 
         <div id="projects" />
-        <ProjectPanel slug="keepgoing">
-          <PhoneVideo
-            src="/videos/keepgoing-demo-v3"
-            poster="/images/keepgoing-demo-v3-poster.webp"
-            intro={{
-              src: "/videos/keepgoing-intro-1080.mp4",
-              poster: "/images/keepgoing-intro-poster-1080.webp",
-              label: "킵고잉 캐릭터가 걸어와 폴짝 뛰어올라 로고의 K가 되는 영상",
-            }}
-            label="킵고잉에서 교토 맛집을 검색해 지도와 장소 목록을 본 뒤 콘텐츠 탭에서 글을 저장하고, 교토역 근처에서 받은 잠금화면 알림을 눌러 저장한 글을 다시 꺼내 보는 영상"
-          />
-        </ProjectPanel>
-
-        <ProjectPanel slug="dots">
-          <Image className="dots-paint dots-paint-left" src="/images/dots-paint.webp" alt="" width={1765} height={1620} sizes="62vw" />
-          <Image className="dots-paint dots-paint-right" src="/images/dots-paint.webp" alt="" width={1765} height={1620} sizes="62vw" />
-          <Fan images={[1, 2, 3, 4, 5].map((n) => `/images/dots-screen-${n}.webp`)} width={1152} height={720}>
-            <Image className="dots-logo" src="/images/dots-logo.webp" alt="dots 로고" width={793} height={307} />
-          </Fan>
-        </ProjectPanel>
-
         <ProjectPanel slug="spacelog">
           <Stars />
           <Image className="space-earth" src="/images/earth.webp" alt="" width={619} height={619} sizes="(max-width: 768px) 80vw, 32vw" />
@@ -55,6 +34,27 @@ export default function Home() {
           >
             <Image className="space-logo" src="/images/spacelog-logo.svg" alt="spacelog 로고" width={520} height={136} unoptimized />
           </SpaceVideo>
+        </ProjectPanel>
+
+        <ProjectPanel slug="dots">
+          <Image className="dots-paint dots-paint-left" src="/images/dots-paint.webp" alt="" width={1765} height={1620} sizes="62vw" />
+          <Image className="dots-paint dots-paint-right" src="/images/dots-paint.webp" alt="" width={1765} height={1620} sizes="62vw" />
+          <Fan images={[1, 2, 3, 4, 5].map((n) => `/images/dots-screen-${n}.webp`)} width={1152} height={720}>
+            <Image className="dots-logo" src="/images/dots-logo.webp" alt="dots 로고" width={793} height={307} />
+          </Fan>
+        </ProjectPanel>
+
+        <ProjectPanel slug="keepgoing">
+          <PhoneVideo
+            src="/videos/keepgoing-demo-v3"
+            poster="/images/keepgoing-demo-v3-poster.webp"
+            intro={{
+              src: "/videos/keepgoing-intro-1080.mp4",
+              poster: "/images/keepgoing-intro-poster-1080.webp",
+              label: "킵고잉 캐릭터가 걸어와 폴짝 뛰어올라 로고의 K가 되는 영상",
+            }}
+            label="킵고잉에서 교토 맛집을 검색해 지도와 장소 목록을 본 뒤 콘텐츠 탭에서 글을 저장하고, 교토역 근처에서 받은 잠금화면 알림을 눌러 저장한 글을 다시 꺼내 보는 영상"
+          />
         </ProjectPanel>
 
       </div>

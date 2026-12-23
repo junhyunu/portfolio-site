@@ -715,9 +715,9 @@ export function DotsCase() {
         scope="홈 · 질문 · STAR 원고 · 역량 연결 · 스토리"
         period={<><span>2026.10.28 – 11.02 (6일)</span> <small>UT 후 개선 ~ 12월</small></>}
       >
-        <Link className="kg-next" href="/projects/spacelog">
+        <Link className="kg-next" href="/projects/keepgoing">
           <span>다음 프로젝트</span>
-          <strong>spacelog</strong>
+          <strong>킵고잉</strong>
         </Link>
       </ProjectInfo>
     </main>

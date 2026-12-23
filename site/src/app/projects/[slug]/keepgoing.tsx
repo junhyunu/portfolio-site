@@ -808,9 +808,9 @@ export function KeepgoingCase() {
         scope="홈, 검색, 저장(킵)"
         period="2026.08 – 09"
       >
-        <Link className="kg-next" href="/projects/dots">
+        <Link className="kg-next" href="/projects/spacelog">
           <span>다음 프로젝트</span>
-          <strong>dots</strong>
+          <strong>spacelog</strong>
         </Link>
       </ProjectInfo>
     </main>

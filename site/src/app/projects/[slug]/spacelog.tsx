@@ -657,9 +657,9 @@ export function SpacelogCase() {
         scope={<><span>Space · 물어보기 · AI 연결</span> <span>기록 상세 · 랜딩 표지</span></>}
         period="2026.11.25 - 11.30 (6일)"
       >
-        <Link className="kg-next" href="/projects/keepgoing">
+        <Link className="kg-next" href="/projects/dots">
           <span>다음 프로젝트</span>
-          <strong>킵고잉</strong>
+          <strong>dots</strong>
         </Link>
       </ProjectInfo>
     </main>

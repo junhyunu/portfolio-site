@@ -154,7 +154,7 @@ export function ProjectSwitcher({
     };
   }
 
-  // 홈: 프로젝트 화면(킵고잉, dots, spacelog)에 들어가면 나오고, 벗어나면 들어간다.
+  // 홈: 프로젝트 화면(spacelog, dots, 킵고잉)에 들어가면 나오고, 벗어나면 들어간다.
   useEffect(() => {
     if (!onHome) return;
     let inside = false;

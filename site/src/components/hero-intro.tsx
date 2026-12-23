@@ -63,9 +63,9 @@ export function HeroIntro() {
             exps,
             progress,
             drag,
-            /* 스크롤하면 구 안으로 들어가 사진 사이를 둘러본다. 사진은 256px 사본(위치 정보 없음, /images/hero-photos) */
+            /* 스크롤하면 구 안으로 들어가 사진 사이를 둘러본다. 사진은 256px 사본(위치 정보 없음, 얼굴은 파일 자체를 흐림, /images/hero-photos) */
             inside: true,
-            photos: Array.from({ length: 31 }, (_, i) => (REMOVED_PHOTOS.has(i + 1) ? null : `/images/hero-photos/p${String(i + 1).padStart(2, "0")}.webp`)),
+            photos: Array.from({ length: 31 }, (_, i) => (REMOVED_PHOTOS.has(i + 1) ? null : `/images/hero-photos/p${String(i + 1).padStart(2, "0")}-v2.webp`)),
           });
         } catch {
           hero.dataset.anim = "still";

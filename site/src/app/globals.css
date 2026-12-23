@@ -894,7 +894,7 @@ h1, h2, dt { font-weight: var(--w-strong, 600); }
 .dt .dt-hypo-result strong { font-weight: var(--w-strong, 600); }
 .dt .kg-define { background: var(--paper); border-color: var(--blue) !important; }
 .dt .dt-cards4 .kg-define .kg-card-label { color: var(--blue); }
-.dt .kg-define-text { margin: calc(20 * var(--k)) 0 0; color: var(--black); font-size: calc(40 * var(--k)); font-weight: var(--w-strong, 600); line-height: 1.35; }
+.dt .kg-define-text { margin: calc(20 * var(--k)) 0 0; color: var(--black); font-size: 22px; font-weight: var(--w-strong, 600); line-height: 1.45; }
 .dt .kg-define .kg-card-body { margin-top: calc(32 * var(--k)); }
 .dt .kg-hmw { margin-bottom: 4px; color: var(--g2); font-size: max(13px, calc(18 * var(--k))); font-weight: var(--w-strong, 600); }
 
@@ -1065,7 +1065,7 @@ h1, h2, dt { font-weight: var(--w-strong, 600); }
 /* 카드: 장표처럼 옅은 흰 바탕 + 얇은 테두리, 강조 카드는 파란 테두리 */
 .sl-card { display: flex; flex-direction: column; padding: 28px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
 .sl-card-key { border-color: var(--blue); }
-.sl .kg-card-label { color: rgb(255 255 255 / 72%); font-size: 14px; }
+.sl .kg-card-label { color: rgb(255 255 255 / 72%); font-size: 15px; font-weight: var(--w-strong, 600); }
 .sl-card h3 { margin-top: 8px; font-size: 20px; font-weight: var(--w-strong, 600); line-height: 1.4; }
 .sl-card-body { color: var(--ink); font-size: 15px; line-height: 1.6; }
 .sl-card-note { margin-top: 4px; color: rgb(255 255 255 / 70%); font-size: 14px; line-height: 1.5; }
@@ -1488,7 +1488,7 @@ main[tabindex="-1"]:focus { outline: none; }
 /* 프로젝트 정보(상세 맨 아래): 내 역할 28px > 팀 · 범위 · 기간 17px > 라벨 · 덧붙임 연하게 */
 .kg-info .kg-label { margin-bottom: 32px; }
 .kg-info dl { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 48px; }
-.kg-info dt { color: var(--ink-soft); font-size: 15px; line-height: 1.5; }
+.kg-info dt { color: var(--ink-soft); font-size: 15px; font-weight: var(--w-text, 400); line-height: 1.5; }
 .kg-info dd { font-size: 17px; font-weight: var(--w-strong, 600); line-height: 1.6; word-break: keep-all; }
 .kg-info dd span, .kg-info-row small { display: block; }
 .kg-info dd b { display: inline-block; font-weight: var(--w-strong, 600); }
@@ -1510,3 +1510,9 @@ main[tabindex="-1"]:focus { outline: none; }
 
 /* spacelog 상세(PC): 검은 바탕의 밝은 글자는 같은 굵기라도 두껍게 그려져 다른 상세와 맞게 한 단계 낮춘다. 휴대폰은 그대로 */
 @media (min-width: 769px) { .sl { --w-strong: 500; --w-text: 350; font-weight: 350; } }
+
+/* 상세 세 곳의 위계 맞춤(휴대폰): 문제 정의 핵심 문장 20px, 배운 점 카드 제목 18px */
+@media (max-width: 768px) {
+  .kg-define-text, .dt .kg-define-text, .sl-define-text { font-size: 20px; }
+  .sl-lesson h3 { font-size: 18px; }
+}

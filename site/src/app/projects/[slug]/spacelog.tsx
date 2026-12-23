@@ -594,16 +594,16 @@ export function SpacelogCase() {
             </tr>
           </tbody>
         </table>
-      </section>
 
-      {/* 27쪽 컨셉, 28~31쪽 주요 화면 */}
-      <section className="kg-section" aria-labelledby="sl-concept">
-        <Label step="4" id="sl-concept">컨셉</Label>
-        <h2>
-          <Lead lead={["쌓인 기록을 헤매는 느낌을,", "나만의 우주로"]} />
-        </h2>
-        <Concept />
+        {/* 27쪽 컨셉, 28~31쪽 주요 화면. 컨셉도 Key Flow와 같은 단계로 둔다 */}
         <div className="kg-flows">
+          <article className="kg-flow">
+            <p className="kg-flow-name">컨셉</p>
+            <h3>
+              <Lead lead={["쌓인 기록을 헤매는 느낌을,", "나만의 우주로"]} />
+            </h3>
+            <Concept />
+          </article>
           {flows.map((flow) => (
             <Slide key={flow.name} flow={flow} />
           ))}
@@ -612,7 +612,7 @@ export function SpacelogCase() {
 
       {/* 회고 */}
       <section className="kg-section" aria-labelledby="sl-learn">
-        <Label step="5" id="sl-learn">배운 점</Label>
+        <Label step="4" id="sl-learn">배운 점</Label>
         <h2>
           <Lead lead={["배운 것,", "그리고 아직 꺼내지 못한 것"]} />
         </h2>
@@ -645,7 +645,7 @@ export function SpacelogCase() {
       </section>
 
       <section className="kg-section kg-end" aria-labelledby="sl-links">
-        <Label step="6" id="sl-links">링크</Label>
+        <Label step="5" id="sl-links">링크</Label>
         <p>
           <a className="kg-link" href={SERVICE} target="_blank" rel="noreferrer">
             spacelog 서비스<span className="sr-only"> (새 탭)</span>

@@ -79,8 +79,8 @@ export function startSphere(opts: {
   let seed = 11;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   const N = 520, R = 3;
-  /* 히어로 사진 31장에서 뽑아 선명하게 다듬은 색: 해바라기 · 들판 · 잎 · 하늘 · 분홍 · 남색 */
-  const palette = [[0.98, 0.7, 0.1], [0.58, 0.78, 0.2], [0.2, 0.7, 0.4], [0.2, 0.62, 0.97], [0.96, 0.44, 0.44], [0.3, 0.44, 0.86]];
+  /* 히어로 사진 31장에서 뽑아 선명하게 다듬은 색: 해바라기 · 들판 · 잎 · 하늘 · 분홍 · 보랏빛 파랑(남색은 흰 바탕에서 탁해 보여 맑게 바꿈) */
+  const palette = [[0.98, 0.7, 0.1], [0.58, 0.78, 0.2], [0.2, 0.7, 0.4], [0.2, 0.62, 0.97], [0.96, 0.44, 0.44], [0.5, 0.56, 1.0]];
   const pos: number[] = [], col: number[] = [], size: number[] = [], phase: number[] = [], lit: number[] = [], base: THREE.Vector3[] = [];
   for (let i = 0; i < N; i++) {
     const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = i * 2.399963;
@@ -405,7 +405,8 @@ export function startSphere(opts: {
       const prog = clamp((p - (ARR[s + 1] - MV)) / MV);
       for (let j = 0; j < ARC; j++) {
         const u = j / (ARC - 1), i = s * ARC + j;
-        const on = u <= prog ? 1 : 0;
+        /* 움직이기 전(prog 0)에는 첫 알갱이도 숨긴다. 이력 빛(다홍) 위에 겹쳐 탁한 보라로 보였다 */
+        const on = prog > 0 && u <= prog ? 1 : 0;
         const head = prog < 1 ? Math.max(0, 1 - Math.abs(u - prog) * 12) : 0;
         tSize.setX(i, on * (0.9 + head * 2.2) * (big > 1 ? 1.7 : 1));
         tLit.setX(i, head);

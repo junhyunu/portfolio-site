@@ -1157,6 +1157,8 @@ h1, h2, dt { font-weight: 600; }
 }
 /* 지구는 섹션 안에서만 뒤로 보낸다. 컨셉 이미지는 Figma가 검은 바탕째 내보내서, 겹칠 때 검정이 비치게(screen) 둔다 */
 .sl-find-sec { isolation: isolate; }
+/* 표지와 본문이 같은 검은 우주라 표지 아래 빈 곳과 섹션 여백이 한 덩어리로 보인다. 첫 섹션 위만 좁게 */
+@media (min-width: 769px) { .sl .sl-find-sec { padding-top: 80px; } }
 .sl-blend { mix-blend-mode: screen; }
 .sl .kg-compare tbody th { width: 11em; }
 

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ProtoEmbed } from "@/components/proto-embed";
 import { PhoneVideo } from "@/components/phone-video";
+import ProjectInfo from "@/components/project-info";
 
 /*
  * 킵고잉 케이스. 포트폴리오 PDF(4~12쪽)의 짜임을 웹으로 옮겼다.
@@ -600,16 +601,10 @@ export function KeepgoingCase() {
               <Image src="/images/keepgoing-logo.svg" alt="킵고잉" width={320} height={64} priority />
             </h1>
             <p className="kg-summary">
-              <span className="phrase">여러 플랫폼에 흩어 저장하던 일본 여행 정보를</span>{" "}
-              <span className="phrase">한 곳에서 탐색하고 저장해서</span>{" "}
-              <span className="phrase">필요할 때 바로 확인하는 서비스</span>
+              <span className="kg-ln"><span className="phrase">여러 플랫폼에 흩어 저장하던</span> <span className="phrase">일본 여행 정보를</span></span>{" "}
+              <span className="kg-ln">한 곳에서 탐색하고 저장해서</span>{" "}
+              <span className="kg-ln">필요할 때 바로 확인하는 서비스</span>
             </p>
-            <dl className="kg-facts">
-              <div><dt>팀</dt><dd>PM 1, 디자이너 1</dd></div>
-              <div><dt>내 역할</dt><dd>리서치 &amp; 인사이트 도출, UX 설계, UI 디자인, 디자인 시스템</dd></div>
-              <div><dt>범위</dt><dd>홈, 검색, 저장(킵)</dd></div>
-              <div><dt>기간</dt><dd>2026.08 – 09</dd></div>
-            </dl>
             <a className="kg-cta" href={PROTOTYPE} target="_blank" rel="noreferrer">
               프로토타입 열기<span className="sr-only"> (새 탭)</span>
             </a>
@@ -800,15 +795,24 @@ export function KeepgoingCase() {
         </div>
       </section>
 
-      <section className="kg-section kg-end" aria-labelledby="kg-links">
+      <section className="kg-section" aria-labelledby="kg-links">
         <Label step="7" id="kg-links">링크</Label>
         <p className="kg-proto-title">킵고잉 프로토타입</p>
         <ProtoEmbed src={PROTOTYPE} poster="/images/keepgoing/proto-poster.webp" title="킵고잉 프로토타입" />
+      </section>
+
+      <ProjectInfo
+        step="8"
+        role={<><b>리서치 &amp; 인사이트 도출,</b> <b>UX 설계,</b> <b>UI 디자인,</b> <b>디자인 시스템</b></>}
+        team="PM 1, 디자이너 1"
+        scope="홈, 검색, 저장(킵)"
+        period="2026.08 – 09"
+      >
         <Link className="kg-next" href="/projects/dots">
           <span>다음 프로젝트</span>
           <strong>dots</strong>
         </Link>
-      </section>
+      </ProjectInfo>
     </main>
   );
 }

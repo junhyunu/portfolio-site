@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { InView } from "@/components/in-view";
 import { KeyflowMobile, type KfCallout } from "@/components/keyflow-mobile";
+import ProjectInfo from "@/components/project-info";
 
 /*
  * dots 케이스. 주요 화면은 포트폴리오 PDF(16~20쪽) 장표 배치를 그대로 옮겼다(좌표는 1920×1080 장표 기준).
@@ -385,12 +386,6 @@ export function DotsCase() {
               <span className="phrase">AI가 묻고 내가 답하면,</span>{" "}
               <span className="phrase">흩어진 경험에서 보여 줄 역량을 찾아 주는 서비스, dots</span>
             </p>
-            <dl className="kg-facts">
-              <div><dt>팀</dt><dd>개인 프로젝트 (AI 네이티브 커리어 캠프)</dd></div>
-              <div><dt>내 역할</dt><dd>리서치(설문 · UT) · 문제 정의 · UX/UI 설계<br />AI 코딩으로 직접 구현 (Next.js · Claude API)</dd></div>
-              <div><dt>범위</dt><dd>홈 · 질문 · STAR 원고 · 역량 연결 · 스토리</dd></div>
-              <div><dt>기간</dt><dd>2026.10.28 – 11.02 (6일) · UT 후 개선 ~ 12월</dd></div>
-            </dl>
             <a className="kg-cta" href={SERVICE} target="_blank" rel="noreferrer">
               서비스 열기<span className="sr-only"> (새 탭)</span>
             </a>
@@ -701,7 +696,7 @@ export function DotsCase() {
         </div>
       </section>
 
-      <section className="kg-section kg-end" aria-labelledby="dt-links">
+      <section className="kg-section" aria-labelledby="dt-links">
         <Label step="7" id="dt-links">링크</Label>
         <p className="dt-links">
           <a className="kg-link" href={SERVICE} target="_blank" rel="noreferrer">
@@ -711,11 +706,20 @@ export function DotsCase() {
             시연 화면<span className="sr-only"> (새 탭)</span>
           </a>
         </p>
+      </section>
+
+      <ProjectInfo
+        step="8"
+        role={<><span>리서치(설문 · UT) · 문제 정의 · UX/UI 설계</span> <span>AI 코딩으로 직접 구현 <small>(Next.js · Claude API)</small></span></>}
+        team={<><span>개인 프로젝트</span> <small>(AI 네이티브 커리어 캠프)</small></>}
+        scope="홈 · 질문 · STAR 원고 · 역량 연결 · 스토리"
+        period={<><span>2026.10.28 – 11.02 (6일)</span> <small>UT 후 개선 ~ 12월</small></>}
+      >
         <Link className="kg-next" href="/projects/spacelog">
           <span>다음 프로젝트</span>
           <strong>spacelog</strong>
         </Link>
-      </section>
+      </ProjectInfo>
     </main>
   );
 }

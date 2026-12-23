@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Stars as Sky } from "@/components/stars";
 import { KeyflowMobile } from "@/components/keyflow-mobile";
+import ProjectInfo from "@/components/project-info";
 
 /*
  * spacelog 케이스. 글은 포트폴리오 Figma ‘최종’ 섹션 장표(23~31쪽)와 회고 장표 문장 그대로.
@@ -454,12 +455,6 @@ export function SpacelogCase() {
             <p className="kg-summary">
               <span className="phrase">기억나는 대로 꺼내 쓰는,</span> <span className="phrase">나만의 기록 우주</span>
             </p>
-            <dl className="kg-facts">
-              <div><dt>팀</dt><dd>디자이너 2 · 개발자 2 (AI 네이티브 커리어 캠프)</dd></div>
-              <div><dt>내 역할</dt><dd>UX 리서치 · UI 설계 · 브랜딩<br />(설문 · A/B 테스트 · 화면정의서 · 로고)</dd></div>
-              <div><dt>범위</dt><dd>Space(3D 공간) · 물어보기(챗봇) · AI 연결<br />기록 상세 · 랜딩 표지 · 로고</dd></div>
-              <div><dt>기간</dt><dd>2026.11.25 - 11.30 (6일)</dd></div>
-            </dl>
             <a className="kg-cta" href={SERVICE} target="_blank" rel="noreferrer">
               서비스 열기<span className="sr-only"> (새 탭)</span>
             </a>
@@ -644,18 +639,27 @@ export function SpacelogCase() {
         </div>
       </section>
 
-      <section className="kg-section kg-end" aria-labelledby="sl-links">
+      <section className="kg-section" aria-labelledby="sl-links">
         <Label step="5" id="sl-links">링크</Label>
         <p>
           <a className="kg-link" href={SERVICE} target="_blank" rel="noreferrer">
             spacelog 서비스<span className="sr-only"> (새 탭)</span>
           </a>
         </p>
+      </section>
+
+      <ProjectInfo
+        step="6"
+        role={<><span>UX 리서치(설문 · A/B 테스트) · UI 설계</span> <span>화면정의서 · 로고</span></>}
+        team={<><span>디자이너 2 · 개발자 2</span> <small>(AI 네이티브 커리어 캠프)</small></>}
+        scope={<><span>Space · 물어보기 · AI 연결</span> <span>기록 상세 · 랜딩 표지</span></>}
+        period="2026.11.25 - 11.30 (6일)"
+      >
         <Link className="kg-next" href="/projects/keepgoing">
           <span>다음 프로젝트</span>
           <strong>킵고잉</strong>
         </Link>
-      </section>
+      </ProjectInfo>
     </main>
   );
 }

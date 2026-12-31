@@ -571,7 +571,8 @@ h1, h2, dt { font-weight: var(--w-strong, 600); }
 .kg-wire-dot { fill: var(--blue); }
 .kg-co { position: absolute; display: flex; flex-direction: column; margin: 0; white-space: nowrap; }
 .kg-co-r { align-items: flex-end; text-align: right; }
-.kg-co-label { margin-bottom: calc(8 * var(--u)); color: var(--blue); font-size: max(12px, calc(18 * var(--u))); font-weight: var(--w-strong, 600); line-height: 1.25; }
+/* 이름표의 \n은 PC 장표에서만 줄바꿈(휴대폰은 한 줄로 이어짐) */
+.kg-co-label { white-space: pre; margin-bottom: calc(8 * var(--u)); color: var(--blue); font-size: max(12px, calc(18 * var(--u))); font-weight: var(--w-strong, 600); line-height: 1.25; }
 .kg-co-title { font-size: max(16px, calc(24 * var(--u))); font-weight: var(--w-strong, 600); line-height: 1.2; }
 .kg-co-big { font-size: max(18px, calc(28 * var(--u))); }
 .kg-co-body { display: flex; flex-direction: column; margin-top: calc(10 * var(--u)); color: var(--ink-soft); font-size: max(12px, calc(18 * var(--u))); line-height: 1.45; }

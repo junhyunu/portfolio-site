@@ -384,7 +384,7 @@ export function DotsCase() {
             </h1>
             <p className="kg-summary">
               <span className="phrase">AI가 묻고 내가 답하면,</span>{" "}
-              <span className="phrase">흩어진 경험에서 보여 줄 역량을 찾아 주는 서비스, dots</span>
+              <span className="phrase">흩어진 경험에서 보여 줄 역량을 찾아 주는 서비스</span>
             </p>
             <a className="kg-cta" href={SERVICE} target="_blank" rel="noreferrer">
               서비스 열기<span className="sr-only"> (새 탭)</span>

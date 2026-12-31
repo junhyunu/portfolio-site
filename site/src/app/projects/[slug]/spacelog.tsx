@@ -455,7 +455,7 @@ export function SpacelogCase() {
               <Image className="sl-logo" src={`${IMG}/logo.svg`} alt="spacelog" width={560} height={164} unoptimized priority />
             </h1>
             <p className="kg-summary">
-              <span className="phrase">기억나는 대로 꺼내 쓰는,</span> <span className="phrase">나만의 기록 우주</span>
+              <span className="phrase">분류 없이 저장하고,</span> <span className="phrase">기억나는 말로 찾는 기록 서비스</span>
             </p>
             <a className="kg-cta" href={SERVICE} target="_blank" rel="noreferrer">
               서비스 열기<span className="sr-only"> (새 탭)</span>

@@ -6,8 +6,8 @@ import { PhoneVideo } from "@/components/phone-video";
 import { ProjectPanel } from "@/components/project-panel";
 import { Stars } from "@/components/stars";
 
-/** 홈 → 질문 → 원고 → 역량 연결 → 역량 키워드 순서 */
-const dotsScreens = [3, 1, 2, 4, 5];
+/** 홈 → 질문 → 원고 → 역량 연결 → 스토리 순서 */
+const dotsScreens = [3, 1, 2, 4, 6];
 
 export default function Home() {
   return (

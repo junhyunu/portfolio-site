@@ -268,14 +268,6 @@ export function ProjectPanel({
             <p className="sum-desc"><Rows lines={project.summary} /></p>
             <p className={`sum-word ${tenor.className}`} lang="en">{info.word}</p>
             <p className="sum-did"><Rows lines={info.did} /></p>
-            <dl className="sum-nums">
-              {info.numbers.map((item) => (
-                <div key={item.value}>
-                  <dt><Rows lines={item.label} /></dt>
-                  <dd>{item.value}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </div>
         {video && (

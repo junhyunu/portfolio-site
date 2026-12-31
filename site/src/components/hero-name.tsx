@@ -1,10 +1,7 @@
 "use client";
 
-import { Tenor_Sans } from "next/font/google";
 import { useEffect, useRef } from "react";
-
-/* 글꼴 파일은 빌드할 때 사이트에 함께 담긴다(방문자가 구글에 접속하지 않음). 첫 화면의 이름과 직군에만 쓴다 */
-const tenor = Tenor_Sans({ weight: "400", subsets: ["latin"], display: "swap" });
+import { tenor } from "@/lib/tenor";
 
 /* 강점 세 가지(brand.md의 문제 찾기 · 만들고 검증하기 · 함께 일하기) */
 const strengths = ["Problem Finding", "Build and Test", "Collaboration"];

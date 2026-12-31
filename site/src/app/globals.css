@@ -109,31 +109,12 @@ h1, h2, dt { font-weight: var(--w-strong, 600); }
 
 .panel-link { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 /* 누르면 상세로 가는 가운데 그림 */
-.panel .phone, .panel .fan-logo, .panel .space-logo-box, .fan[data-open="true"] .fan-card { cursor: pointer; }
+.panel .phone { cursor: pointer; }
 .panel-link:focus-visible { outline-offset: -8px; }
-/* 가운데 그림 위에서 커서를 따라다니는 글씨. 마우스에서만 나온다. */
-/* 마우스 옆 이름표: 프로젝트 이름과 한 줄 설명 */
-.view-tag {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 3;
-  max-width: 296px;
-  padding: 12px 16px;
-  border-radius: 12px;
-  color: var(--ink);
-  line-height: 1.5;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 150ms var(--ease);
-}
-.view-tag strong { display: block; font-size: var(--body); font-weight: var(--w-strong, 600); }
-.view-tag > span { display: block; margin-top: 4px; color: var(--ink-soft); font-size: var(--small); }
-/* 설명은 구절마다 한 줄씩. 그래야 상자 너비가 가장 긴 줄에 맞춰 줄어든다. */
-.view-tag .phrase { display: block; }
-/* 흰 바탕(dots)에서도 이름표가 보이도록 회색 유리와 얇은 테두리를 쓴다. */
-.panel-dots .view-tag { background: rgb(236 238 241 / 72%); box-shadow: 0 0 0 1px rgb(20 24 31 / 8%); }
-.panel-spacelog .view-tag > span { color: rgb(255 255 255 / 72%); }
+/* 프로젝트 화면 위에서 마우스를 따라다니는 View. 마우스에서만 나온다. */
+.view-tag { position: absolute; top: 0; left: 0; z-index: 5; padding: 8px 16px; border-radius: 99px; color: var(--ink); font-size: var(--small); line-height: 1.5; pointer-events: none; opacity: 0; transition: opacity 150ms var(--ease); }
+/* 흰 바탕에서도 보이도록 회색 유리와 얇은 테두리를 쓴다. */
+.panel-dots .view-tag, .panel-keepgoing .view-tag { background: rgb(236 238 241 / 78%); box-shadow: 0 0 0 1px rgb(20 24 31 / 8%); }
 .view-tag[data-show="true"] { opacity: 1; }
 /* 검은 화면 위의 유리 */
 .panel-spacelog .view-tag, .site-header[data-list-dark="true"] .glass {
@@ -147,12 +128,8 @@ h1, h2, dt { font-weight: var(--w-strong, 600); }
 /* 마우스가 있는 기기: 설명은 이름표로 보여 주고, 화면 아래 글은 읽기 프로그램에만 남긴다. 화면 어디든 누를 수 있다. */
 @media (hover: hover) and (pointer: fine) {
   .panel { cursor: pointer; }
-  .panel-caption { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
 }
 .panel-stage { position: absolute; inset: 0; display: grid; place-items: center; }
-/* 설명 글은 그림(물감, 휴대폰)보다 항상 위에 둔다. */
-.panel-caption { position: absolute; left: var(--edge); bottom: var(--edge); z-index: 1; max-width: min(34em, 100% - 2 * var(--edge)); }
-.panel-caption h2 { font-size: var(--title); line-height: 1.4; }
 
 /* 등장 영상의 배경색과 같게 맞춰 영상의 가장자리가 보이지 않게 한다. */
 .panel-keepgoing { background: #cceaff; }
@@ -274,31 +251,6 @@ h1, h2, dt { font-weight: var(--w-strong, 600); }
 .dots-paint { position: absolute; width: max(62vw, 80svh); max-width: none; translate: -50% -50%; }
 .dots-paint-left { top: 4%; left: 3%; rotate: 225deg; }
 .dots-paint-right { top: 96%; left: 97%; rotate: 45deg; }
-.dots-logo { position: relative; width: min(40vw, 560px); }
-
-/* 로고 뒤에서 서비스 화면이 부채처럼 펼쳐진다. 회전 중심은 로고보다 한참 아래에 있다. */
-.fan { --card: min(36svh, 25vw); --radius: 110svh; --step: 13deg; --up: -27svh; position: relative; display: grid; place-items: center; }
-.fan-logo { position: relative; }
-.fan-card {
-  position: absolute;
-  width: var(--card);
-  height: auto;
-  border-radius: 8px;
-  box-shadow: 0 0 0 1px rgb(20 24 31 / 8%), 0 16px 32px rgb(20 24 31 / 14%);
-  z-index: calc(3 - var(--n));
-  opacity: 0;
-  transform-origin: 50% calc(50% + var(--radius));
-  transform: scale(0.9);
-  transition: opacity 300ms var(--ease), transform 500ms var(--ease);
-  pointer-events: none;
-}
-.fan[data-open="true"] .fan-card,
-.panel:has(.panel-link:focus-visible) .fan-card {
-  opacity: 1;
-  transform: translateY(var(--up)) rotate(calc(var(--i) * var(--step)));
-  transition-delay: calc(var(--n) * 40ms);
-  pointer-events: auto;
-}
 
 .panel-spacelog { background: #000; color: #fff; }
 /* 화면 크기가 소수점일 때 아래 흰 화면(dots)이나 페이지 바탕이 1px 비쳐 흰 줄이 생긴다.
@@ -313,16 +265,7 @@ h1, h2, dt { font-weight: var(--w-strong, 600); }
 .space-earth { position: absolute; top: 89%; left: 88.5%; width: max(31vw, 55svh); max-width: none; translate: -50% -50%; }
 .space-astronaut { position: absolute; top: 13%; left: 7%; width: clamp(120px, 15vw, 300px); height: auto; animation: drift 9s ease-in-out infinite alternate; }
 @keyframes drift { from { transform: translateY(-8px) rotate(-3deg); } to { transform: translateY(8px) rotate(3deg); } }
-/* 로고에 올리면 배경이 녹화 영상으로 바뀌고, 별과 지구와 우주인은 물러난다. */
-.space-stage { position: absolute; inset: 0; display: grid; place-items: center; }
-.space-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 400ms var(--ease); }
-.space-stage[data-open="true"] .space-video { opacity: 1; }
 .stars, .space-earth, .space-astronaut { transition: opacity 400ms var(--ease); }
-.panel-stage:has(.space-stage[data-open="true"]) :is(.stars, .space-earth, .space-astronaut) { opacity: 0; }
-.space-logo-box { position: relative; transition: opacity 400ms var(--ease); }
-.space-stage[data-open="true"] .space-logo-box { opacity: 0; }
-@media (hover: hover) and (pointer: fine) { .space-stage .video-toggle:not([data-keyboard="true"]) { display: none; } }
-.space-logo { position: relative; width: min(56vw, 520px); }
 
 .notice a { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
 
@@ -384,28 +327,16 @@ h1, h2, dt { font-weight: var(--w-strong, 600); }
 @media (max-width: 768px) {
   .strengths { grid-template-columns: 1fr; gap: 16px; }
   .hero { padding-top: 112px; }
-  .panel-caption { right: var(--edge); }
-  /* 멈춤 버튼이 설명 글을 가리지 않게 오른쪽을 비운다. */
-  .panel-keepgoing .panel-caption, .panel-spacelog .panel-caption { right: calc(var(--edge) + 56px); }
   /* 그림이 위의 프로젝트 목록 밑에 깔리지 않게 목록 아래에서 시작한다. */
   .panel-stage, .panel-keepgoing .panel-stage { top: 112px; bottom: 140px; }
   .phone { --w: min(29svh, 68vw, calc((100svh - 268px) / 2.2)); }
   .intro { --intro-scale: 1.12; scale: var(--intro-scale); }
   .video-toggle { bottom: -120px; }
-  .dots-logo { width: 60vw; }
   .space-earth { top: 96%; left: 84%; width: 78vw; }
   .space-astronaut { top: 12%; left: 8%; width: 30vw; }
-  .fan { --card: 44vw; --radius: 110vw; --step: 9deg; --up: -13svh; }
   .dots-paint { width: min(125vw, 62svh); }
-  /* 설명은 두 줄로 나눠 왼쪽 아래에 두고, 아래 물감은 화면 끝까지 그대로 보이게 한다.
-     물감을 오른쪽으로 조금 옮겨 글과 겹치지 않게 한다. */
-  .panel-dots .panel-caption .phrase { display: block; }
   .panel-dots .dots-paint-right { top: calc(96% + 96px); left: calc(97% + 32px); }
 }
-/* 휴대폰(세로): 카드는 로고 위로 펼쳐져 묶음이 위로 치우친다.
-   묶음째 아래로 내려, 위 프로젝트 목록과 아래 설명 글 사이 빈 공간의 가운데에 맞춘다.
-   잰 값 390×844: 78px, 375×667: 66px, 320×568: 58px → 화면 높이에 비례하게 계산한다. */
-@media (max-width: 768px) and (min-height: 501px) { .panel-dots .fan { translate: 0 calc(7.25svh + 17px); } }
 /* 아주 좁은 휴대폰에서는 글 끝과 물감 사이가 좁아 조금 더 오른쪽으로 옮긴다. */
 @media (max-width: 360px) { .panel-dots .dots-paint-right { left: calc(97% + 48px); } }
 
@@ -415,13 +346,10 @@ h1, h2, dt { font-weight: var(--w-strong, 600); }
   .hero { padding-top: 60px; }
   .strengths { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .panel-stage { inset: 0 0 0 40%; }
-  .panel-caption, .panel-dots .panel-caption { inset: auto 60% var(--edge) var(--edge); max-width: none; padding: 0; background: none; }
   .phone { --w: min(38svh, calc((100svh - 76px) / 2.2)); }
   .panel-stage, .panel-keepgoing .panel-stage { top: 60px; bottom: 0; }
   .panel-keepgoing .panel-stage { right: 25%; }
   .video-toggle { right: calc(var(--edge) - 25vw); bottom: var(--edge); }
-  .dots-logo, .space-logo { width: 34vw; }
-  .fan { --card: 32svh; --radius: 120svh; --step: 8deg; --up: -20svh; }
   .dots-paint { width: 80svh; }
   .dots-paint-left { left: -64%; }
   .space-astronaut { top: 14%; left: 6%; width: 90px; }
@@ -432,7 +360,6 @@ h1, h2, dt { font-weight: var(--w-strong, 600); }
   .hero { padding-top: 108px; }
   .panel-stage, .panel-keepgoing .panel-stage { top: 108px; }
   .phone { --w: min(38svh, calc((100svh - 124px) / 2.2)); }
-  .panel-keepgoing .panel-caption, .panel-spacelog .panel-caption { right: 60%; }
 }
 
 /* 1024 안팎 화면에서는 휴대폰이 설명 글에 닿지 않게 오른쪽으로 옮긴다. */
@@ -445,8 +372,6 @@ h1, h2, dt { font-weight: var(--w-strong, 600); }
   .phone { transition: opacity 200ms ease; }
   .phone[data-open="false"] { transform: none; }
   .star-twinkle, .space-astronaut { animation: none; }
-  /* 날아오는 움직임 없이 제자리에서 나타난다. */
-  .fan-card { transform: translateY(var(--up)) rotate(calc(var(--i) * var(--step))); transition: opacity 200ms ease; }
   .panel { position: relative; margin-bottom: 0; }
 }
 
@@ -791,9 +716,6 @@ h1, h2, dt { font-weight: var(--w-strong, 600); }
 .dt-lesson-body { color: var(--ink-soft); font-size: var(--small); line-height: 1.7; word-break: keep-all; }
 .dt-lesson-body + .dt-lesson-body { margin-top: 12px; }
 .dt-links { display: flex; flex-wrap: wrap; gap: 8px 40px; }
-
-@media (max-width: 1100px) {
-}
 @media (max-width: 900px) {
   .dt-proc, .dt-lessons { grid-template-columns: 1fr; }
 }
@@ -1516,3 +1438,93 @@ main[tabindex="-1"]:focus { outline: none; }
   .kg-define-text, .dt .kg-define-text, .sl-define-text { font-size: 20px; }
   .sl-lesson h3 { font-size: 18px; }
 }
+
+/* 홈 프로젝트 요약(project-panel.tsx). --e 이동, --t 글, --v 오른쪽 화면이 나온 정도(0 → 1) */
+.panel.project { --e: 0; --t: 0; --v: 0; --soft: rgb(20 24 31 / 72%); --b: 600; --wd: #0a57c9; }
+.stack > .panel.project { margin-bottom: 0; }
+.panel-dots.project { --wd: #014fc4; }
+.panel-keepgoing.project { --wd: #005bb0; }
+.panel-spacelog.project { --soft: rgb(255 255 255 / 72%); --b: 500; --wd: #5c9dff; font-weight: 350; }
+.sum-text { position: absolute; z-index: 3; left: max(var(--edge), calc((100vw - 1200px) / 2)); top: calc(50% + 30px); translate: 0 -50%; width: min(42vw, 540px); pointer-events: none; }
+.sum-text h2 { font-size: inherit; line-height: 0; }
+.sum-logo { display: block; width: 180px; height: auto; transform-origin: 0 0; }
+.panel-dots .sum-logo { width: 128px; }
+.sum-rest { opacity: var(--t); transform: translateY(calc((1 - var(--t)) * 16px)); }
+.sum-text span { display: block; }
+.sum-desc { margin-top: 16px; color: var(--soft); font-size: 18px; line-height: 1.5; }
+.sum-word { margin-top: 48px; color: var(--wd); font-size: 24px; line-height: 1.3; }
+.sum-did { margin-top: 8px; font-size: 32px; font-weight: var(--b); line-height: 1.4; letter-spacing: -0.01em; word-break: keep-all; }
+.sum-nums { display: flex; gap: 48px; margin-top: 32px; }
+.sum-nums > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.sum-nums dd { font-size: 28px; font-weight: var(--b); line-height: 1.3; font-variant-numeric: tabular-nums; }
+.sum-nums dt { margin-top: 4px; color: var(--soft); font-size: 15px; font-weight: inherit; line-height: 1.5; }
+.panel:not(.panel-spacelog) .sum-nums dt { font-weight: 400; }
+.sum-visual { position: absolute; inset: 0; z-index: 1; opacity: var(--v); pointer-events: none; }
+
+/* 우주인과 지구는 물러나고 영상이 이어받는다 */
+.panel-spacelog.project .space-astronaut { opacity: calc(1 - var(--e) * 1.6); transition: none; }
+/* 화면 전체에 깔고 행성은 오른쪽, 글 쪽은 어둡게 스며든다 */
+.sum-sky { position: absolute; inset: 0 -8vw 0 24vw; background: #000; mask-image: linear-gradient(to right, transparent 6%, #000 44%); }
+.sum-sky video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.panel-spacelog.project .space-earth { opacity: calc(1 - var(--e) * 1.4); transition: none; }
+
+.panel-dots.project .dots-paint-left { translate: calc(-50% - var(--e) * 60vw) calc(-50% - var(--e) * 60vh); }
+.panel-dots.project .dots-paint-right { translate: calc(-50% + var(--e) * 14vw) calc(-50% + var(--e) * 14vh); }
+.sum-reel img { display: block; width: 100%; height: auto; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgb(20 24 31 / 9%), 0 16px 40px rgb(20 24 31 / 12%); }
+/* 큰 화면이 스크롤에 맞춰 홈 → 질문 → 원고 → 역량 순으로 넘어간다 */
+.sum-reel { --w: min(43vw, 720px); --h: calc(var(--w) * 0.625); position: absolute; left: 50vw; top: 0; bottom: 0; width: var(--w); translate: calc((1 - var(--e)) * 10vw) 0; }
+.sum-reel > div { position: absolute; top: calc(50% + 30px - var(--h) / 2); display: grid; gap: 32px; width: 100%; will-change: transform; }
+
+.panel-keepgoing.project .phone { translate: calc(21vw + (1 - var(--v)) * 8vw) 0; opacity: var(--v); transform: none; transition: none; }
+/* 영상 마지막 장면의 로고를 같은 자리의 로고 그림이 이어받으므로, 영상은 바로 걷는다 */
+.panel-keepgoing.project .intro[data-done="true"] { transition: none; }
+
+@media (max-width: 768px) {
+  .sum-text { left: 20px; right: 20px; top: auto; bottom: 28px; width: auto; translate: none; }
+  .sum-logo { width: 124px; }
+  .panel-dots .sum-logo { width: 88px; }
+  .sum-desc { margin-top: 8px; font-size: 15px; }
+  .sum-word { margin-top: 24px; font-size: 18px; }
+  .sum-did { margin-top: 4px; font-size: 21px; }
+  .sum-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .sum-nums dd { font-size: 18px; }
+  .sum-nums dt { margin-top: 0; font-size: 14px; }
+  /* 얇은 굵기(500 · 350)는 PC에만 */
+  .panel-spacelog.project { --b: 600; font-weight: 400; }
+  /* 멈춤 버튼은 글과 겹치지 않게 휴대폰 그림 옆으로 */
+  .panel-keepgoing.project .video-toggle { top: 8px; right: 20px; bottom: auto; }
+  .sum-sky { inset: 60px -20vw 40% -20vw; mask-image: linear-gradient(#000 60%, transparent); }
+  .panel-spacelog.project .stars { opacity: calc(1 - var(--e) * 0.6); }
+  .panel-dots.project .dots-paint-right { translate: calc(-50% + var(--e) * 90vw) calc(-50% + var(--e) * 30vh); }
+  .sum-reel { --w: calc(100vw - 40px); left: 20px; top: 112px; bottom: 350px; overflow: hidden; }
+  .sum-reel > div { top: 12px; }
+  .panel-keepgoing.project .phone { transform-origin: 50% 0; scale: 0.64; translate: 0 calc(-34px + (1 - var(--v)) * 40px); }
+}
+/* 영상 멈춤 버튼은 요약이 나온 뒤에만 */
+.sum-toggle { z-index: 4; opacity: 0; visibility: hidden; }
+.panel[data-summary="true"] .sum-toggle { opacity: 1; visibility: visible; }
+@media (max-width: 768px) { .video-toggle.sum-toggle { top: 120px; right: 20px; bottom: auto; } }
+
+/* 가로로 눕힌 휴대폰, 낮은 창: 요약이 한 화면에 들어오게 줄인다 */
+@media (max-height: 560px) {
+  .sum-desc, .panel-dots .sum-desc { margin-top: 8px; font-size: 14px; }
+  .sum-logo { width: 116px; }
+  .panel-dots .sum-logo { width: 84px; }
+  .sum-word { margin-top: 16px; font-size: 18px; }
+  .sum-did { margin-top: 4px; font-size: 20px; }
+  .sum-nums { margin-top: 12px; gap: 24px; }
+  .sum-nums dd { font-size: 18px; }
+  .sum-nums dt { margin-top: 0; font-size: 13px; }
+}
+@media (max-height: 560px) and (min-width: 769px) {
+  .project .panel-stage, .panel-keepgoing.project .panel-stage { inset: 0; }
+  .panel-keepgoing.project .phone { translate: calc(24vw + (1 - var(--v)) * 8vw) 24px; }
+  .panel-keepgoing.project .video-toggle { right: var(--edge); bottom: var(--edge); }
+}
+/* 좁고 낮은 창(200% 확대 등)에서는 글만 */
+@media (max-height: 560px) and (max-width: 768px) {
+  .project .sum-visual, .project .phone, .project .video-toggle { display: none; }
+  .sum-text { bottom: 12px; }
+  .project .sum-desc { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sum-hold { display: none; } }

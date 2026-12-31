@@ -6,8 +6,8 @@ import { PhoneVideo } from "@/components/phone-video";
 import { ProjectPanel } from "@/components/project-panel";
 import { Stars } from "@/components/stars";
 
-/** 홈 → 질문 → 원고 → 역량 연결 → 스토리 순서 */
-const dotsScreens = [3, 1, 2, 4, 6];
+/** 홈 → 질문 → 원고 → 역량 연결 → 스토리 순서. 다섯 장 모두 같은 경험(학과 축제 먹거리 부스 운영) */
+const dotsScreens = [9, 8, 10, 11, 12];
 
 export default function Home() {
   return (

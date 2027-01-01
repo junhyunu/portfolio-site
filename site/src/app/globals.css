@@ -1521,9 +1521,22 @@ main[tabindex="-1"]:focus { outline: none; }
 }
 @media (prefers-reduced-motion: reduce) { .sum-hold { display: none; } }
 
-/* spacelog 부록 · A/B 테스트: PC는 장표 배치 그대로(y 262~1036), 모든 가운데 요소는 장표 가운데(960)에 맞춘다. 제목은 Key Flow와 같은 24px */
-.sl .sl-ab-sec > h2 { font-size: 24px; }
-.sl .sl-ab-sec > h2 .phrase { display: inline-block; }
+/* spacelog 부록: 본문이 끝난 뒤 구분선 아래에 둔다 */
+.sl .kg-info { padding-bottom: 0; }
+.sl .sl-appendix { padding-top: 160px; }
+.sl-rule { height: 1px; margin: 0; border: 0; background: rgb(255 255 255 / 24%); }
+.sl .sl-appendix > h2 { margin-top: 64px; }
+.sl .sl-appendix .kg-flow { padding-top: 48px; }
+.sl .sl-appendix .kg-flow + .kg-flow { padding-top: 140px; }
+.sl-rule-next { margin-top: 128px; }
+.sl-rule-next + .kg-next { margin-top: 16px; }
+@media (max-width: 768px) {
+  .sl .sl-appendix { padding-top: 112px; }
+  .sl .sl-appendix > h2 { margin-top: 48px; }
+  .sl .sl-appendix .kg-flow { padding-top: 32px; }
+  .sl-rule-next { margin-top: 96px; }
+}
+/* A/B 테스트: PC는 장표 배치 그대로(y 262~1036), 모든 가운데 요소는 장표 가운데(960)에 맞춘다 */
 .sl-ab-sub { margin-top: 8px; color: rgb(255 255 255 / 70%); font-size: 15px; font-weight: var(--w-text, 400); line-height: 1.5; }
 .sl-ab { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 24px; margin-top: 32px; }
 .sl-ab figure, .sl-ab p { margin: 0; }

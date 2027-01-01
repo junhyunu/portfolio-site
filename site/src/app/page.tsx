@@ -64,8 +64,8 @@ export default function Home() {
           auto
           background={
             <PhoneVideo
-              src="/videos/keepgoing-demo-v3"
-              poster="/images/keepgoing-demo-v3-poster.webp"
+              src="/videos/keepgoing-demo-v4"
+              poster="/images/keepgoing-demo-v4-poster.webp"
               intro={{
                 src: "/videos/keepgoing-intro-1080.mp4",
                 poster: "/images/keepgoing-intro-poster-1080.webp",

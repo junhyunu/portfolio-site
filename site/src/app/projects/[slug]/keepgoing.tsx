@@ -62,8 +62,8 @@ const flows: Flow[] = [
     top: 0,
     bottom: 1080,
     shots: [
-      { src: "home-full-v2", alt: "킵고잉 홈 위쪽. 검색창, 추천 검색어 칩, 최근 추가한 킵 콘텐츠가 차례로 있다.", x: 125, y: 324, w: 500, h: 2957, m: "home-v2", mCrop: [0, 1704 / 4648] },
-      { src: "home-full-v2", alt: "킵고잉 홈을 아래로 내린 모습. 교토 여행자들이 많이 저장한 콘텐츠, 모두가 찾는 교토 여행지, 디저트 맛집 추천이 이어진다.", x: 1295, y: -745, w: 500, h: 2957, m: "home-v2-lower", mCrop: [1171 / 4648, 1704 / 4648] },
+      { src: "home-full-v3", alt: "킵고잉 홈 위쪽. 검색창, 추천 검색어 칩, 최근 추가한 킵 콘텐츠가 차례로 있다.", x: 125, y: 324, w: 500, h: 2957, m: "home-v3", mCrop: [0, 1704 / 4648] },
+      { src: "home-full-v3", alt: "킵고잉 홈을 아래로 내린 모습. 교토 여행자들이 많이 저장한 콘텐츠, 모두가 찾는 교토 여행지, 디저트 맛집 추천이 이어진다.", x: 1295, y: -745, w: 500, h: 2957, m: "home-v3-lower", mCrop: [1171 / 4648, 1704 / 4648] },
     ],
     callouts: [
       { a: "l", x: 745, y: 494, title: "추천 검색어", body: ["검색어를 정하지 못해도 바로 탐색할 수 있게,", "검색창 하단에 원탭 검색 칩으로 제공"] },
@@ -84,7 +84,7 @@ const flows: Flow[] = [
     top: 280,
     shots: [
       { src: "search-place-v3", alt: "‘교토 단풍 명소’ 검색 결과. 위쪽 지도에 장소 핀이 있고, 아래 시트는 장소 탭이 먼저 열려 기요미즈데라, 아라시야마 치쿠린 등 장소 목록과 사진이 보인다.", x: 593, y: 305, w: 330 },
-      { src: "search-context", alt: "‘오사카에서 교토 가는 법’ 검색 결과. 지도 없이 맨 위에 AI 추천 핵심 내용이 접혀 있고, 그 아래 블로그 글 목록이 이어진다.", x: 997, y: 305, w: 330 },
+      { src: "search-context-v2", alt: "‘오사카에서 교토 가는 법’ 검색 결과. 지도 없이 맨 위에 AI 추천 핵심 내용이 접혀 있고, 그 아래 블로그 글 목록이 이어진다.", x: 997, y: 305, w: 330 },
     ],
     callouts: [
       { a: "r", x: 505, y: 306, label: "장소형 검색", title: "장소를 찾을 때, 지도 먼저", body: ["위치 정보가 중요한 장소 검색은,", "결과를 지도 위 핀과 함께 노출"] },
@@ -142,7 +142,7 @@ const flows: Flow[] = [
     shots: [
       { src: "keep-list-v2", alt: "킵 목록. 오른쪽 위에 ‘장소별 보기’ 버튼이 있다.", x: 108, y: 274, w: 400, h: 867 },
       { src: "map-bubble-v3", alt: "킵 지도. 지도 위에 ‘저장한 장소와 글·영상에 나온 장소를 모았어요’ 말풍선이 있고, 아래 ‘저장된 장소’ 시트에 장소마다 대표 사진 카드가 장소 이름, 저장 수와 함께 놓여 있다.", x: 816, y: 274, w: 330 },
-      { src: "map-places-v2", alt: "킵 지도에서 ‘혼케 다이이치 아사히 혼텐’을 고른 화면. 장소 정보 아래에 그 라멘 가게와 관련된 저장 글이 모여 있다.", x: 1226, y: 274, w: 330 },
+      { src: "map-places-v3", alt: "킵 지도에서 ‘혼케 다이이치 아사히 혼텐’을 고른 화면. 장소 정보 아래에 그 라멘 가게와 관련된 저장 글이 모여 있다.", x: 1226, y: 274, w: 330 },
     ],
     callouts: [
       { a: "l", x: 540, y: 336, title: "장소별 보기", body: ["핵심 동선이 아닌 보조 기능이라,", "상단 버튼으로만 진입"] },
@@ -166,7 +166,7 @@ const flows: Flow[] = [
     lead: ["검색할 때도, 근처에 왔을 때도,", "저장한 콘텐츠 *우선 노출*"],
     top: 280,
     shots: [
-      { src: "remind-search", alt: "‘일본 교통카드 애플페이’ 검색 결과 맨 위에 ‘이미 저장한 콘텐츠 2개’ 묶음이 보이고, 가장 관련 높은 1개만 펼쳐져 있다.", x: 593, y: 305, w: 330 },
+      { src: "remind-search-v2", alt: "‘일본 교통카드 애플페이’ 검색 결과 맨 위에 ‘이미 저장한 콘텐츠 2개’ 묶음이 보이고, 가장 관련 높은 1개만 펼쳐져 있다.", x: 593, y: 305, w: 330 },
       { src: "remind-nearby", alt: "잠금화면에 ‘교토역과 관련된 저장 콘텐츠가 있어요’ 알림이 와 있다.", x: 997, y: 305, w: 330 },
     ],
     callouts: [
@@ -287,16 +287,16 @@ const insight: Flow = {
   ],
   shots: [
     { src: "ut-before", alt: "Before: 기요미즈데라 장소 상세. ‘상세 정보’ 탭이 먼저 열려 평점, 영업시간, 주소, 사진만 보이고 콘텐츠는 옆 탭에 있다.", x: 593, y: 320, w: 330 },
-    { src: "ut-after", alt: "After: 기요미즈데라 장소 상세. ‘콘텐츠’ 탭이 먼저 열려 AI 추천 핵심 내용과 블로그 글 목록이 보이고, 장소 이름 옆에 장소 저장 버튼이 생겼다.", x: 997, y: 320, w: 330 },
+    { src: "ut-after-v2", alt: "After: 기요미즈데라 장소 상세. ‘콘텐츠’ 탭이 먼저 열려 AI 추천 핵심 내용과 블로그 글 목록이 보이고, 장소 이름 옆에 장소 저장 버튼이 생겼다.", x: 997, y: 320, w: 330 },
   ],
   callouts: [
     { a: "r", x: 505, y: 485, title: "‘상세 정보’ 탭 먼저", body: ["장소 정보만 보이고,", "콘텐츠와 저장 버튼은 탭을 전환해야 노출"] },
-    { a: "l", x: 1415, y: 417, title: "장소 저장 추가", body: ["‘장소도 저장하고 싶다’는", "참가자 의견을 반영해 추가"] },
+    { a: "l", x: 1415, y: 417, title: "장소 저장 추가", mPos: [0.745, 0.179], body: ["‘장소도 저장하고 싶다’는", "참가자 의견을 반영해 추가"] },
     { a: "l", x: 1415, y: 623, title: "‘콘텐츠’ 탭 먼저", body: ["장소 진입 시 해당 장소의 콘텐츠와", "저장 버튼을 먼저 노출"] },
   ],
   wires: [
     { pts: [[517, 502], [643, 502]], end: "ring", start: true },
-    { pts: [[1403, 434], [1256, 434]], end: "ring", start: true },
+    { pts: [[1403, 434], [1270, 434]], end: "ring", start: true },
     { pts: [[1403, 640], [1371, 640], [1153, 502], [1123, 502]], end: "ring", start: true },
   ],
 };
@@ -478,7 +478,7 @@ function Slide({ flow }: { flow: Flow }) {
                 src={`/images/keepgoing/${shot.src}.webp`}
                 alt={shot.alt}
                 width={786}
-                height={shot.src === "home-full-v2" ? 4648 : 1704}
+                height={shot.src === "home-full-v3" ? 4648 : 1704}
                 sizes="(max-width: 1100px) 1px, 360px"
               />
             </div>
@@ -611,8 +611,8 @@ export function KeepgoingCase() {
           </div>
           <div className="kg-hero-phone">
             <PhoneVideo
-              src="/videos/keepgoing-demo-v3"
-              poster="/images/keepgoing-demo-v3-poster.webp"
+              src="/videos/keepgoing-demo-v4"
+              poster="/images/keepgoing-demo-v4-poster.webp"
               label="킵고잉에서 교토 맛집을 검색해 지도와 장소 목록을 본 뒤 콘텐츠 탭에서 글을 저장하고, 교토역 근처에서 받은 잠금화면 알림을 눌러 저장한 글을 다시 꺼내 보는 영상"
             />
           </div>
@@ -798,7 +798,7 @@ export function KeepgoingCase() {
       <section className="kg-section" aria-labelledby="kg-links">
         <Label step="7" id="kg-links">링크</Label>
         <p className="kg-proto-title">킵고잉 프로토타입</p>
-        <ProtoEmbed src={PROTOTYPE} poster="/images/keepgoing/proto-poster.webp" title="킵고잉 프로토타입" />
+        <ProtoEmbed src={PROTOTYPE} poster="/images/keepgoing/proto-poster-v2.webp" title="킵고잉 프로토타입" />
       </section>
 
       <ProjectInfo

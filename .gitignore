@@ -2,6 +2,8 @@
 *.pdf
 # 영상 시험판 폴더
 시험판/
+# 시안(결정이 끝나면 지운다)
+시안/
 # 개인 설정
 .claude/settings.local.json
 # OS

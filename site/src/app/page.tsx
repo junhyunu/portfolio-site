@@ -3,6 +3,7 @@ import { HeroAura } from "@/components/hero-aura";
 import { HeroIntro } from "@/components/hero-intro";
 import { HeroName } from "@/components/hero-name";
 import { PhoneVideo } from "@/components/phone-video";
+import { HomeAbout } from "@/components/home-about";
 import { ProjectPanel } from "@/components/project-panel";
 import { Stars } from "@/components/stars";
 
@@ -76,6 +77,7 @@ export default function Home() {
           }
         />
 
+        <HomeAbout />
       </div>
     </main>
   );

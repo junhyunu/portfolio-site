@@ -88,7 +88,8 @@ export function PhoneVideo({
         covered = !entries[entries.length - 1].isIntersecting;
         update();
       },
-      { rootMargin: "0px 0px 1000000px 0px" },
+      // 위쪽 -1px: 페이지 맨 끝에서 위 끝에 딱 닿은 채 멈춰도 지나간 것으로 본다(홈 마지막 화면이 킵고잉을 덮을 때).
+      { rootMargin: "-1px 0px 1000000px 0px" },
     );
     refresh.current = update;
     panelObserver.observe(panel);

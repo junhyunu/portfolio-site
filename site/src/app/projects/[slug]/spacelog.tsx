@@ -736,7 +736,7 @@ export function SpacelogCase() {
               </div>
               <figcaption>
                 <strong>랜딩페이지 · 공동</strong>
-                <Lines lines={["처음부터 우주 컨셉이 전해지도록 표지를 만들고,", "기능 카드는 동료 디자이너의 초안을 다듬어 완성"]} />
+                <Lines lines={["처음 만나는 화면에서 우주 컨셉부터 전하도록,", "표지를 먼저 보여 준 뒤 기능 카드로 안내"]} />
               </figcaption>
             </figure>
           </div>

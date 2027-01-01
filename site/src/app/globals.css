@@ -1652,6 +1652,8 @@ main[tabindex="-1"]:focus { outline: none; }
 @media (hover: hover) and (pointer: fine) { .home-next[data-dark="true"]:hover { background: rgb(255 255 255 / 22%); } }
 .home-next[data-dark="true"]:focus-visible { outline-color: #ffffff; }
 .home-about:focus { outline: none; }
+/* PC에서는 영상 멈춤 버튼이 같은 줄에 있으므로 아랫선을 맞춘다 */
+@media (min-width: 769px) { .panel.project .video-toggle { bottom: 24px; } }
 /* 버튼으로 넘어갈 때 앞 화면과 다음 화면이 겹쳐 바뀌는 시간. 바뀌는 중에도 계속 누를 수 있다 */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 320ms; }
 ::view-transition { pointer-events: none; }

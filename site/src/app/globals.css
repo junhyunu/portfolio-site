@@ -1520,3 +1520,60 @@ main[tabindex="-1"]:focus { outline: none; }
   .project .sum-desc { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .sum-hold { display: none; } }
+
+/* spacelog 부록 · A/B 테스트: PC는 장표 배치 그대로(y 262~1036), 모든 가운데 요소는 장표 가운데(960)에 맞춘다. 제목은 Key Flow와 같은 24px */
+.sl .sl-ab-sec > h2 { font-size: 24px; }
+.sl .sl-ab-sec > h2 .phrase { display: inline-block; }
+.sl-ab-sub { margin-top: 8px; color: rgb(255 255 255 / 70%); font-size: 15px; font-weight: var(--w-text, 400); line-height: 1.5; }
+.sl-ab { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 24px; margin-top: 32px; }
+.sl-ab figure, .sl-ab p { margin: 0; }
+.sl-ab img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.sl-ab-opt img { outline: 1px solid rgb(255 255 255 / 20%); outline-offset: -1px; }
+.sl-ab-opt figcaption { display: flex; align-items: baseline; gap: 10px; margin-top: 12px; white-space: nowrap; }
+.sl-ab-opt strong { font-size: 17px; font-weight: var(--w-strong, 600); }
+.sl-ab-opt span { color: rgb(255 255 255 / 70%); font-size: 15px; font-weight: var(--w-text, 400); }
+.sl-ab-b figcaption { justify-content: flex-end; }
+.sl-ab-score, .sl-ab-arrow, .sl-ab-final, .sl-ab-decision { grid-column: 1 / -1; }
+.sl-ab-score { text-align: center; white-space: nowrap; }
+.sl-ab-q { color: rgb(255 255 255 / 72%); font-size: 15px; font-weight: var(--w-strong, 600); line-height: 1.4; }
+/* 숫자 폭(22 > 17)이 달라도 쌍점이 가운데에 오게 양쪽을 같은 폭으로 나눈다 */
+.sl-ab-num { display: grid; grid-template-columns: 0.71em 1.21em auto 1.21em 0.71em; align-items: center; justify-content: center; font-size: 56px; line-height: 1.2; }
+.sl-ab-num strong { font-weight: var(--w-strong, 600); }
+.sl-ab-num strong:nth-of-type(1) { text-align: right; }
+.sl-ab-num strong:nth-of-type(2) { text-align: left; }
+.sl-ab-num span:not(.sr-only) { color: rgb(255 255 255 / 70%); font-size: 17px; font-weight: var(--w-strong, 600); }
+.sl-ab-num strong + span:not(:last-child) { margin: 0 0.36em; color: rgb(255 255 255 / 50%); font-size: 0.7em; }
+.sl-ab-note { font-size: 16px; font-weight: var(--w-strong, 600); line-height: 1.4; }
+.sl-ab-arrow { justify-self: center; position: relative; width: 2px; height: 56px; margin: -16px 0; background: repeating-linear-gradient(var(--blue) 0 5px, transparent 5px 9px); }
+.sl-ab-arrow::before { content: ""; position: absolute; top: -3px; left: -2px; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+.sl-ab-arrow::after { content: ""; position: absolute; bottom: -7px; left: -4px; border: 5px solid transparent; border-bottom: 0; border-top: 7px solid var(--blue); }
+.sl .sl-ab-final { border-radius: 14px; box-shadow: 0 0 0 2px var(--blue); }
+.sl-ab-decision p:first-child { color: var(--blue); font-size: 15px; font-weight: var(--w-strong, 600); line-height: 1.4; }
+.sl-ab-decision p:last-child { margin-top: 8px; font-size: 20px; font-weight: var(--w-strong, 600); line-height: 1.45; }
+.sl-ab-decision p:last-child span { display: block; }
+@media (max-width: 599px) {
+  .sl-ab { grid-template-columns: 1fr; gap: 32px; }
+  .sl-ab-b figcaption { justify-content: flex-start; }
+  .sl-ab-decision p:last-child { font-size: 18px; }
+}
+@media (min-width: 1101px) {
+  .sl-ab { --ar: calc(1920 / 774); --sw: min(calc(100vw - 2 * var(--edge) - 16px), 1600px, calc((100svh - 240px) * var(--ar))); --u: calc(100cqw / 1920); display: block; position: relative; container-type: inline-size; width: var(--sw); height: calc(var(--sw) * 774 / 1920); margin: 40px 0 0 calc((100% - var(--sw)) / 2); }
+  .sl-ab > * { position: absolute; }
+  .sl-ab-opt { top: calc(10 * var(--u)); width: calc(440 * var(--u)); }
+  .sl-ab-a { left: calc(237 * var(--u)); }
+  .sl-ab-b { right: calc(237 * var(--u)); }
+  .sl-ab-opt figcaption { margin-top: calc(12 * var(--u)); }
+  .sl-ab-opt strong { font-size: max(16px, calc(24 * var(--u))); }
+  .sl-ab-opt span { font-size: max(14px, calc(20 * var(--u))); }
+  .sl-ab-score { top: calc(10 * var(--u)); left: 50%; transform: translateX(-50%); }
+  .sl-ab-q { font-size: max(14px, calc(20 * var(--u))); }
+  .sl-ab-num { margin-top: calc(6 * var(--u)); font-size: calc(80 * var(--u)); }
+  .sl-ab-num span:not(.sr-only) { font-size: max(16px, calc(24 * var(--u))); }
+  .sl-ab-note { margin-top: calc(8 * var(--u)); font-size: max(15px, calc(22 * var(--u))); }
+  .sl-ab-arrow { top: calc(196 * var(--u)); left: calc(50% - 1px); height: calc(112 * var(--u)); margin: 0; }
+  .sl .sl-ab-final { top: calc(338 * var(--u)); left: calc(580 * var(--u)); width: calc(760 * var(--u)); }
+  /* 결정 글의 아래 끝을 최종 화면 아래쪽에 맞춘다(장표 y 1023) */
+  .sl-ab-decision { bottom: calc(13 * var(--u)); left: calc(1380 * var(--u)); white-space: nowrap; }
+  .sl-ab-decision p:first-child { font-size: max(15px, calc(22 * var(--u))); }
+  .sl-ab-decision p:last-child { margin-top: calc(10 * var(--u)); font-size: max(18px, calc(28 * var(--u))); line-height: 1.4; }
+}

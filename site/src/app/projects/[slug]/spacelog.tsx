@@ -641,6 +641,49 @@ export function SpacelogCase() {
         </div>
       </section>
 
+      {/* 부록 1 · A/B 테스트 장표(Figma, 1920×1080 중 y 262~1036). 본문 순서 번호와 겹치지 않게 라벨은 Appendix */}
+      <section className="kg-section sl-ab-sec" aria-labelledby="sl-ab">
+        <Label step="Appendix" id="sl-ab">A/B 테스트</Label>
+        <h2>
+          <Lead lead={["A로 정하고,", "B의 직관성을 더했다"]} />
+        </h2>
+        <p className="sl-ab-sub">디자이너 둘이 만든 시안을 39명에게 과제로 물었다</p>
+        <div className="sl-ab">
+          <figure className="sl-ab-opt sl-ab-a">
+            <Image src={`${IMG}/ab_a.webp`} alt="시안 A 화면. 검은 바탕에 회색 사이드바와 기록 목록이 있고, 아래 가운데의 기록 넣기 버튼은 색이 없다." width={1920} height={1080} sizes="(max-width: 1100px) 100vw, 380px" />
+            <figcaption>
+              <strong>시안 A</strong> <span>깔끔함 · 가독성</span>
+            </figcaption>
+          </figure>
+          <figure className="sl-ab-opt sl-ab-b">
+            <Image src={`${IMG}/ab_b.webp`} alt="시안 B 화면. 보라색 우주 바탕에 흰 기록 목록과 흰 검색창이 있고, 오른쪽 위에 노란 기록하기 버튼이 있다." width={1920} height={1080} sizes="(max-width: 1100px) 100vw, 380px" />
+            <figcaption>
+              <strong>시안 B</strong> <span>직관성</span>
+            </figcaption>
+          </figure>
+          <div className="sl-ab-score">
+            <p className="sl-ab-q">더 편한 디자인 (39명)</p>
+            <p className="sl-ab-num">
+              <span className="sr-only">시안 A 22명, 시안 B 17명</span>
+              <span aria-hidden="true">A</span>
+              <strong aria-hidden="true">22</strong>
+              <span aria-hidden="true">:</span>
+              <strong aria-hidden="true">17</strong>
+              <span aria-hidden="true">B</span>
+            </p>
+            <p className="sl-ab-note">거의 동률, 좋아한 이유가 갈렸다</p>
+          </div>
+          <span className="sl-ab-arrow" aria-hidden="true" />
+          <Image className="sl-ab-final" src={`${IMG}/ab_final.webp`} alt="최종 화면. 시안 A의 검은 화면에, 위쪽에 넓은 검색창과 아래 가운데에 파란 기록 넣기 버튼이 있다." width={1920} height={1080} sizes="(max-width: 1100px) 100vw, 640px" />
+          <div className="sl-ab-decision">
+            <p>결정</p>
+            <p>
+              <Lines lines={["A의 차분한 화면에,", "사람들이 헤매지 않은 B의", "정돈된 배치와 눈에 띄는", "검색창 · 기록 넣기 버튼을 더했다."]} />
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section className="kg-section" aria-labelledby="sl-links">
         <Label step="5" id="sl-links">링크</Label>
         <p>

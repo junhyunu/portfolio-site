@@ -25,7 +25,7 @@ export const highlights: Record<ProjectSlug, {
   spacelog: {
     logo: { src: "/images/spacelog-logo.svg", width: 520, height: 136 },
     word: "Collaboration",
-    did: ["27개 기능을 화면정의서로 정리해", "개발자 재질문 감소"],
+    did: ["27개 기능의 화면정의서를 작성해", "개발 기준으로 사용"],
   },
   dots: {
     logo: { src: "/images/dots-logo.webp", width: 793, height: 307 },

@@ -78,8 +78,6 @@ export default function Home() {
           }
         />
 
-        {/* ‘다음’ 버튼이 멈추는 자리 */}
-        <div data-next="0" />
         <HomeAbout />
       </div>
       <HomeNext />

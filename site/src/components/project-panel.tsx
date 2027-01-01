@@ -14,6 +14,8 @@ const EDGE = 8;
 /** 스크롤 위치는 모두 화면 높이를 1로 센다. 큰 로고가 머문 뒤(START) MOVE 동안 요약으로 바뀐다 */
 const START = 0.3;
 const MOVE = 1.5;
+/** 요약이 다 나온 자리(패널에서 내려간 화면 수). 홈의 다음 장 버튼이 여기서 멈춘다 */
+export const SUMMARY_AT = START + MOVE;
 /** 여러 화면을 넘길 때: 첫 화면이 머무는 끝, 화면 하나를 넘기는 길이 */
 const REEL_START = 2.4;
 const REEL_STEP = 0.7;
@@ -206,7 +208,7 @@ export function ProjectPanel({
   return (
     <>
       {/* 화면은 sticky라 위치가 계속 바뀐다. 이동 기준은 움직이지 않는 이 지점으로 잡는다. */}
-      <div ref={anchor} id={slug} data-next={auto ? 0 : START + MOVE} />
+      <div ref={anchor} id={slug} />
       {/* 화면 어디를 눌러도 상세로 간다. 영상 멈춤 버튼은 뺀다. */}
       <section
         ref={root}

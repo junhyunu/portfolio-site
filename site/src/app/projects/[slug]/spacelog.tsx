@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Stars as Sky } from "@/components/stars";
 import { KeyflowMobile } from "@/components/keyflow-mobile";
 import ProjectInfo from "@/components/project-info";
+import { ClipVideo } from "@/components/clip-video";
 
 /*
  * spacelog 케이스. 글은 포트폴리오 Figma ‘최종’ 섹션 장표(23~31쪽)와 회고 장표 문장 그대로.
@@ -702,6 +703,42 @@ export function SpacelogCase() {
                 <Lines lines={["A의 차분한 화면에,", "사람들이 헤매지 않은 B의", "정돈된 배치와 눈에 띄는", "검색창 · 기록 넣기 버튼을 더했다."]} />
               </p>
             </div>
+          </div>
+        </article>
+        {/* Figma 부록 2 장표. 랜딩은 장표의 그림 두 장 대신 표지 → 기능 카드 영상 */}
+        <article className="kg-flow">
+          <p className="kg-flow-name">그 밖에 만든 것</p>
+          <h3>
+            화면정의서 · 로고 · 랜딩<span className="sl-dot">.</span>
+          </h3>
+          <div className="sl-made">
+            <figure>
+              <div className="sl-made-pic">
+                <Image src={`${IMG}/def_search.webp`} alt="화면정의서의 F-04 검색. 제목 옆에 ‘미정 1’, ‘확인 필요 1’ 표시가 있고, 화면 캡처의 노란 번호 1~3이 옆 설명과 짝을 이룬다. 아래에는 번호가 붙은 정책이 이어진다." width={1152} height={720} sizes="(max-width: 900px) 100vw, 380px" />
+              </div>
+              <figcaption>
+                <strong>화면정의서 · 단독</strong>
+                <Lines lines={["27개 기능마다 보이는 것과 움직이는 규칙,", "아직 정하지 않은 것까지 한 장에 정리"]} />
+              </figcaption>
+            </figure>
+            <figure>
+              <div className="sl-made-pic sl-made-logo">
+                <Image src={`${IMG}/logo.svg`} alt="spacelog 로고. 굵은 세리프 소문자 끝에 파란 점이 있다." width={560} height={164} unoptimized />
+              </div>
+              <figcaption>
+                <strong>로고 · 단독</strong>
+                <Lines lines={["파란 점은 기록을 뜻하는 별.", "굵은 세리프 소문자, 팀 회의에서 시안을 비교해 확정"]} />
+              </figcaption>
+            </figure>
+            <figure>
+              <div className="sl-made-pic">
+                <ClipVideo src="/videos/spacelog-landing.mp4" poster={`${IMG}/landing_poster.webp`} label="랜딩페이지. 로고와 우주인이 있는 표지가 잠시 보인 뒤, 쉽게 저장 · 쉽게 찾기 · 물어보기 기능 카드가 차례로 밝아진다." width={1088} height={680} />
+              </div>
+              <figcaption>
+                <strong>랜딩페이지 · 공동</strong>
+                <Lines lines={["처음부터 우주 컨셉이 전해지도록 표지를 만들고,", "기능 카드는 동료 디자이너의 초안을 다듬어 완성"]} />
+              </figcaption>
+            </figure>
           </div>
         </article>
         <hr className="sl-rule sl-rule-next" />

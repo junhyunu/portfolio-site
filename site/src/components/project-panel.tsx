@@ -206,7 +206,7 @@ export function ProjectPanel({
   return (
     <>
       {/* 화면은 sticky라 위치가 계속 바뀐다. 이동 기준은 움직이지 않는 이 지점으로 잡는다. */}
-      <div ref={anchor} id={slug} />
+      <div ref={anchor} id={slug} data-next={auto ? 0 : START + MOVE} />
       {/* 화면 어디를 눌러도 상세로 간다. 영상 멈춤 버튼은 뺀다. */}
       <section
         ref={root}

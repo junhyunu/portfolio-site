@@ -1259,7 +1259,7 @@ main[tabindex="-1"]:focus { outline: none; }
 @media (max-width: 900px) { .hero[data-anim="on"] .hero-strengths { flex-direction: column; align-items: flex-end; gap: 8px; } }
 @media (max-width: 768px) {
   .hero { --name: min(26svh, 32vw); }
-  .hero[data-anim="on"] .hero-name { bottom: 56px; }
+  .hero[data-anim="on"] .hero-name { bottom: 96px; }
   .hero-name-big { margin-top: 8px; }
   .hero[data-anim="on"] .hero-strengths { display: none; }
   .hero-strengths-m { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 6px; color: var(--ink-soft); font-size: 14px; line-height: 1.5; }
@@ -1281,7 +1281,7 @@ main[tabindex="-1"]:focus { outline: none; }
 /* 이름표 글자가 사진보다 위에 */
 .hs-label { z-index: 2; }
 /* 구 안 둘러보기 구간의 안내는 조금 크고 또렷하게 */
-.hs-hint { position: absolute; left: 50%; bottom: 9svh; translate: -50% 0; opacity: 0; color: rgb(20 24 31 / 72%); font-size: 15px; pointer-events: none; }
+.hs-hint { position: absolute; left: 50%; bottom: max(9svh, 88px); translate: -50% 0; opacity: 0; color: rgb(20 24 31 / 72%); font-size: 15px; pointer-events: none; }
 /* 움직이는 모드에서만 처음에 문장을 숨겨 둔다(스크립트가 없으면 처음부터 다 보인다) */
 .hero[data-anim="on"] .hs-line { opacity: 0; }
 .hero:not([data-anim="on"]) .hs-hint, .hero:not([data-anim="on"]) .hs-label { display: none; }
@@ -1468,7 +1468,7 @@ main[tabindex="-1"]:focus { outline: none; }
 .panel-dots.project .dots-paint-right { translate: calc(-50% + var(--e) * 14vw) calc(-50% + var(--e) * 14vh); }
 .sum-reel img { display: block; width: 100%; height: auto; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgb(20 24 31 / 9%), 0 16px 40px rgb(20 24 31 / 12%); }
 /* 큰 화면이 스크롤에 맞춰 홈 → 질문 → 원고 → 역량 순으로 넘어간다 */
-.sum-reel { --w: min(43vw, 720px); --h: calc(var(--w) * 0.625); position: absolute; left: 50vw; top: 0; bottom: 0; width: var(--w); translate: calc((1 - var(--e)) * 10vw) 0; }
+.sum-reel { --w: min(43vw, 720px); --h: calc(var(--w) * 0.625); position: absolute; left: 53vw; top: 0; bottom: 0; width: var(--w); translate: calc((1 - var(--e)) * 10vw) 0; }
 .sum-reel > div { position: absolute; top: calc(50% + 30px - var(--h) / 2); display: grid; gap: 32px; width: 100%; will-change: transform; }
 
 .panel-keepgoing.project .phone { translate: calc(21vw + (1 - var(--v)) * 8vw) 0; opacity: var(--v); transform: none; transition: none; }
@@ -1476,7 +1476,7 @@ main[tabindex="-1"]:focus { outline: none; }
 .panel-keepgoing.project .intro[data-done="true"] { transition: none; }
 
 @media (max-width: 768px) {
-  .sum-text { left: 20px; right: 20px; top: auto; bottom: 28px; width: auto; translate: none; }
+  .sum-text { left: 20px; right: 20px; top: auto; bottom: 84px; width: auto; translate: none; }
   .sum-logo { width: 124px; }
   .panel-dots .sum-logo { width: 88px; }
   .sum-desc { margin-top: 8px; font-size: 15px; }
@@ -1489,9 +1489,9 @@ main[tabindex="-1"]:focus { outline: none; }
   .sum-sky { inset: 60px -20vw 30% -20vw; mask-image: linear-gradient(#000 60%, transparent); }
   .panel-spacelog.project .stars { opacity: calc(1 - var(--e) * 0.6); }
   .panel-dots.project .dots-paint-right { translate: calc(-50% + var(--e) * 90vw) calc(-50% + var(--e) * 30vh); }
-  .sum-reel { --w: calc(100vw - 40px); left: 20px; top: 112px; bottom: 264px; overflow: hidden; }
+  .sum-reel { --w: calc(100vw - 40px); left: 20px; top: 112px; bottom: 320px; overflow: hidden; }
   .sum-reel > div { top: 12px; }
-  .panel-keepgoing.project .phone { align-self: start; transform-origin: 50% 0; scale: 0.76; translate: 0 calc(12px + (1 - var(--v)) * 40px); }
+  .panel-keepgoing.project .phone { align-self: start; transform-origin: 50% 0; scale: 0.68; translate: 0 calc(12px + (1 - var(--v)) * 40px); }
 }
 /* 영상 멈춤 버튼은 요약이 나온 뒤에만 */
 .sum-toggle { z-index: 4; opacity: 0; visibility: hidden; }
@@ -1499,7 +1499,7 @@ main[tabindex="-1"]:focus { outline: none; }
 @media (max-width: 768px) { .video-toggle.sum-toggle { top: 120px; right: 20px; bottom: auto; } }
 
 /* 아주 작은 휴대폰(320px)은 글이 세 줄로 늘어 그림을 더 작게 */
-@media (max-width: 340px) { .panel-keepgoing.project .phone { --w: 92px; } }
+@media (max-width: 340px) { .panel-keepgoing.project .phone { --w: 92px; scale: 0.56; } }
 /* 가로로 눕힌 휴대폰, 낮은 창: 요약이 한 화면에 들어오게 줄인다 */
 @media (max-height: 560px) {
   .sum-desc, .panel-dots .sum-desc { margin-top: 8px; font-size: 14px; }
@@ -1642,3 +1642,23 @@ main[tabindex="-1"]:focus { outline: none; }
 }
 /* 낮은 창: 잘리지 않게 내용 높이만큼 늘린다 */
 @media (min-width: 901px) and (max-height: 620px) { .home-about { position: relative; height: auto; min-height: 100svh; } .home-about-in { height: auto; min-height: 100svh; padding-top: 96px; padding-bottom: 48px; } }
+
+/* 홈: 다음 장면으로 넘어가는 버튼. ‘맨 위로’와 같은 유리. 자리(아래 24 + 44px)는 휴대폰 요약 글 · 이름 · 둘러보기 안내가 비워 둔다 */
+.home-next { position: fixed; left: 50%; bottom: 24px; z-index: 15; display: grid; place-items: center; width: 44px; height: 44px; margin-left: -22px; border: 0; border-radius: 12px; background: rgb(255 255 255 / 64%); -webkit-backdrop-filter: blur(16px) saturate(1.6); backdrop-filter: blur(16px) saturate(1.6); box-shadow: inset 0 0 0 1px rgb(20 24 31 / 10%), 0 6px 20px rgb(20 24 31 / 10%); color: var(--ink); cursor: pointer; transition: opacity 200ms ease, visibility 200ms, transform 160ms var(--ease), background-color 200ms ease, color 200ms ease; }
+.home-next[data-shown="false"] { opacity: 0; visibility: hidden; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) { .home-next:hover { background: rgb(255 255 255 / 84%); } }
+.home-next:active { transform: scale(0.96); }
+.home-next[data-dark="true"] { background: rgb(255 255 255 / 14%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 18%); color: #ffffff; }
+@media (hover: hover) and (pointer: fine) { .home-next[data-dark="true"]:hover { background: rgb(255 255 255 / 22%); } }
+.home-next[data-dark="true"]:focus-visible { outline-color: #ffffff; }
+.home-about:focus { outline: none; }
+/* 버튼으로 넘어갈 때 앞 화면과 다음 화면이 겹쳐 바뀌는 시간. 바뀌는 중에도 계속 누를 수 있다 */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 320ms; }
+::view-transition { pointer-events: none; }
+/* 작은 휴대폰(320 × 568): 버튼 자리만큼 줄어든 dots 화면이 잘리지 않게 위로 올린다 */
+@media (max-height: 600px) and (max-width: 768px) { .sum-reel { top: 68px; } .sum-reel > div { top: 4px; } }
+/* 좁고 낮은 창: 글이 아래까지 차므로 버튼을 오른쪽으로 비킨다 */
+@media (max-height: 560px) and (max-width: 768px) {
+  .home-next { left: auto; right: 20px; bottom: 12px; margin-left: 0; }
+  .sum-text { right: 80px; bottom: 12px; }
+}

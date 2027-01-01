@@ -4,6 +4,7 @@ import { HeroIntro } from "@/components/hero-intro";
 import { HeroName } from "@/components/hero-name";
 import { PhoneVideo } from "@/components/phone-video";
 import { HomeAbout } from "@/components/home-about";
+import { HomeNext } from "@/components/home-next";
 import { ProjectPanel } from "@/components/project-panel";
 import { Stars } from "@/components/stars";
 
@@ -77,8 +78,11 @@ export default function Home() {
           }
         />
 
+        {/* ‘다음’ 버튼이 멈추는 자리 */}
+        <div data-next="0" />
         <HomeAbout />
       </div>
+      <HomeNext />
     </main>
   );
 }
